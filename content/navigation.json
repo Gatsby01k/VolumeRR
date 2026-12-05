@@ -33,18 +33,13 @@
       "visible": true,
       "children": [
         {
-          "label": "Asia",
-          "href": "/markets/asia",
+          "label": "Africa",
+          "href": "/markets/africa",
           "visible": true
         },
         {
           "label": "Latin America",
           "href": "/markets/latam",
-          "visible": true
-        },
-        {
-          "label": "Africa",
-          "href": "/markets/africa",
           "visible": true
         },
         {
@@ -127,9 +122,8 @@
     {
       "label": "Markets",
       "items": [
-        "/markets/asia",
-        "/markets/latam",
-        "/markets/africa"
+        "/markets/africa",
+        "/markets/latam"
       ]
     },
     {

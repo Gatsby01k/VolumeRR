@@ -98,6 +98,11 @@
       "recoverable": "This section could not load. Please try again.",
       "copySuccess": "Copied.",
       "copyError": "Could not copy. Select the text to copy it manually."
+    },
+    "marketStage": {
+      "first_corridor": "First corridor in diligence",
+      "expansion_candidate": "Expansion candidate",
+      "research_candidate": "Research candidate"
     }
   },
   "pages": {
@@ -249,6 +254,10 @@
         {
           "question": "Are timing and pricing the same in every market?",
           "answer": "They depend on the agreed market, method, merchant scope and operating arrangement. Include your requirements in the brief."
+        },
+        {
+          "question": "Can payouts be funded from expected collections?",
+          "answer": "No. A payout is sent only against merchant funds confirmed at the processor. Expected collections, reserves and credit are not treated as available funds."
         }
       ],
       "publicationMode": "editorial_review",
@@ -273,11 +282,11 @@
         },
         {
           "heading": "Destination and timing",
-          "body": "Which currency, destination and scheduling conditions should be assessed?"
+          "body": "Which local-currency bank account, cut-off and schedule should be assessed?"
         },
         {
           "heading": "Records and exceptions",
-          "body": "How should fees, FX, references and differences appear in reporting?"
+          "body": "How should fees, references and differences appear in reporting?"
         },
         {
           "heading": "Built around your markets",
@@ -292,6 +301,10 @@
         {
           "question": "Are timing and pricing the same in every market?",
           "answer": "They depend on the agreed market, method, merchant scope and operating arrangement. Include your requirements in the brief."
+        },
+        {
+          "question": "Do you offer FX or stablecoin settlement?",
+          "answer": "Not at launch. Settlement is in local currency, from the licensed processor to your verified business bank account."
         }
       ],
       "publicationMode": "editorial_review",
@@ -335,8 +348,8 @@
       },
       "sections": [
         {
-          "heading": "Four focus markets",
-          "body": "India, Peru, Ghana and Kenya form the initial exploration set."
+          "heading": "One corridor first",
+          "body": "Ghana is the first corridor in diligence. Peru is the expansion candidate and Tanzania is under research. No route is live yet."
         },
         {
           "heading": "Compare the operating detail",
@@ -354,35 +367,29 @@
     "asia": {
       "path": "/markets/asia",
       "eyebrow": "ASIA",
-      "h1": "Asia. Start with the local detail.",
-      "summary": "Start with India and the INR flow. Each market needs its own method and operating scope.",
+      "h1": "Asia. Not in the current scope.",
+      "summary": "No Asian market is in the current scope. Each market is assessed on its own before it is listed.",
       "primaryCta": {
-        "label": "Explore India",
-        "href": "/markets/india"
+        "label": "Explore listed markets",
+        "href": "/markets"
       },
       "sections": [
         {
-          "heading": "India / INR",
-          "body": "Explore UPI, IMPS and NEFT as local context, then define the flow you need."
-        },
-        {
-          "heading": "Start with the scenario",
-          "body": "Describe the customer or recipient, direction of funds and required record."
-        },
-        {
-          "heading": "Beyond the initial focus",
-          "body": "Add another Asian market to your enquiry so the requirement can be assessed."
+          "heading": "Not in the current scope",
+          "body": "Online money-game payments in India are not offered. Other Asian markets have not been assessed for the current product."
         }
       ],
       "faq": [],
       "publicationMode": "editorial_review",
-      "ownerGates": []
+      "ownerGates": [
+        "Foundation v1.2: no Asian market selected. Publish only after a new market decision in the VolumeRail foundation."
+      ]
     },
     "latam": {
       "path": "/markets/latam",
       "eyebrow": "LATIN AMERICA",
       "h1": "Latin America. Start with the local detail.",
-      "summary": "Start with Peru and the PEN flow. Local customer behaviour and method scope shape the setup.",
+      "summary": "Peru is the expansion candidate after Ghana. Registration and PEN execution are confirmed before any route.",
       "primaryCta": {
         "label": "Explore Peru",
         "href": "/markets/peru"
@@ -390,7 +397,7 @@
       "sections": [
         {
           "heading": "Peru / PEN",
-          "body": "Explore Yape and Plin as local context. Confirm access and merchant conditions separately."
+          "body": "Explore Yape and Plin as local context. Registration, payment-role and merchant conditions are confirmed before any route."
         },
         {
           "heading": "Define the operating requirement",
@@ -398,7 +405,7 @@
         },
         {
           "heading": "Beyond the initial focus",
-          "body": "Tell us which other Latin American markets matter to your operation."
+          "body": "Tell us which other Latin American markets matter to your operation. Each is assessed on its own."
         }
       ],
       "faq": [],
@@ -409,19 +416,19 @@
       "path": "/markets/africa",
       "eyebrow": "AFRICA",
       "h1": "Africa. Start with the local detail.",
-      "summary": "Explore Ghana and Kenya through their own currencies, mobile money context and operating requirements.",
+      "summary": "Ghana is the first corridor in diligence and Tanzania is under research. Each market has its own currency, mobile money context and operating requirements.",
       "primaryCta": {
-        "label": "Explore a market",
-        "href": "/markets"
+        "label": "Explore Ghana",
+        "href": "/markets/ghana"
       },
       "sections": [
         {
           "heading": "Ghana / GHS",
-          "body": "Start with the mobile money landscape and the required direction of funds."
+          "body": "Collection and merchant-funded payouts over MTN Mobile Money, through a licensed local processor."
         },
         {
-          "heading": "Kenya / KES",
-          "body": "Explore M-PESA as local context and define the recipient or customer journey."
+          "heading": "Tanzania / TZS",
+          "body": "Under research. Current payment regulation, licence scope and partners are being reviewed."
         },
         {
           "heading": "Local detail matters",
@@ -464,13 +471,15 @@
       ],
       "faq": [],
       "publicationMode": "editorial_review",
-      "ownerGates": []
+      "ownerGates": [
+        "Foundation v1.2: no-go for online money-game payments (S68–S69); other verticals not assessed. Publish only after a new market decision in the VolumeRail foundation."
+      ]
     },
     "peru": {
       "path": "/markets/peru",
       "eyebrow": "PERU",
       "h1": "Peru. Build around the local flow.",
-      "summary": "Plan the PEN flow around local customer and recipient behaviour. Confirm how each proposed method connects to your operating model.",
+      "summary": "Plan the PEN flow around local customer and recipient behaviour. Peru is the expansion candidate after Ghana; registration and payment-role requirements are confirmed before any route.",
       "primaryCta": {
         "label": "Add Peru to your brief",
         "href": "/contact",
@@ -504,7 +513,7 @@
       "path": "/markets/ghana",
       "eyebrow": "GHANA",
       "h1": "Ghana. Build around the local flow.",
-      "summary": "Define the GHS collection or payout requirement and the mobile money context. Agree the provider scope, references and confirmation process.",
+      "summary": "GHS collection and merchant-funded payouts over MTN Mobile Money, executed by a licensed local processor. This is the first corridor in diligence; no route is live yet.",
       "primaryCta": {
         "label": "Add Ghana to your brief",
         "href": "/contact",
@@ -515,7 +524,41 @@
       "sections": [
         {
           "heading": "Local method landscape",
-          "body": "Mobile money. These are market context references. VolumeRail availability is subject to confirmation."
+          "body": "MTN Mobile Money. A market context reference. VolumeRail availability is subject to confirmation."
+        },
+        {
+          "heading": "Choose the flow",
+          "body": "Add pay-ins, payouts or settlement to your brief. If you are still exploring, you can say so."
+        },
+        {
+          "heading": "Questions for the setup",
+          "body": "Confirm your licence and customer geography, how payouts are funded at the processor, the settlement bank account and the record of the outcome."
+        },
+        {
+          "heading": "Build around the local detail",
+          "body": "Add this country to your brief and continue with the same context."
+        }
+      ],
+      "faq": [],
+      "publicationMode": "editorial_review",
+      "ownerGates": []
+    },
+    "tanzania": {
+      "path": "/markets/tanzania",
+      "eyebrow": "TANZANIA",
+      "h1": "Tanzania. Build around the local flow.",
+      "summary": "A research candidate. Current payment regulation, licence scope and partner terms are reviewed before any TZS flow is scoped.",
+      "primaryCta": {
+        "label": "Add Tanzania to your brief",
+        "href": "/contact",
+        "marketIds": [
+          "tanzania"
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Local method landscape",
+          "body": "Mobile money. A market context reference. VolumeRail availability is subject to confirmation."
         },
         {
           "heading": "Choose the flow",
@@ -566,7 +609,9 @@
       ],
       "faq": [],
       "publicationMode": "editorial_review",
-      "ownerGates": []
+      "ownerGates": [
+        "Foundation v1.2: deferred until gambling-payment approval, merchant and sponsor scope are verified (S59, S113). Publish only after a new market decision in the VolumeRail foundation."
+      ]
     },
     "compare": {
       "path": "/markets/compare",
@@ -603,7 +648,7 @@
       "sections": [
         {
           "heading": "iGaming",
-          "body": "Discuss player collection, withdrawals and reporting requirements alongside jurisdiction and eligibility."
+          "body": "Deposits and withdrawals for operators licensed where their players are. Ghana is the first corridor in diligence."
         },
         {
           "heading": "Digital businesses",
@@ -622,7 +667,7 @@
       "path": "/industries/igaming",
       "eyebrow": "IGAMING",
       "h1": "A payment flow built around the player journey.",
-      "summary": "Plan payment flows around player journeys, merchant scope and the jurisdictions involved.",
+      "summary": "Deposits and withdrawals for operators licensed where their players are, starting with Ghana. Eligibility is confirmed for each operator, product and market.",
       "primaryCta": {
         "label": "Discuss your operating model",
         "href": "/contact",
@@ -631,11 +676,19 @@
       "sections": [
         {
           "heading": "Collection and withdrawals",
-          "body": "Map deposits and outgoing funds as separate operating scenarios with their own fields and records."
+          "body": "Map deposits and player withdrawals as separate scenarios, each with its own fields, references and records."
         },
         {
-          "heading": "Eligibility and operating scope",
-          "body": "Merchant acceptance, methods and conditions require assessment. Share your business model and jurisdictions."
+          "heading": "Who we can work with",
+          "body": "Operators licensed for the exact product and customer geography where their players are. An offshore licence alone is not local permission."
+        },
+        {
+          "heading": "What we will not process",
+          "body": "Activity that is prohibited where the player is, or restricted by the processor. We never change a descriptor, hide a merchant or route payments through another entity."
+        },
+        {
+          "heading": "Withdrawals are funded first",
+          "body": "Player withdrawals are paid from merchant funds confirmed at the licensed processor, never from expected deposits."
         },
         {
           "heading": "Records that support operations",
@@ -693,7 +746,7 @@
         },
         {
           "heading": "Design for the states in between.",
-          "body": "Agree the meaning of pending, confirmed and exception states before connecting systems."
+          "body": "Agree the meaning of pending, unknown, confirmed and exception states before connecting systems. An accepted instruction is not a completed payment."
         },
         {
           "heading": "Your integration brief.",
@@ -758,6 +811,10 @@
         {
           "heading": "Processing",
           "body": "A pending state records work in progress. Its expected transitions and escalation rules must be agreed."
+        },
+        {
+          "heading": "Unknown outcomes",
+          "body": "When a result cannot be confirmed, the payment stays reserved and under investigation. It is never resent through another route until the original outcome is established."
         },
         {
           "heading": "Confirmation",
@@ -851,7 +908,7 @@
       "sections": [
         {
           "heading": "Payment providers",
-          "body": "Describe country scope, methods, role and integration requirements."
+          "body": "Licensed processors with segregated merchant positions, delegated API authorization, stable transaction IDs and downloadable statements. Describe your licence, countries, methods and role."
         },
         {
           "heading": "Commercial partners",
@@ -874,7 +931,7 @@
       "path": "/company",
       "eyebrow": "COMPANY",
       "h1": "Built around the flow.",
-      "summary": "VolumeRail is building its payment proposition around local market detail and a clear operating flow.",
+      "summary": "VolumeRail is building a merchant payment service on licensed local processors, one corridor at a time, starting with Ghana.",
       "primaryCta": {
         "label": "Discuss your flow",
         "href": "/contact"
@@ -886,7 +943,7 @@
         },
         {
           "heading": "Local detail before broad claims",
-          "body": "Define the country, method and responsibilities behind every proposed setup."
+          "body": "Each corridor gets a named processor, a confirmed licence scope and reconciled records before it is offered. No global coverage claims."
         },
         {
           "heading": "A clear next step",
@@ -903,7 +960,7 @@
       "path": "/trust",
       "eyebrow": "OPERATING TRUST",
       "h1": "Clarity before the first flow.",
-      "summary": "Understand the responsibilities, evidence and operating questions behind the proposed setup.",
+      "summary": "Understand the responsibilities, the movement of funds and the evidence behind the proposed setup.",
       "primaryCta": {
         "label": "Request due-diligence information",
         "href": "/contact"
@@ -911,19 +968,23 @@
       "sections": [
         {
           "heading": "Who does what",
-          "body": "Confirm the merchant, VolumeRail and partner responsibilities at each stage."
+          "body": "VolumeRail operates the merchant service: API, instruction controls, status, reconciliation and investigations. A named, licensed local processor executes payments and holds merchant funds. The merchant keeps a direct claim on its funds at that processor."
+        },
+        {
+          "heading": "How funds move",
+          "body": "Collections settle from the processor to your verified business bank account in local currency. Payouts are sent only from merchant funds confirmed at the processor. VolumeRail invoices its own fee separately and never holds or advances your principal."
         },
         {
           "heading": "What is confirmed",
-          "body": "Availability, eligibility, timing and commercial terms are scoped to the agreed arrangement."
+          "body": "This arrangement is being established and no route is live yet. The processor, its licence and the exact scope are named before any live flow. Availability, eligibility, timing and terms follow the agreed arrangement."
+        },
+        {
+          "heading": "Not offered at launch",
+          "body": "FX conversion, card payments, cash, stablecoin settlement, pooled accounts and unconditional payout guarantees."
         },
         {
           "heading": "What supports each claim",
           "body": "Published credentials and capabilities must have a current source, clear scope and permission to publish."
-        },
-        {
-          "heading": "Request the relevant detail",
-          "body": "Describe your markets and flow so the applicable operating and security information can be discussed."
         }
       ],
       "faq": [],

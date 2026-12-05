@@ -1898,6 +1898,9 @@ summary::-webkit-details-marker {
   border-color: var(--error-dark);
   outline-color: #ff7a7333;
 }
+.unknown .event-dot {
+  border-style: dashed;
+}
 .event-row strong {
   font-size: 15px;
 }

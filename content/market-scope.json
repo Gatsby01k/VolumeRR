@@ -1,0 +1,113 @@
+{
+  "version": "1.0",
+  "source": "VolumeRail Master Foundation v1.2.0, research cut-off 26 October 2026: 01 Research and strategy (Regional comparison) and 07 Research closure (Country decisions after the second pass). Source IDs refer to its source register.",
+  "rule": "A market is listed in content/markets.json only with its stage here. A market under notListed needs a new foundation decision before it is listed.",
+  "listed": [
+    {
+      "countryId": "ghana",
+      "stage": "first_corridor",
+      "decision": "Primary discovery and production candidate, only through an approved processor structure and a locally eligible merchant.",
+      "sources": [
+        "S23",
+        "S29",
+        "S52",
+        "S53",
+        "S55",
+        "S56",
+        "S88",
+        "S111"
+      ]
+    },
+    {
+      "countryId": "peru",
+      "stage": "expansion_candidate",
+      "decision": "First expansion candidate after the registration path, PEN settlement and paid demand are confirmed.",
+      "sources": [
+        "S62",
+        "S63",
+        "S90",
+        "S91",
+        "S92",
+        "S110"
+      ]
+    },
+    {
+      "countryId": "tanzania",
+      "stage": "research_candidate",
+      "decision": "Backup research candidate only. It is not a failover route for Ghana payments.",
+      "sources": [
+        "S60",
+        "S61",
+        "S89"
+      ]
+    }
+  ],
+  "notListed": [
+    {
+      "countryId": "india",
+      "iso2": "IN",
+      "decision": "no_go",
+      "scope": "Online money-game payments",
+      "reason": "Statutory fund-transfer prohibition for online money games. Other verticals have not been assessed.",
+      "sources": [
+        "S68",
+        "S69"
+      ]
+    },
+    {
+      "countryId": "kenya",
+      "iso2": "KE",
+      "decision": "deferred",
+      "scope": "Gambling payments",
+      "reason": "2026 gambling-payment approval requirement; approval, merchant and sponsor scope are not verified.",
+      "sources": [
+        "S59",
+        "S113"
+      ]
+    },
+    {
+      "countryId": "brazil",
+      "iso2": "BR",
+      "decision": "no_go",
+      "scope": "Fixed-odds betting collection",
+      "reason": "The current official measure and warning conflict with a betting launch.",
+      "sources": [
+        "S66",
+        "S67"
+      ]
+    },
+    {
+      "countryId": "colombia",
+      "iso2": "CO",
+      "decision": "later_alternative",
+      "scope": "Online gaming",
+      "reason": "Scheme capability and gaming authorization are distinct from an executable supplier contract.",
+      "sources": [
+        "S64",
+        "S65"
+      ]
+    },
+    {
+      "countryId": "philippines",
+      "iso2": "PH",
+      "decision": "later",
+      "scope": "Licensed domestic gaming segment",
+      "reason": "Category-specific fee and performance deposit; no direct accreditation path under the unfunded start.",
+      "sources": [
+        "S70",
+        "S71",
+        "S93"
+      ]
+    },
+    {
+      "countryId": "indonesia",
+      "iso2": "ID",
+      "decision": "excluded",
+      "scope": "Gaming",
+      "reason": "Target gaming eligibility was not established; method support alone is insufficient.",
+      "sources": [
+        "S72"
+      ]
+    }
+  ]
+}

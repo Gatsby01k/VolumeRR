@@ -30,8 +30,6 @@ type Business = {
   requirements: string;
   partnerType: string;
   supportReference: string;
-  settlementAsset: string;
-  settlementNetwork: string;
   otherMarkets: string;
   faxNumber: string;
 };
@@ -45,8 +43,6 @@ const blankBusiness: Business = {
   requirements: "",
   partnerType: "",
   supportReference: "",
-  settlementAsset: "",
-  settlementNetwork: "",
   otherMarkets: "",
   faxNumber: "",
 };
@@ -174,11 +170,6 @@ export function EnquiryWizard({
           Number(business.amount) > 1e15)
       )
         found.push(fail("amount", globalCopy.form.volumeError));
-      if (
-        business.settlementAsset &&
-        !/^[A-Z0-9]{3,12}$/.test(business.settlementAsset)
-      )
-        found.push(fail("settlementAsset", "Use a 3–12 character asset code."));
     }
     if (current === 3 && !privacy)
       found.push(fail("privacyAcknowledged", globalCopy.form.privacyError));
@@ -217,8 +208,6 @@ export function EnquiryWizard({
         "website",
         "requirements",
         "supportReference",
-        "settlementAsset",
-        "settlementNetwork",
       ] as const)
         if (business[name].trim()) optional[name] = business[name].trim();
       if (business.amount !== "") {
@@ -614,48 +603,14 @@ export function EnquiryWizard({
                       }
                     >
                       <option value="not_sure">To discuss</option>
-                      <option value="bank">Bank settlement</option>
-                      <option value="stablecoin">Stablecoin preference</option>
+                      <option value="bank">Local-currency bank settlement</option>
                       <option value="other">Other</option>
                     </select>
                     <span className="small muted">
                       A preference for discussion. Availability is not assumed.
+                      FX and stablecoin settlement are not offered at launch.
                     </span>
                   </label>
-                  {brief.settlementPreference === "stablecoin" && (
-                    <div className="field-pair">
-                      <label className="field-label" htmlFor="settlementAsset">
-                        Asset code (optional)
-                        <input
-                          id="settlementAsset"
-                          value={business.settlementAsset}
-                          maxLength={12}
-                          onChange={(e) =>
-                            field(
-                              "settlementAsset",
-                              e.target.value.toUpperCase(),
-                            )
-                          }
-                          placeholder="e.g. USDC"
-                        />
-                        {inlineError("settlementAsset")}
-                      </label>
-                      <label
-                        className="field-label"
-                        htmlFor="settlementNetwork"
-                      >
-                        Network (optional)
-                        <input
-                          id="settlementNetwork"
-                          value={business.settlementNetwork}
-                          maxLength={80}
-                          onChange={(e) =>
-                            field("settlementNetwork", e.target.value)
-                          }
-                        />
-                      </label>
-                    </div>
-                  )}
                 </>
               )}
               {step === 2 && (
@@ -765,10 +720,9 @@ export function EnquiryWizard({
                               "USD",
                               "EUR",
                               "GBP",
-                              "INR",
-                              "PEN",
                               "GHS",
-                              "KES",
+                              "PEN",
+                              "TZS",
                             ].map((c) => (
                               <option key={c}>{c}</option>
                             ))}

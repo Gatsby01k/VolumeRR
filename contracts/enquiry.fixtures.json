@@ -10,7 +10,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -21,7 +21,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": true,
@@ -44,7 +44,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": true,
@@ -71,7 +71,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": true,
@@ -96,13 +96,13 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": false,
       "actualValid": false,
       "errors": [
-        "{'schemaVersion': '1.0', 'requestIdempotencyKey': '11111111-1111-4111-8111-111111111111', 'purpose': 'merchant', 'company': 'X', 'email': 'founder@example.com', 'marketIds': [], 'otherMarkets': [], 'marketExploring': False, 'flowIds': ['pay_in'], 'flowExploring': False, 'privacyAcknowledged': True, 'privacyNoticeVersion': 'example-only-v1', 'marketingConsent': False, 'sourceRoute': '/markets/india', 'locale': 'en'} is not valid under any of the given schemas"
+        "{'schemaVersion': '1.0', 'requestIdempotencyKey': '11111111-1111-4111-8111-111111111111', 'purpose': 'merchant', 'company': 'X', 'email': 'founder@example.com', 'marketIds': [], 'otherMarkets': [], 'marketExploring': False, 'flowIds': ['pay_in'], 'flowExploring': False, 'privacyAcknowledged': True, 'privacyNoticeVersion': 'example-only-v1', 'marketingConsent': False, 'sourceRoute': '/markets/ghana', 'locale': 'en'} is not valid under any of the given schemas"
       ]
     },
     {
@@ -114,7 +114,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -123,13 +123,13 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": false,
       "actualValid": false,
       "errors": [
-        "{'schemaVersion': '1.0', 'requestIdempotencyKey': '11111111-1111-4111-8111-111111111111', 'purpose': 'merchant', 'company': 'X', 'email': 'founder@example.com', 'marketIds': ['india'], 'otherMarkets': [], 'marketExploring': False, 'flowIds': [], 'flowExploring': False, 'privacyAcknowledged': True, 'privacyNoticeVersion': 'example-only-v1', 'marketingConsent': False, 'sourceRoute': '/markets/india', 'locale': 'en'} is not valid under any of the given schemas"
+        "{'schemaVersion': '1.0', 'requestIdempotencyKey': '11111111-1111-4111-8111-111111111111', 'purpose': 'merchant', 'company': 'X', 'email': 'founder@example.com', 'marketIds': ['ghana'], 'otherMarkets': [], 'marketExploring': False, 'flowIds': [], 'flowExploring': False, 'privacyAcknowledged': True, 'privacyNoticeVersion': 'example-only-v1', 'marketingConsent': False, 'sourceRoute': '/markets/ghana', 'locale': 'en'} is not valid under any of the given schemas"
       ]
     },
     {
@@ -148,7 +148,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en",
         "supportReference": "EXAMPLE-ONLY"
       },
@@ -172,7 +172,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": false,
@@ -197,7 +197,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en",
         "partnerType": "technical"
       },
@@ -221,7 +221,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": true,
@@ -237,7 +237,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -248,7 +248,7 @@
         "privacyAcknowledged": false,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": false,
@@ -266,7 +266,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -277,7 +277,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": true,
@@ -293,7 +293,7 @@
         "company": "X",
         "email": "invalid",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -304,7 +304,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": false,
@@ -322,7 +322,7 @@
         "company": "   ",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -333,7 +333,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": false,
@@ -362,7 +362,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": false,
@@ -380,7 +380,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -409,8 +409,8 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india",
-          "india"
+          "ghana",
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -421,13 +421,13 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": false,
       "actualValid": false,
       "errors": [
-        "['india', 'india'] has non-unique elements"
+        "['ghana', 'ghana'] has non-unique elements"
       ]
     },
     {
@@ -439,18 +439,18 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india",
+          "ghana",
           "peru",
           "ghana",
-          "kenya",
-          "india",
+          "tanzania",
+          "ghana",
           "peru",
           "ghana",
-          "kenya",
-          "india",
+          "tanzania",
+          "ghana",
           "peru",
           "ghana",
-          "kenya"
+          "tanzania"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -461,14 +461,14 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": false,
       "actualValid": false,
       "errors": [
-        "['india', 'peru', 'ghana', 'kenya', 'india', 'peru', 'ghana', 'kenya', 'india', 'peru', 'ghana', 'kenya'] has non-unique elements",
-        "['india', 'peru', 'ghana', 'kenya', 'india', 'peru', 'ghana', 'kenya', 'india', 'peru', 'ghana', 'kenya'] is too long"
+        "['ghana', 'peru', 'ghana', 'tanzania', 'ghana', 'peru', 'ghana', 'tanzania', 'ghana', 'peru', 'ghana', 'tanzania'] has non-unique elements",
+        "['ghana', 'peru', 'ghana', 'tanzania', 'ghana', 'peru', 'ghana', 'tanzania', 'ghana', 'peru', 'ghana', 'tanzania'] is too long"
       ]
     },
     {
@@ -480,7 +480,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -491,7 +491,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en",
         "expectedMonthlyAmount": 100000
       },
@@ -510,7 +510,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -521,7 +521,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en",
         "expectedMonthlyAmount": 0,
         "expectedMonthlyCurrency": "USD"
@@ -539,7 +539,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -550,7 +550,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en",
         "expectedMonthlyAmount": -1,
         "expectedMonthlyCurrency": "USD"
@@ -570,7 +570,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -581,7 +581,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en",
         "website": "javascript:alert(1)"
       },
@@ -600,7 +600,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -611,7 +611,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en",
         "bankAccount": "example"
       },
@@ -630,7 +630,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [
           "  "
@@ -643,7 +643,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en"
       },
       "expectedValid": false,
@@ -661,7 +661,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -691,7 +691,7 @@
         "company": "X",
         "email": "founder@example.com",
         "marketIds": [
-          "india"
+          "ghana"
         ],
         "otherMarkets": [],
         "marketExploring": false,
@@ -702,7 +702,7 @@
         "privacyAcknowledged": true,
         "privacyNoticeVersion": "example-only-v1",
         "marketingConsent": false,
-        "sourceRoute": "/markets/india",
+        "sourceRoute": "/markets/ghana",
         "locale": "en",
         "requirements": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
       },

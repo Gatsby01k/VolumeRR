@@ -1,7 +1,9 @@
-/** VolumeRail website content contract v1.0. Design handoff, not a payment API. */
+/** VolumeRail website content contract v1.1, aligned with Master Foundation v1.2. Design handoff, not a payment API. */
 export type Locale = 'en' | 'es' | 'pt';
 export type FlowId = 'pay_in' | 'payout' | 'settlement';
 export type AvailabilityState = 'unverified' | 'available' | 'conditional' | 'unavailable' | 'stale';
+/** Market stage from the foundation's country decisions (content/market-scope.json). None of these stages means a route is live. */
+export type MarketStage = 'first_corridor' | 'expansion_candidate' | 'research_candidate';
 export type OperatingModel = 'unverified' | 'infrastructure_with_partners' | 'direct_licensed_processing' | 'orchestration_only';
 export type PublicationState = 'draft' | 'editorial_review' | 'approved' | 'published' | 'archived';
 export type RegionId = 'asia' | 'latam' | 'africa';
@@ -40,7 +42,8 @@ export interface MethodRecord {
 export interface CountryRecord {
   id: CountryId; iso2: string; name: string; region: RegionId;
   currency: string; currencyName: string; timeZone: string;
-  marketStatus: 'focus' | 'verified'; overview: string; methodIds: string[];
+  marketStatus: 'focus' | 'verified'; stage: MarketStage; stageNote: string;
+  overview: string; methodIds: string[];
   availability: AvailabilityRecord[]; setupQuestions: string[];
   reviewedAt: ISODateTime | null; evidenceIds: EvidenceId[]; publicationState: PublicationState;
 }
@@ -65,14 +68,15 @@ export interface IndustryRecord {
 export interface BriefContext {
   version: '1.0'; marketIds: CountryId[]; flowIds: FlowId[]; otherMarkets: string[];
   marketExploring: boolean; flowExploring: boolean; industryId?: string;
-  purpose: EnquiryPurpose; settlementPreference?: 'not_sure' | 'bank' | 'stablecoin' | 'other';
+  /** Local-currency bank settlement only at launch (foundation v1.2); stablecoin is not offered. */
+  purpose: EnquiryPurpose; settlementPreference?: 'not_sure' | 'bank' | 'other';
   sourceRoute: string; updatedAt: ISODateTime;
 }
 export interface EnquiryDraft extends BriefContext {
   requestIdempotencyKey: string; company: string; name?: string; email: string; website?: string;
   partnerType?: 'payment_provider' | 'commercial' | 'technical' | 'other';
   expectedMonthlyAmount?: number; expectedMonthlyCurrency?: string;
-  settlementAsset?: string; settlementNetwork?: string; requirements?: string; supportReference?: string;
+  requirements?: string; supportReference?: string;
   privacyAcknowledged: boolean; privacyNoticeVersion: string; marketingConsent: boolean; locale: Locale;
 }
 export interface EnquiryReceipt {

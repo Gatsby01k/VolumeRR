@@ -8,7 +8,7 @@ import {
   countryMethods,
   products,
   regions,
-  availabilityLabel,
+  marketStageLabel,
 } from "@/lib/registry";
 import type { PageCopy } from "@/lib/content";
 import { Arrow, SearchIcon, Close } from "./icons";
@@ -22,10 +22,9 @@ const methodTypes = [
   { id: "mobile_money", label: "Mobile money" },
 ];
 const searchAliases: Record<string, string> = {
-  india: "india in индия bharat",
+  ghana: "ghana gh гана mtn momo",
   peru: "peru pe перу perú",
-  ghana: "ghana gh гана",
-  kenya: "kenya ke кения kenia",
+  tanzania: "tanzania tz танзания tanzanie",
 };
 export function MarketDirectory({
   page,
@@ -165,7 +164,7 @@ export function MarketDirectory({
                 id="market-search"
                 value={q}
                 maxLength={80}
-                placeholder="India, INR, Kenya…"
+                placeholder="Ghana, GHS, Peru…"
                 onChange={(e) => {
                   setQ(e.target.value);
                   changeFilter("q", e.target.value);
@@ -252,7 +251,7 @@ export function MarketDirectory({
               <Eyebrow>
                 {preset
                   ? `${regions.find((r) => r.id === preset)?.label.toUpperCase()} / FOCUS MARKETS`
-                  : "FOUR FOCUS MARKETS"}
+                  : "FOCUS MARKETS"}
               </Eyebrow>
             </div>
             <p role="status" className="small muted">
@@ -273,7 +272,7 @@ export function MarketDirectory({
           )}
           <p className="small muted market-scope-note">
             Local method context is shown separately from merchant availability.
-            All current market scopes need confirmation.
+            No route is live yet. Every market scope needs confirmation.
           </p>
           {filtered.length ? (
             <div className="country-table">
@@ -282,7 +281,7 @@ export function MarketDirectory({
                 <span>Country</span>
                 <span>Region</span>
                 <span>Currency</span>
-                <span>Setup</span>
+                <span>Stage</span>
                 <span>Explore / Brief</span>
               </div>
               {filtered.map((c) => (
@@ -320,7 +319,7 @@ export function MarketDirectory({
                   </span>
                   <span className="country-currency">{c.currency}</span>
                   <span className="country-status muted">
-                    {availabilityLabel(c.reviewedAt)}
+                    {marketStageLabel(c.stage)}
                   </span>
                   <div className="country-actions">
                     <Link href={`/markets/${c.id}`} className="link-line">
@@ -395,7 +394,7 @@ export function MarketDirectory({
             </p>
           </div>
           <ComparisonMatrix
-            ids={compare.length > 0 ? compare : ["india", "kenya"]}
+            ids={compare.length > 0 ? compare : ["ghana", "peru"]}
           />
         </div>
       </section>
@@ -437,10 +436,16 @@ export function ComparisonMatrix({ ids }: { ids: string[] }) {
           .map((m) => m.name)
           .join(", "),
     },
+    {
+      label: "Stage",
+      value: (id: string) =>
+        marketStageLabel(countries.find((c) => c.id === id)!.stage),
+    },
     { label: "Setup to confirm", value: () => "Scope to confirm" },
     {
       label: "Settlement conditions",
-      value: () => "Currency, destination, timing and reporting to agree.",
+      value: () =>
+        "Local currency to your verified bank account. Timing and reporting to agree.",
     },
     { label: "Availability reviewed", value: () => "Not yet verified" },
   ];

@@ -19,6 +19,7 @@ export const emptyBrief: BriefContext = {
   updatedAt: "",
 };
 const purposes = ["merchant", "partner", "technical", "support"];
+const settlementPreferences = ["not_sure", "bank", "other"];
 export function sanitizeBrief(input: unknown): {
   brief: BriefContext;
   changed: boolean;
@@ -68,18 +69,20 @@ export function sanitizeBrief(input: unknown): {
   };
   if (industries.some((i) => i.id === saved.industryId))
     brief.industryId = String(saved.industryId);
-  if (
-    ["not_sure", "bank", "stablecoin", "other"].includes(
-      String(saved.settlementPreference),
-    )
-  )
+  // Stablecoin settlement was withdrawn (foundation v1.2: local fiat only), so
+  // an older saved choice is dropped and reported like any removed choice.
+  const droppedSettlement =
+    saved.settlementPreference !== undefined &&
+    !settlementPreferences.includes(String(saved.settlementPreference));
+  if (!droppedSettlement && saved.settlementPreference !== undefined)
     brief.settlementPreference =
       saved.settlementPreference as BriefContext["settlementPreference"];
   return {
     brief,
     changed:
       marketIds.length !== rawMarkets.length ||
-      flowIds.length !== rawFlows.length,
+      flowIds.length !== rawFlows.length ||
+      droppedSettlement,
   };
 }
 export function serializeBrief(brief: BriefContext) {

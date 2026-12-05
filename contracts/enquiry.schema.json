@@ -122,18 +122,8 @@
       "enum": [
         "not_sure",
         "bank",
-        "stablecoin",
         "other"
       ]
-    },
-    "settlementAsset": {
-      "type": "string",
-      "pattern": "^[A-Z0-9]{3,12}$"
-    },
-    "settlementNetwork": {
-      "type": "string",
-      "minLength": 2,
-      "maxLength": 80
     },
     "requirements": {
       "type": "string",

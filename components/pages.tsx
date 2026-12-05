@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import {
   countries,
   countryMethods,
+  marketStageLabel,
   pages,
   products,
   regions,
@@ -327,8 +328,8 @@ export function CountryPage({
             <p className="lead">{page.summary}</p>
             <AddButton marketId={country.id} label={page.primaryCta.label} />
             <div className="country-hero-status">
-              <span className="eyebrow">MARKET FOCUS</span>
-              <span>Scope to confirm</span>
+              <span className="eyebrow">MARKET STAGE</span>
+              <span>{marketStageLabel(country.stage)}</span>
             </div>
           </div>
           <Signature />
@@ -359,6 +360,13 @@ export function CountryPage({
             <div>
               <dt>Region</dt>
               <dd>{regions.find((r) => r.id === country.region)?.label}</dd>
+            </div>
+            <div>
+              <dt>Stage</dt>
+              <dd>
+                {marketStageLabel(country.stage)}
+                <span className="small muted">{country.stageNote}</span>
+              </dd>
             </div>
             <div>
               <dt>Local currency</dt>
@@ -551,6 +559,11 @@ export function DevelopersPage() {
                 title: "Pending",
                 body: "An instruction is in progress. Its outcome is not yet known.",
                 state: "pending",
+              },
+              {
+                title: "Unknown",
+                body: "The result cannot be confirmed yet. The payment stays reserved and is never resent elsewhere until the outcome is established.",
+                state: "unknown",
               },
               {
                 title: "Confirmed",

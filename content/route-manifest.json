@@ -165,23 +165,25 @@
     "path": "/markets/asia",
     "template": "T05",
     "title": "Asia",
-    "readiness": "core",
-    "indexing": "index",
-    "h1": "Asia. Start with the local detail.",
-    "primary_cta": "Explore India",
+    "readiness": "reserved",
+    "indexing": "noindex",
+    "h1": "Asia. Not in the current scope.",
+    "primary_cta": "Explore listed markets",
     "locale": "en",
-    "navigation": true,
+    "navigation": false,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "draft",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
       "title": "Asia | VolumeRail",
-      "description": "Start with India and the INR flow. Each market needs its own method and operating scope.",
+      "description": "No Asian market is in the current scope. Each market is assessed on its own before it is listed.",
       "canonicalPath": "/markets/asia",
       "ogAssetId": "og-asia"
     },
-    "ownerGates": []
+    "ownerGates": [
+      "Foundation v1.2: no Asian market selected. Publish only after a new market decision in the VolumeRail foundation."
+    ]
   },
   {
     "id": "latam",
@@ -200,7 +202,7 @@
     "requiredConnections": [],
     "meta": {
       "title": "Latin America | VolumeRail",
-      "description": "Start with Peru and the PEN flow. Local customer behaviour and method scope shape the setup.",
+      "description": "Peru is the expansion candidate after Ghana. Registration and PEN execution are confirmed before any route.",
       "canonicalPath": "/markets/latam",
       "ogAssetId": "og-latam"
     },
@@ -214,7 +216,7 @@
     "readiness": "core",
     "indexing": "index",
     "h1": "Africa. Start with the local detail.",
-    "primary_cta": "Explore a market",
+    "primary_cta": "Explore Ghana",
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
@@ -223,7 +225,7 @@
     "requiredConnections": [],
     "meta": {
       "title": "Africa | VolumeRail",
-      "description": "Explore Ghana and Kenya through their own currencies, mobile money context and operating requirements.",
+      "description": "Ghana is the first corridor in diligence and Tanzania is under research. Each market has its own currency, mobile money context and operating requirements.",
       "canonicalPath": "/markets/africa",
       "ogAssetId": "og-africa"
     },
@@ -234,14 +236,14 @@
     "path": "/markets/india",
     "template": "T06",
     "title": "India",
-    "readiness": "core",
-    "indexing": "index",
+    "readiness": "reserved",
+    "indexing": "noindex",
     "h1": "India. Build around the local flow.",
     "primary_cta": "Add India to your brief",
     "locale": "en",
-    "navigation": true,
+    "navigation": false,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "draft",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
@@ -250,7 +252,9 @@
       "canonicalPath": "/markets/india",
       "ogAssetId": "og-india"
     },
-    "ownerGates": []
+    "ownerGates": [
+      "Foundation v1.2: no-go for online money-game payments (S68–S69); other verticals not assessed. Publish only after a new market decision in the VolumeRail foundation."
+    ]
   },
   {
     "id": "peru",
@@ -269,7 +273,7 @@
     "requiredConnections": [],
     "meta": {
       "title": "Peru | VolumeRail",
-      "description": "Plan the PEN flow around local customer and recipient behaviour. Confirm how each proposed method connects to your operating model.",
+      "description": "Plan the PEN flow around local customer and recipient behaviour. Peru is the expansion candidate after Ghana; registration and payment-role requirements are confirmed before any route.",
       "canonicalPath": "/markets/peru",
       "ogAssetId": "og-peru"
     },
@@ -292,9 +296,32 @@
     "requiredConnections": [],
     "meta": {
       "title": "Ghana | VolumeRail",
-      "description": "Define the GHS collection or payout requirement and the mobile money context. Agree the provider scope, references and confirmation process.",
+      "description": "GHS collection and merchant-funded payouts over MTN Mobile Money, executed by a licensed local processor. This is the first corridor in diligence; no route is live yet.",
       "canonicalPath": "/markets/ghana",
       "ogAssetId": "og-ghana"
+    },
+    "ownerGates": []
+  },
+  {
+    "id": "tanzania",
+    "path": "/markets/tanzania",
+    "template": "T06",
+    "title": "Tanzania",
+    "readiness": "core",
+    "indexing": "index",
+    "h1": "Tanzania. Build around the local flow.",
+    "primary_cta": "Add Tanzania to your brief",
+    "locale": "en",
+    "navigation": true,
+    "publication": "blocked_until_content_and_claims_review",
+    "publicationState": "editorial_review",
+    "requiredEvidenceIds": [],
+    "requiredConnections": [],
+    "meta": {
+      "title": "Tanzania | VolumeRail",
+      "description": "A research candidate. Current payment regulation, licence scope and partner terms are reviewed before any TZS flow is scoped.",
+      "canonicalPath": "/markets/tanzania",
+      "ogAssetId": "og-tanzania"
     },
     "ownerGates": []
   },
@@ -303,14 +330,14 @@
     "path": "/markets/kenya",
     "template": "T06",
     "title": "Kenya",
-    "readiness": "core",
-    "indexing": "index",
+    "readiness": "reserved",
+    "indexing": "noindex",
     "h1": "Kenya. Build around the local flow.",
     "primary_cta": "Add Kenya to your brief",
     "locale": "en",
-    "navigation": true,
+    "navigation": false,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "draft",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
@@ -319,7 +346,9 @@
       "canonicalPath": "/markets/kenya",
       "ogAssetId": "og-kenya"
     },
-    "ownerGates": []
+    "ownerGates": [
+      "Foundation v1.2: deferred until gambling-payment approval, merchant and sponsor scope are verified (S59, S113). Publish only after a new market decision in the VolumeRail foundation."
+    ]
   },
   {
     "id": "compare",
@@ -384,7 +413,7 @@
     "requiredConnections": [],
     "meta": {
       "title": "iGaming | VolumeRail",
-      "description": "Plan payment flows around player journeys, merchant scope and the jurisdictions involved.",
+      "description": "Deposits and withdrawals for operators licensed where their players are, starting with Ghana. Eligibility is confirmed for each operator, product and market.",
       "canonicalPath": "/industries/igaming",
       "ogAssetId": "og-igaming"
     },
@@ -572,7 +601,7 @@
     "requiredConnections": [],
     "meta": {
       "title": "Company | VolumeRail",
-      "description": "VolumeRail is building its payment proposition around local market detail and a clear operating flow.",
+      "description": "VolumeRail is building a merchant payment service on licensed local processors, one corridor at a time, starting with Ghana.",
       "canonicalPath": "/company",
       "ogAssetId": "og-company"
     },
@@ -597,7 +626,7 @@
     "requiredConnections": [],
     "meta": {
       "title": "Operating trust | VolumeRail",
-      "description": "Understand the responsibilities, evidence and operating questions behind the proposed setup.",
+      "description": "Understand the responsibilities, the movement of funds and the evidence behind the proposed setup.",
       "canonicalPath": "/trust",
       "ogAssetId": "og-trust"
     },
