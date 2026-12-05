@@ -15,8 +15,9 @@ Open http://127.0.0.1:3000. For a production build, run `npm run build` and `npm
 
 ## Included
 
-- 37 blueprint routes and an additional accessible, JavaScript-free enquiry form at `/contact/basic`.
-- Five reserved route contracts remain hidden and return 404 until approved content exists.
+- 35 implemented blueprint routes and an additional accessible, JavaScript-free enquiry form at `/contact/basic`.
+- Eight reserved route contracts remain hidden and return 404 until approved content exists: the blueprint's five, plus Asia, India and Kenya after the Master Foundation v1.2 market decision.
+- Markets follow the foundation: Ghana (first corridor in diligence), Peru (expansion candidate) and Tanzania (research candidate). See `docs/FOUNDATION-ALIGNMENT.md`.
 - Market / method filters, URL state, comparison of up to three countries, country and product context, and a session-scoped Brief Rail.
 - Merchant, partner, technical and support enquiry branches; review, field errors, rate limits, unavailable and uncertain states, and safe retries.
 - Server-side JSON Schema and registry validation, same-origin checks, 16 KB body limit, honeypot, persistent rate limits and private receipt cookies.

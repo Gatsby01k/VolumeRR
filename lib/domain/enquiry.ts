@@ -13,8 +13,6 @@ const check = ajv.compile<WebsiteEnquiryPayload>(schema);
 const optionalStrings = [
   "name",
   "website",
-  "settlementAsset",
-  "settlementNetwork",
   "requirements",
   "supportReference",
   "industryId",

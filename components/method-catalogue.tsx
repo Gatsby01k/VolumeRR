@@ -23,7 +23,7 @@ export function MethodCatalogue() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="UPI, M-PESA…"
+              placeholder="MTN, Yape…"
             />
           </div>
         </label>

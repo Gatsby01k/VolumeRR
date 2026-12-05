@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { countries, products, routes } from "@/lib/content";
+import { countries, products, regions, routes } from "@/lib/content";
 import navigation from "@/content/navigation.json";
 import { Arrow } from "./icons";
 import { ContextLink, PreferencesButtons } from "./providers";
@@ -143,7 +143,7 @@ export function Foundation({ light = true }: { light?: boolean }) {
             the first flow.
           </h2>
           <p className="muted">
-            Local expertise. Global infrastructure.
+            Licensed local execution. One corridor at a time.
             <br />A clearer path from opportunity to operation.
           </p>
         </div>
@@ -261,12 +261,9 @@ export function Footer() {
             Built around local markets.
           </p>
           <div className="footer-regions">
-            {["ASIA", "LATAM", "AFRICA"].map((label, i) => (
-              <Link
-                key={label}
-                href={`/markets/${["asia", "latam", "africa"][i]}`}
-              >
-                {label}
+            {regions.map((region) => (
+              <Link key={region.id} href={`/markets/${region.id}`}>
+                {region.short}
                 <Arrow />
               </Link>
             ))}

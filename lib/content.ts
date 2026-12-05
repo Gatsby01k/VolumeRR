@@ -10,6 +10,7 @@ export {
   globalCopy,
   countryMethods,
   availabilityLabel,
+  marketStageLabel,
 } from "./registry";
 
 export interface PageCopy {

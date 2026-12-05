@@ -33,10 +33,9 @@
       "Which event and record should your system treat as authoritative?"
     ],
     "relatedCountryIds": [
-      "india",
-      "peru",
       "ghana",
-      "kenya"
+      "peru",
+      "tanzania"
     ],
     "evidenceIds": [],
     "publicationState": "editorial_review"
@@ -75,10 +74,9 @@
       "How will the recipient outcome and reconciliation record reach your team?"
     ],
     "relatedCountryIds": [
-      "india",
-      "peru",
       "ghana",
-      "kenya"
+      "peru",
+      "tanzania"
     ],
     "evidenceIds": [],
     "publicationState": "editorial_review"
@@ -101,26 +99,25 @@
       {
         "id": "2",
         "label": "Destination and timing",
-        "explanation": "Which currency, destination and scheduling conditions should be assessed?",
-        "nextQuestion": "Which currency, destination and scheduling conditions should be assessed?"
+        "explanation": "Which local-currency bank account, cut-off and schedule should be assessed?",
+        "nextQuestion": "Which local-currency bank account, cut-off and schedule should be assessed?"
       },
       {
         "id": "3",
         "label": "Records and exceptions",
-        "explanation": "How should fees, FX, references and differences appear in reporting?",
-        "nextQuestion": "How should fees, FX, references and differences appear in reporting?"
+        "explanation": "How should fees, references and differences appear in reporting?",
+        "nextQuestion": "How should fees, references and differences appear in reporting?"
       }
     ],
     "setupQuestions": [
       "What balance is being settled, by whom and under which agreement?",
-      "Which currency, destination and scheduling conditions should be assessed?",
-      "How should fees, FX, references and differences appear in reporting?"
+      "Which local-currency bank account, cut-off and schedule should be assessed?",
+      "How should fees, references and differences appear in reporting?"
     ],
     "relatedCountryIds": [
-      "india",
-      "peru",
       "ghana",
-      "kenya"
+      "peru",
+      "tanzania"
     ],
     "evidenceIds": [],
     "publicationState": "editorial_review"

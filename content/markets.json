@@ -1,23 +1,23 @@
 [
   {
-    "id": "india",
-    "iso2": "IN",
-    "name": "India",
-    "region": "asia",
-    "currency": "INR",
-    "currencyName": "Indian Rupee",
-    "timeZone": "Asia/Kolkata",
+    "id": "ghana",
+    "iso2": "GH",
+    "name": "Ghana",
+    "region": "africa",
+    "currency": "GHS",
+    "currencyName": "Ghanaian Cedi",
+    "timeZone": "Africa/Accra",
     "marketStatus": "focus",
-    "overview": "Start with the collection or payout scenario, local fields and INR reporting. Confirm the method, merchant scope and operating responsibilities before launch.",
+    "stage": "first_corridor",
+    "stageNote": "Processor contract, local classification and merchant eligibility are being confirmed. No route is live yet.",
+    "overview": "GHS collection and merchant-funded payouts over MTN Mobile Money, executed by a licensed local processor for locally licensed merchants. Settlement goes from the processor to the merchant’s verified bank account.",
     "methodIds": [
-      "upi",
-      "imps",
-      "neft"
+      "ghana-mobile-money"
     ],
     "availability": [
       {
         "state": "unverified",
-        "countryId": "india",
+        "countryId": "ghana",
         "flowId": "pay_in",
         "merchantConditions": [],
         "reviewedAt": null,
@@ -25,7 +25,7 @@
       },
       {
         "state": "unverified",
-        "countryId": "india",
+        "countryId": "ghana",
         "flowId": "payout",
         "merchantConditions": [],
         "reviewedAt": null,
@@ -33,7 +33,7 @@
       },
       {
         "state": "unverified",
-        "countryId": "india",
+        "countryId": "ghana",
         "flowId": "settlement",
         "merchantConditions": [],
         "reviewedAt": null,
@@ -41,10 +41,10 @@
       }
     ],
     "setupQuestions": [
-      "Which direction of funds do you need?",
-      "Which customer or recipient fields can you provide?",
-      "How should events and records reach your team?",
-      "Which settlement currency and timing should we discuss?"
+      "Which direction of funds do you need: collection, payouts or both?",
+      "Which licence covers your product and customers in Ghana?",
+      "How will payouts be funded at the processor before they are sent?",
+      "Which GHS bank account should receive settlement?"
     ],
     "reviewedAt": null,
     "evidenceIds": [],
@@ -59,7 +59,9 @@
     "currencyName": "Peruvian Sol",
     "timeZone": "America/Lima",
     "marketStatus": "focus",
-    "overview": "Plan the PEN flow around local customer and recipient behaviour. Confirm how each proposed method connects to your operating model.",
+    "stage": "expansion_candidate",
+    "stageNote": "Registration, payment-role requirements, PEN settlement and paid demand are confirmed before any route.",
+    "overview": "The expansion candidate after Ghana. Plan the PEN flow around local customer and recipient behaviour; registration and payment-role requirements are confirmed before any route.",
     "methodIds": [
       "yape",
       "plin"
@@ -92,8 +94,8 @@
     ],
     "setupQuestions": [
       "Which direction of funds do you need?",
+      "Which licence or registration covers your operation in Peru?",
       "Which customer or recipient fields can you provide?",
-      "How should events and records reach your team?",
       "Which settlement currency and timing should we discuss?"
     ],
     "reviewedAt": null,
@@ -101,22 +103,24 @@
     "publicationState": "editorial_review"
   },
   {
-    "id": "ghana",
-    "iso2": "GH",
-    "name": "Ghana",
+    "id": "tanzania",
+    "iso2": "TZ",
+    "name": "Tanzania",
     "region": "africa",
-    "currency": "GHS",
-    "currencyName": "Ghanaian Cedi",
-    "timeZone": "Africa/Accra",
+    "currency": "TZS",
+    "currencyName": "Tanzanian Shilling",
+    "timeZone": "Africa/Dar_es_Salaam",
     "marketStatus": "focus",
-    "overview": "Define the GHS collection or payout requirement and the mobile money context. Agree the provider scope, references and confirmation process.",
+    "stage": "research_candidate",
+    "stageNote": "Current payment regulation, licence scope, local entity and FX rules are still under review.",
+    "overview": "A research candidate in East Africa. Current regulation, licence scope and partner terms are not yet established.",
     "methodIds": [
-      "ghana-mobile-money"
+      "tanzania-mobile-money"
     ],
     "availability": [
       {
         "state": "unverified",
-        "countryId": "ghana",
+        "countryId": "tanzania",
         "flowId": "pay_in",
         "merchantConditions": [],
         "reviewedAt": null,
@@ -124,7 +128,7 @@
       },
       {
         "state": "unverified",
-        "countryId": "ghana",
+        "countryId": "tanzania",
         "flowId": "payout",
         "merchantConditions": [],
         "reviewedAt": null,
@@ -132,56 +136,7 @@
       },
       {
         "state": "unverified",
-        "countryId": "ghana",
-        "flowId": "settlement",
-        "merchantConditions": [],
-        "reviewedAt": null,
-        "evidenceIds": []
-      }
-    ],
-    "setupQuestions": [
-      "Which direction of funds do you need?",
-      "Which customer or recipient fields can you provide?",
-      "How should events and records reach your team?",
-      "Which settlement currency and timing should we discuss?"
-    ],
-    "reviewedAt": null,
-    "evidenceIds": [],
-    "publicationState": "editorial_review"
-  },
-  {
-    "id": "kenya",
-    "iso2": "KE",
-    "name": "Kenya",
-    "region": "africa",
-    "currency": "KES",
-    "currencyName": "Kenyan Shilling",
-    "timeZone": "Africa/Nairobi",
-    "marketStatus": "focus",
-    "overview": "Define the KES flow and the role of mobile money or bank transfers. Confirm recipient data, event meanings and reconciliation requirements.",
-    "methodIds": [
-      "mpesa"
-    ],
-    "availability": [
-      {
-        "state": "unverified",
-        "countryId": "kenya",
-        "flowId": "pay_in",
-        "merchantConditions": [],
-        "reviewedAt": null,
-        "evidenceIds": []
-      },
-      {
-        "state": "unverified",
-        "countryId": "kenya",
-        "flowId": "payout",
-        "merchantConditions": [],
-        "reviewedAt": null,
-        "evidenceIds": []
-      },
-      {
-        "state": "unverified",
-        "countryId": "kenya",
+        "countryId": "tanzania",
         "flowId": "settlement",
         "merchantConditions": [],
         "reviewedAt": null,

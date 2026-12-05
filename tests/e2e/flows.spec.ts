@@ -7,19 +7,20 @@ test("Market search, comparison limit and context-preserving brief", async ({
   await page.goto("/markets");
   await page
     .getByLabel("Search country or currency", { exact: true })
-    .fill("Кения");
+    .fill("Танзания");
   await expect(page.locator(".country-row")).toHaveCount(1);
   await page
     .getByRole("button", { name: "Clear filters", exact: true })
     .click();
-  for (const country of ["India", "Peru", "Ghana"])
+  // Foundation v1.2 scope: Ghana first, then Peru; Tanzania under research.
+  await expect(page.locator(".country-row")).toHaveCount(3);
+  await expect(page.locator(".country-row").first()).toContainText(
+    "First corridor in diligence",
+  );
+  for (const country of ["Ghana", "Peru", "Tanzania"])
     await page.getByLabel(`Compare ${country}`, { exact: true }).check();
-  await page.getByLabel("Compare Kenya", { exact: true }).click();
-  await expect(
-    page.getByLabel("Compare Kenya", { exact: true }),
-  ).not.toBeChecked();
   await expect(page.locator(".compare-toolbar")).toContainText(
-    "up to three markets",
+    "3 markets selected",
   );
   await page.getByRole("link", { name: "Compare setup", exact: true }).click();
   await page
@@ -30,7 +31,7 @@ test("Market search, comparison limit and context-preserving brief", async ({
     .getByRole("link", { name: "Review brief", exact: true })
     .click();
   await expect(page.locator(".enquiry-sidebar")).toContainText(
-    "India, Peru, Ghana",
+    "Ghana, Peru, Tanzania",
   );
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByRole("checkbox", { name: /^Payouts/ }).check();
@@ -61,15 +62,15 @@ test("Product context reaches country and enquiry", async ({ page }) => {
   await page
     .getByRole("button", { name: "Add payouts to your brief", exact: true })
     .click();
-  await page.getByRole("link", { name: "Kenya / KES", exact: true }).click();
+  await page.getByRole("link", { name: "Ghana / GHS", exact: true }).click();
   await page
-    .getByRole("button", { name: "Add Kenya to your brief", exact: true })
+    .getByRole("button", { name: "Add Ghana to your brief", exact: true })
     .click();
   await page
     .locator(".brief-rail")
     .getByRole("link", { name: "Review brief" })
     .click();
-  await expect(page.locator(".enquiry-sidebar")).toContainText("Kenya");
+  await expect(page.locator(".enquiry-sidebar")).toContainText("Ghana");
   await expect(page.locator(".enquiry-sidebar")).toContainText("Payouts");
 });
 
@@ -83,6 +84,15 @@ test("Mobile drawer is modal and returns keyboard focus", async ({ page }) => {
   await expect(trigger).toBeFocused();
 });
 
+test("Markets outside the foundation scope are not published", async ({
+  page,
+}) => {
+  for (const path of ["/markets/india", "/markets/kenya", "/markets/asia"]) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+  }
+});
+
 test("Unaccepted confirmation never reports success", async ({ page }) => {
   await page.goto("/contact/confirmation");
   await expect(
@@ -93,7 +103,7 @@ test("Unaccepted confirmation never reports success", async ({ page }) => {
 for (const path of [
   "/",
   "/markets",
-  "/markets/kenya",
+  "/markets/ghana",
   "/developers",
   "/contact",
 ])

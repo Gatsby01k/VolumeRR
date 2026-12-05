@@ -17,11 +17,18 @@ export const methods = methodData as MethodRecord[];
 export const industries = industryData as IndustryRecord[];
 export const globalCopy = ui;
 export const validSourceRoutes = routePaths;
-export const regions = [
-  { id: "asia", label: "Asia", short: "ASIA" },
-  { id: "latam", label: "Latin America", short: "LATAM" },
+const allRegions = [
   { id: "africa", label: "Africa", short: "AFRICA" },
+  { id: "latam", label: "Latin America", short: "LATAM" },
+  { id: "asia", label: "Asia", short: "ASIA" },
 ];
+/** Only regions with a listed market are offered (see content/market-scope.json). */
+export const regions = allRegions.filter((r) =>
+  countries.some((c) => c.region === r.id),
+);
+export function marketStageLabel(stage: CountryRecord["stage"]) {
+  return globalCopy.marketStage[stage];
+}
 export function countryMethods(id: string) {
   return methods.filter((m) => m.countryIds.includes(id));
 }

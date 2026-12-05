@@ -95,5 +95,10 @@
     "recoverable": "This section could not load. Please try again.",
     "copySuccess": "Copied.",
     "copyError": "Could not copy. Select the text to copy it manually."
+  },
+  "marketStage": {
+    "first_corridor": "First corridor in diligence",
+    "expansion_candidate": "Expansion candidate",
+    "research_candidate": "Research candidate"
   }
 }
