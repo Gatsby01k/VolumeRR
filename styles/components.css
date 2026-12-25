@@ -1,0 +1,588 @@
+/* Buttons are small covers: the cut corner lifts and shows the other side. */
+.button {
+  --face: var(--lime);
+  --text: var(--ink);
+  --under: linear-gradient(135deg, #fff, #e4e4da 36%, #8b8f80 50%);
+  --fold: 13px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 58px;
+  padding: 8px 34px 8px 24px;
+  font:
+    700 clamp(16px, 0.35vw + 12px, 19px) / 1.2 var(--font-body),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  background: var(--face);
+  color: var(--text);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--fold)),
+    calc(100% - var(--fold)) 100%,
+    0 100%
+  );
+  transition:
+    --fold 0.5s var(--ease),
+    background-color 0.2s;
+}
+.button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--fold);
+  height: var(--fold);
+  background: var(--under);
+}
+.button:hover,
+.button:focus-visible {
+  --fold: 27px;
+}
+.button:active {
+  --fold: 34px;
+}
+.button:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--text);
+}
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.5;
+  --fold: 13px;
+}
+.paper .button,
+.button.ink {
+  --face: var(--ink);
+  --text: var(--paper);
+  --under: linear-gradient(135deg, #e6ff7a, var(--lime) 40%, #7d9c00 50%);
+}
+.lime .button {
+  --face: var(--ink);
+  --text: var(--lime);
+  --under: linear-gradient(135deg, #ffffff, var(--paper) 40%, #a5a798 50%);
+}
+.dark .button:not(.ink) {
+  --face: var(--lime);
+  --text: var(--ink);
+  --under: linear-gradient(135deg, #fff, #e4e4da 36%, #8b8f80 50%);
+}
+.button.is-added {
+  --face: var(--graphite-high);
+  --text: var(--paper);
+  --under: linear-gradient(135deg, #e6ff7a, var(--lime) 40%, #7d9c00 50%);
+}
+.paper .button.is-added {
+  --face: var(--lime);
+  --text: var(--ink);
+  --under: linear-gradient(135deg, #46565b, #1c2427 42%, #050707 50%);
+}
+
+/* Links are rails: a hairline, and value running along it. */
+.link-line {
+  --pulse: currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding-block: 9px 8px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--pulse), var(--pulse)),
+    linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size:
+    38% 5px,
+    100% 1px;
+  background-position:
+    -62% 100%,
+    0 calc(100% - 2px);
+  transition: background-position 0.75s var(--ease);
+}
+.link-line:is(:hover, :focus-visible) {
+  background-position:
+    162% 100%,
+    0 calc(100% - 2px);
+}
+.dark .link-line {
+  --pulse: var(--lime);
+}
+.link-line .vr-icon {
+  width: 0.95em;
+  height: 0.95em;
+}
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+.text-button:hover {
+  text-decoration-color: currentColor;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.vr-icon {
+  flex: none;
+}
+
+/* Choices */
+.chip,
+.filter-toggles button,
+.purpose-options button,
+.journey-choices button {
+  --fold: 9px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 20px 6px 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  color: var(--fg);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--fold)),
+    calc(100% - var(--fold)) 100%,
+    0 100%
+  );
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    --fold 0.4s var(--ease);
+}
+:is(
+  .chip,
+  .filter-toggles button,
+  .purpose-options button,
+  .journey-choices button
+):hover {
+  background: color-mix(in srgb, var(--fg) 15%, transparent);
+  --fold: 15px;
+}
+:is(
+  .chip.selected,
+  .chip[aria-pressed="true"],
+  .filter-toggles button[aria-pressed="true"],
+  .purpose-options button[aria-pressed="true"],
+  .journey-choices button[aria-pressed="true"]
+) {
+  background: var(--lime);
+  color: var(--ink);
+}
+.paper
+  :is(
+    .chip.selected,
+    .chip[aria-pressed="true"],
+    .filter-toggles button[aria-pressed="true"],
+    .purpose-options button[aria-pressed="true"],
+    .journey-choices button[aria-pressed="true"]
+  ) {
+  background: var(--ink);
+  color: var(--paper);
+}
+:is(
+  .chip,
+  .filter-toggles button,
+  .purpose-options button,
+  .journey-choices button
+):focus-visible {
+  outline-offset: -4px;
+  outline-color: currentColor;
+}
+.chip .vr-icon {
+  opacity: 0.75;
+}
+.choice-chips,
+.filter-toggles,
+.purpose-options,
+.journey-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Fields */
+input:not([type="checkbox"], [type="radio"], [type="range"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid var(--field-line);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--fg);
+  font-size: max(16px, 1em);
+  line-height: 1.4;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+textarea {
+  resize: vertical;
+}
+select {
+  appearance: none;
+  padding-right: 48px;
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent 48%,
+      currentColor 49% 58%,
+      transparent 59%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 48%,
+      currentColor 49% 58%,
+      transparent 59%
+    );
+  background-size: 8px 8px;
+  background-repeat: no-repeat;
+  background-position:
+    right 24px center,
+    right 17px center;
+}
+:is(
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea
+):hover {
+  border-color: var(--fg);
+}
+:is(
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea
+):focus-visible {
+  outline: 0;
+  border-color: var(--fg);
+  box-shadow: inset 5px 0 var(--fg);
+}
+[aria-invalid="true"]:is(input, select, textarea) {
+  border-color: var(--error);
+  box-shadow: inset 5px 0 var(--error);
+}
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+input:is([type="checkbox"], [type="radio"]) {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 1.5px solid var(--field-line);
+  background: var(--field);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+input[type="radio"] {
+  border-radius: 50%;
+}
+input:is([type="checkbox"], [type="radio"])::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+  clip-path: polygon(8% 48%, 0 58%, 38% 94%, 100% 16%, 89% 7%, 37% 72%);
+  transform: scale(0);
+  transition: transform 0.25s var(--ease);
+}
+input[type="radio"]::before {
+  clip-path: circle(42%);
+}
+input:is([type="checkbox"], [type="radio"]):checked {
+  background: var(--lime);
+  border-color: var(--ink);
+}
+.dark input:is([type="checkbox"], [type="radio"]):checked {
+  border-color: var(--lime);
+}
+input:is([type="checkbox"], [type="radio"]):checked::before {
+  transform: none;
+}
+input:is([type="checkbox"], [type="radio"]):disabled {
+  opacity: 0.65;
+}
+.field-label,
+.catalogue-filters label {
+  display: block;
+  margin-top: 26px;
+  font-weight: 650;
+}
+:is(.field-label, .catalogue-filters label)
+  > :is(input, select, textarea, .search-field) {
+  margin-top: 10px;
+  font-weight: 450;
+}
+.field-label .muted {
+  font-weight: 450;
+}
+.field-label > .small {
+  display: block;
+  margin-top: 8px;
+}
+.field-error {
+  display: block;
+  margin-top: 8px;
+  font-weight: 650;
+  font-size: var(--text-small);
+}
+.checkline {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+}
+.form-choice-group {
+  margin-top: 26px;
+}
+.form-choice-group legend {
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.search-field {
+  position: relative;
+}
+.search-field > .vr-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.search-field input {
+  padding-left: 52px;
+  padding-right: 52px;
+}
+.search-field button {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+}
+.inline-notice,
+.article-notice {
+  margin-block: 22px;
+  padding: 16px 20px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  box-shadow: inset 5px 0 var(--fg);
+}
+.dark .inline-notice {
+  box-shadow: inset 5px 0 var(--lime);
+}
+.error-summary {
+  margin-block: 26px;
+  padding: 20px 24px;
+  background: var(--field);
+  box-shadow: inset 6px 0 var(--red);
+}
+.error-summary :is(h2, h3) {
+  font-size: 1.15em;
+}
+.error-summary ul {
+  margin-top: 10px;
+}
+.error-summary li {
+  padding-block: 4px;
+}
+.error-summary .button {
+  margin-top: 18px;
+}
+
+/* Disclosure rows, link rows, definition rows share one rhythm. */
+.rows > * {
+  border-top: 1px solid var(--rule);
+}
+.rows > :last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.row-link,
+.editorial-list > a {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(20px, 1.7vw, 32px);
+  font:
+    500 var(--text-row) / 1.15 var(--font-display),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  transition:
+    font-variation-settings 0.35s var(--ease),
+    font-weight 0.35s var(--ease);
+}
+:is(.row-link, .editorial-list > a)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -3px;
+  height: 5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease);
+}
+.dark :is(.row-link, .editorial-list > a)::before {
+  background: var(--lime);
+}
+:is(.row-link, .editorial-list > a):is(:hover, :focus-visible) {
+  font-weight: 800;
+}
+:is(.row-link, .editorial-list > a):is(:hover, :focus-visible)::before {
+  transform: none;
+  transform-origin: left;
+}
+:is(.row-link, .editorial-list > a) .vr-icon {
+  align-self: center;
+  width: 0.72em;
+  height: 0.72em;
+}
+details {
+  border-top: 1px solid var(--rule);
+}
+details:last-of-type {
+  border-bottom: 1px solid var(--rule);
+}
+details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 72px;
+  padding-block: 18px;
+  font-weight: 650;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+}
+details .mark-upright {
+  transition: transform 0.35s var(--ease);
+  transform-origin: center;
+}
+details[open] .mark-upright {
+  transform: scaleY(0);
+}
+details > p {
+  padding: 0 40px 26px 0;
+  max-width: 40em;
+}
+.data-list > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.42fr) 1fr;
+  gap: 24px;
+  padding-block: 20px;
+  border-top: 1px solid var(--rule);
+}
+.data-list > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.data-list dt {
+  color: var(--muted);
+}
+.data-list dd {
+  font-weight: 600;
+}
+.data-list dd .small {
+  display: block;
+  margin-top: 6px;
+  font-weight: 450;
+}
+.status-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+}
+
+/* Code */
+.code-specimen {
+  margin-top: 30px;
+  background: var(--graphite);
+  color: var(--paper);
+  --muted: var(--muted-dark);
+  --rule: var(--line-dark);
+  --focus: var(--lime);
+}
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 10px 6px 22px;
+  border-bottom: 1px solid var(--rule);
+}
+.code-head button {
+  min-height: 48px;
+  padding: 0 14px;
+  font-weight: 700;
+}
+.code-specimen pre {
+  margin: 0;
+  padding: 24px 22px;
+  overflow-x: auto;
+  font:
+    500 15px/1.75 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+}
+.code-specimen > p {
+  padding: 0 22px 20px;
+}
+.empty-state {
+  padding-block: clamp(48px, 7vw, 120px);
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+/* Entrances: text settles, never blocks reading. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html:not([data-motion="reduced"]) .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 62%;
+    }
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 64px;
+  }
+}

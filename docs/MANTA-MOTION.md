@@ -1,5 +1,7 @@
 # Manta choreography correction
 
+> Record of the version of 6 November 2026. Manta is now drawn in real time and holds the cover on the home page; the current behaviour is in `DESIGN.md`. The rules for events and receipts below still apply.
+
 The initial implementation supplied only a static poster and generic transforms. It did not implement the interaction storyboard in full. This follow-up connects the character to the actual market and enquiry journeys.
 
 ## What Manta does

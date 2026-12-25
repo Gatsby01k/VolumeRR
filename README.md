@@ -2,6 +2,8 @@
 
 Implementation of the VolumeRail Website Blueprint v1 and the supplied Brand Assets v1. English UI, original Unbounded / Manrope fonts, the approved wordmark and Manta assets.
 
+The design, its rules, where each part lives and what has been verified: `docs/DESIGN.md`.
+
 ## Run
 
 Node.js 24 or newer is required for the built-in SQLite database.
@@ -23,6 +25,7 @@ Open http://127.0.0.1:3000. For a production build, run `npm run build` and `npm
 - Server-side JSON Schema and registry validation, same-origin checks, 16 KB body limit, honeypot, persistent rate limits and private receipt cookies.
 - Atomic SQLite enquiry + outbox transactions, stable idempotency keys, duplicate / conflict handling, and a separately retryable signed delivery worker.
 - Reduced motion, Manta visibility and storage preferences; responsive native navigation and comparison layouts.
+- Drawings in plain WebGL2 without a library, with complete versions for reduced motion, no WebGL, no JavaScript and high contrast.
 - Content, routes, contracts, design tokens, fonts, asset provenance and the original written specifications are versioned alongside the code.
 
 ## Public enquiries and release configuration
@@ -48,14 +51,18 @@ node --import tsx scripts/measure-assets.ts
 
 Unit / integration tests use synthetic data and temporary databases. They cover the supplied enquiry fixtures, registry checks, browser-storage allowlisting, transaction rollback, duplicate and conflict behavior, protected receipt access, rate limiting and the native HTML form transport. The smoke script requires a running local server and writes `docs/http-verification.json`.
 
-Browser QA covers the supplied seven viewport widths and the market → compare → brief → enquiry path. Its observed results are recorded in `docs/IMPLEMENTATION.md`.
+The browser suite is `npm run test:e2e`. It needs the Playwright Chromium browser, or it can use an installed Chrome against a running build:
 
-The repeatable browser suite is `npm run test:e2e` (install the Playwright Chromium browser first). Live browser checks were performed in this desktop session; the separate Playwright / axe suite was not run. The implementation report records remaining release inputs and the initial JavaScript budget gap.
+```sh
+E2E_CHANNEL=chrome E2E_URL=http://127.0.0.1:3000 npm run test:e2e
+```
+
+It covers the market → compare → brief → enquiry path, axe checks, the opening scene, the page change, reduced motion, and the site without WebGL and without JavaScript. The latest results, the JavaScript budget gap and what has not been verified are in `docs/DESIGN.md`. The inputs still required for release are in `docs/IMPLEMENTATION.md`.
 
 ## Assets
 
-Manta now has an event-driven pose atlas and a synchronized 800 ms paper-edge reveal. Market exploration, brief updates, validation and accepted receipts have distinct gestures; the brief impulse travels to the actual brief button. Only one instance is visible, including a small rail companion on mobile. System/user reduced motion, off-screen suspension, hide/show, static fallback and accepted-receipt gating remain available. See `docs/MANTA-MOTION.md` for the exact implementation and validation record.
+Manta is drawn in real time from the approved image on a rig written for this site (`lib/manta`); both original archives omit a GLB, rig and animation clips. Market exploration, brief updates, validation and accepted receipts have distinct gestures, and only one instance is visible at a time. `docs/DESIGN.md` lists the current behaviour; `docs/MANTA-MOTION.md` is the record of the first version.
 
-Both original archives omit a GLB, rig and animation clips. The new poses are pre-rendered 2D assets generated from the approved reference, not a supplied real-time 3D model. The site works without WebGL. Font licenses are in `public/fonts`; brand provenance is in `public/brand/PROVENANCE.md`.
+The first load gets Latin cuts of the two fonts, made by `scripts/subset-fonts.mjs`; the complete files load for other characters. Font licenses are in `public/fonts`; brand provenance is in `public/brand/PROVENANCE.md`.
 
 Raw handoff archives and temporary renderings stay in the ignored `.handoff` folder. No private form submissions, environment files or runtime databases are committed.

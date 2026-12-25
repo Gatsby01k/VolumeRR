@@ -1,22 +1,52 @@
 :root {
+  /* The cover: graphite skin outside, lime lining inside. */
   --graphite: #090c0d;
-  --graphite-raised: #14191b;
+  --graphite-raised: #12181a;
   --graphite-inset: #0d1112;
-  --paper: #f1f0e9;
-  --paper-raised: #faf9f4;
-  --ink: #101719;
-  --silver: #cbd0d2;
-  --muted-dark: #aab3b6;
-  --muted-light: #586366;
-  --line-dark: #354044;
-  --line-light: #b6bec0;
+  --graphite-high: #1b2326;
   --lime: #cdff00;
   --lime-hover: #deff4d;
+  --lime-deep: #8fb300;
+  --olive: #2f3a00;
+  /* What the cover protects: paper and ink. */
+  --paper: #f1f0e9;
+  --paper-raised: #faf9f4;
+  --paper-deep: #e5e4db;
+  --ink: #101719;
+  --silver: #cbd0d2;
+  /* Terminal, attention. Never decoration on its own. */
   --red: #ff251e;
+  --muted-dark: #aab3b6;
+  --muted-light: #586366;
+  --line-dark: #2b3538;
+  --line-light: #c2c7c2;
   --error-light: #a31c17;
   --error-dark: #ff7a73;
   --focus-light: #345100;
   --input-border-dark: #748287;
   --input-border-light: #69777b;
+
+  --font-body: var(--font-body-latin), var(--font-body-rest);
+  --font-display: var(--font-display-latin), var(--font-display-rest);
+
+  --gutter: clamp(20px, 2.78vw, 72px);
+  --wrap: 2560px;
+  /* Where the text of a full-width scene starts: in line with the wrap. */
+  --edge: max(var(--gutter), calc(50vw - var(--wrap) / 2 + var(--gutter)));
+  --section: clamp(84px, 11vw, 208px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-both: cubic-bezier(0.66, 0, 0.2, 1);
+
+  --text-small: clamp(14px, 0.94rem, 16px);
+  --text-body: clamp(16.5px, 0.55vw + 12px, 20px);
+  --text-lead: clamp(18.5px, 0.95vw + 11px, 29px);
+  --text-row: clamp(21px, 1.35vw + 13px, 38px);
+  --text-title: clamp(34px, 4.7vw, 92px);
+  --text-shout: clamp(40px, 7.3vw, 144px);
+  --header: 76px;
+}
+@property --fold {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 12px;
 }

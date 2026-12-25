@@ -1,0 +1,89 @@
+/* Page change: the old page is pulled off like a cover, lime is its lining.
+   Both pages are the browser's own pictures of the screen, so the cost does not
+   grow with their length. The fold is the line x * .848 + y * .53 = --turn-at
+   and moves in components/page-turn.tsx. */
+@property --turn-at {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --turn-flap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.page {
+  min-height: 100svh;
+}
+/* Its leaving starts the change, and its layer carries the lining. */
+.page-cue {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(*),
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-group(root) {
+  z-index: 0;
+}
+::view-transition-group(.page-cue) {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  background: linear-gradient(
+    122deg,
+    #4a5c0000 calc(var(--turn-at) - var(--turn-flap) - 1px),
+    #4a5c00 calc(var(--turn-at) - var(--turn-flap)),
+    var(--lime) calc(var(--turn-at) - var(--turn-flap) + 26px),
+    var(--lime) calc(var(--turn-at) - var(--turn-flap) * 0.42),
+    #e9ff8a calc(var(--turn-at) - var(--turn-flap) * 0.2),
+    #93b600 calc(var(--turn-at) - var(--turn-flap) * 0.08),
+    #4a5c00 var(--turn-at),
+    #4a5c0000 calc(var(--turn-at) + 1px)
+  );
+}
+::view-transition-image-pair(.page-cue) {
+  display: none;
+}
+::view-transition-group(site-header) {
+  z-index: 3;
+}
+::view-transition-group(brief-rail) {
+  z-index: 4;
+}
+/* What is left of the old page: everything above the lining. */
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-old(root),
+::view-transition-old(site-header) {
+  --at: calc(var(--turn-at) - var(--turn-flap));
+  clip-path: polygon(
+    calc(var(--at) * 0.848 - 106vmax) calc(var(--at) * 0.53 + 169.6vmax),
+    calc(var(--at) * 0.848 + 106vmax) calc(var(--at) * 0.53 - 169.6vmax),
+    calc(var(--at) * 0.848 - 63.6vmax) calc(var(--at) * 0.53 - 275.6vmax),
+    calc(var(--at) * 0.848 - 275.6vmax) calc(var(--at) * 0.53 + 63.6vmax)
+  );
+}
+/* The new bar comes out from under the fold together with its page. */
+::view-transition-new(site-header) {
+  --at: var(--turn-at);
+  clip-path: polygon(
+    calc(var(--at) * 0.848 - 106vmax) calc(var(--at) * 0.53 + 169.6vmax),
+    calc(var(--at) * 0.848 + 106vmax) calc(var(--at) * 0.53 - 169.6vmax),
+    calc(var(--at) * 0.848 + 275.6vmax) calc(var(--at) * 0.53 - 63.6vmax),
+    calc(var(--at) * 0.848 + 63.6vmax) calc(var(--at) * 0.53 + 275.6vmax)
+  );
+}

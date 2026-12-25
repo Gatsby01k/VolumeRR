@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { countries, methods } from "@/lib/registry";
-import { Arrow, SearchIcon } from "./icons";
+import { SearchIcon, SelectionMark } from "./icons";
+
 export function MethodCatalogue() {
   const [q, setQ] = useState("");
   const [country, setCountry] = useState("");
@@ -15,17 +16,18 @@ export function MethodCatalogue() {
   );
   return (
     <div className="method-catalogue">
+      <h2 className="sr-only">Local methods</h2>
       <div className="catalogue-filters">
         <label>
           Search methods
-          <div className="search-field">
+          <span className="search-field">
             <SearchIcon />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="MTN, Yape…"
             />
-          </div>
+          </span>
         </label>
         <label>
           Country
@@ -61,15 +63,17 @@ export function MethodCatalogue() {
         {found.map((m) => (
           <details key={m.id}>
             <summary>
-              <span className="eyebrow">{m.category.replaceAll("_", " ")}</span>
               <h3>{m.name}</h3>
               <span className="muted">
                 {m.countryIds
                   .map((id) => countries.find((c) => c.id === id)?.name)
                   .join(", ")}
+                <span className="capitalize">
+                  {m.category.replaceAll("_", " ")}
+                </span>
               </span>
               <span className="status-tag">Scope to confirm</span>
-              <span aria-hidden="true">+</span>
+              <SelectionMark />
             </summary>
             <div className="method-detail">
               <p>
@@ -77,7 +81,7 @@ export function MethodCatalogue() {
                 availability through VolumeRail. Discuss the country, merchant
                 scope and direction of funds.
               </p>
-              <div>
+              <div className="actions">
                 {m.contextSourceUrls.map((url, i) => (
                   <a
                     key={url}
@@ -87,13 +91,11 @@ export function MethodCatalogue() {
                     className="link-line"
                   >
                     {i ? "Further context" : "Primary method source"}
-                    <Arrow />
                   </a>
                 ))}
                 {m.countryIds.map((id) => (
                   <Link className="link-line" key={id} href={`/markets/${id}`}>
                     Explore {countries.find((c) => c.id === id)?.name}
-                    <Arrow />
                   </Link>
                 ))}
               </div>
@@ -106,13 +108,14 @@ export function MethodCatalogue() {
           <h2>No matching methods.</h2>
           <button
             className="button"
+            type="button"
             onClick={() => {
               setQ("");
               setCountry("");
               setCategory("");
             }}
           >
-            Clear filters <Arrow />
+            Clear filters
           </button>
         </div>
       )}

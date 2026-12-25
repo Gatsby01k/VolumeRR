@@ -1,5 +1,5 @@
 import { gzipSync } from "node:zlib";
-import { writeFileSync } from "node:fs";
+import { statSync, writeFileSync } from "node:fs";
 
 async function main() {
   const origin = process.env.SMOKE_URL || "http://127.0.0.1:3000";
@@ -42,7 +42,7 @@ async function main() {
     allJsGzipBytes: sum("js"),
     modernJsGzipBytes: sum("js", true),
     cssGzipBytes: sum("css"),
-    heroPosterBytes: 28302,
+    heroPosterBytes: statSync("public/brand/manta-hero.webp").size,
     budgets: { initialJsGzipBytes: 130 * 1024, cssGzipBytes: 40 * 1024 },
     assets: sizes,
   };

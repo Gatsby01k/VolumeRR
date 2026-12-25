@@ -1,0 +1,62 @@
+/* High-contrast themes choose the colours; shape has to carry the meaning. */
+@media (forced-colors: active) {
+  .button,
+  .chip,
+  .icon-button,
+  :is(
+      .filter-toggles,
+      .purpose-options,
+      .journey-choices,
+      .state-tabs,
+      .payment-resend
+    )
+    button {
+    border: 1px solid;
+    clip-path: none;
+  }
+  .button::after {
+    display: none;
+  }
+  :is(.chip.selected, .chip[aria-pressed="true"], button[aria-pressed="true"]) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  input:is([type="checkbox"], [type="radio"]):checked {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+  }
+  input:is([type="checkbox"], [type="radio"]):checked::before {
+    forced-color-adjust: none;
+    background: HighlightText;
+  }
+  .form-progress button::before {
+    forced-color-adjust: none;
+    background: GrayText;
+  }
+  .form-progress button::after,
+  .lift-markets li > a[data-active="true"]::before {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .note,
+  .payment-record,
+  .nav-dropdown {
+    border: 1px solid;
+    clip-path: none;
+  }
+}
+/* Ink on a dark theme: the engraving is printed in reverse. */
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .paper canvas:not(.manta, .manta canvas) {
+    filter: invert(1);
+  }
+  .wordmark .on-light {
+    display: none !important;
+  }
+  .wordmark .on-dark {
+    display: block !important;
+  }
+}

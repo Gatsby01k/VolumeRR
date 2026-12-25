@@ -129,6 +129,7 @@
     {
       "label": "Explore",
       "items": [
+        "/industries/igaming",
         "/developers",
         "/partners",
         "/company",

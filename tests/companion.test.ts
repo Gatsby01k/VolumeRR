@@ -77,9 +77,9 @@ test("Reveal is a bounded 800 ms sequence, with the lifting phase at 300 ms", ()
   assert.equal(revealTimeline[2].phase, "lift");
   assert.equal(revealTimeline.at(-1)?.phase, "ready");
 });
-test("The full pre-rendered Manta experience fits its 180 KiB asset / code budget", () => {
+test("The complete Manta rig fits its 180 KiB asset / code budget", () => {
   const assets =
-    statSync("public/brand/manta-poses-v2.webp").size +
+    statSync("public/brand/manta-ready-v3.webp").size +
     statSync("public/brand/manta.webp").size +
     statSync("public/brand/manta-small.webp").size;
   const source = [
@@ -87,6 +87,11 @@ test("The full pre-rendered Manta experience fits its 180 KiB asset / code budge
     "components/manta-scene.tsx",
     "components/providers.tsx",
     "lib/domain/companion.ts",
+    "lib/manta/motion.ts",
+    "lib/manta/renderer.ts",
+    "lib/manta/paper.ts",
+    "lib/manta/rig.json",
+    "lib/manta/silhouette.json",
     "styles/manta.css",
   ].map((p) => readFileSync(p));
   assert(assets + gzipSync(Buffer.concat(source)).length < 180 * 1024);

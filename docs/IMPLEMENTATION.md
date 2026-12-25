@@ -1,5 +1,7 @@
 # VolumeRail implementation record
 
+> Record of the version of 6 November 2026. The composition, the motion and the measurements have changed since; see `DESIGN.md`. The list of inputs required for release still applies.
+
 Implemented from the Website Blueprint v1 and Brand Assets v1 on 6 November 2026. The subsequent Manta choreography correction is documented in `MANTA-MOTION.md`.
 
 ## Delivered

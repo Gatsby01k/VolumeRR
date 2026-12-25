@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import {
@@ -11,42 +11,66 @@ import {
   marketStageLabel,
 } from "@/lib/registry";
 import type { PageCopy } from "@/lib/content";
-import { Arrow, SearchIcon, Close } from "./icons";
+import type { MarketId } from "./gl/relief";
+import { FlatPortrait } from "./flat-portrait";
+import { Headline } from "./headline";
+import { SearchIcon, Close, SelectionMark } from "./icons";
+import { Portraits } from "./portraits";
 import { useBrief, Manta } from "./providers";
-import { Signature, Eyebrow } from "./common";
 
 const methodTypes = [
   { id: "instant_bank", label: "Instant bank" },
   { id: "bank_transfer", label: "Bank transfer" },
   { id: "wallet", label: "Wallet" },
   { id: "mobile_money", label: "Mobile money" },
-];
+].filter((type) =>
+  countries.some((c) => countryMethods(c.id).some((m) => m.category === type.id)),
+);
 const searchAliases: Record<string, string> = {
   ghana: "ghana gh гана mtn momo",
   peru: "peru pe перу perú",
   tanzania: "tanzania tz танзания tanzanie",
 };
-export function MarketDirectory({
+const plain = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+const limit =
+  "You can compare up to three markets. Remove one to add another.";
+
+type DirectoryProps = { page: PageCopy; preset?: string };
+
+/** The printed page lists every market; the address narrows the list. */
+export function MarketDirectory(props: DirectoryProps) {
+  return (
+    <Suspense fallback={<Directory {...props} search="" />}>
+      <AddressedDirectory {...props} />
+    </Suspense>
+  );
+}
+function AddressedDirectory(props: DirectoryProps) {
+  return <Directory {...props} search={useSearchParams().toString()} />;
+}
+
+function Directory({
   page,
   preset = "",
-}: {
-  page: PageCopy;
-  preset?: string;
-}) {
-  const searchParams = useSearchParams();
+  search,
+}: DirectoryProps & { search: string }) {
   const path = usePathname();
   const router = useRouter();
-  const [q, setQ] = useState(searchParams.get("q")?.slice(0, 80) || "");
-  const [region, setRegion] = useState(searchParams.get("region") || preset);
-  const [flow, setFlow] = useState(searchParams.get("flow") || "");
+  const initial = new URLSearchParams(search);
+  const [q, setQ] = useState(initial.get("q")?.slice(0, 80) || "");
+  const [region, setRegion] = useState(initial.get("region") || preset);
+  const [flow, setFlow] = useState(initial.get("flow") || "");
   const [methodType, setMethodType] = useState(
-    searchParams.get("methodType") || "",
+    initial.get("methodType") || "",
   );
   const [compare, setCompare] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const [invalid, setInvalid] = useState(false);
   const { brief, toggleMarket, announce, signalCompanion } = useBrief();
-  const search = searchParams.toString();
   useEffect(() => {
     const p = new URLSearchParams(search);
     const r = p.get("region") || preset;
@@ -102,13 +126,8 @@ export function MarketDirectory({
   };
   const toggleCompare = (id: string) => {
     if (!compare.includes(id) && compare.length === 3) {
-      setMessage(
-        "You can compare up to three markets. Remove one to add another.",
-      );
-      announce(
-        "You can compare up to three markets. Remove one to add another.",
-        "attention",
-      );
+      setMessage(limit);
+      announce(limit, "attention");
       return;
     }
     const next = compare.includes(id)
@@ -125,16 +144,9 @@ export function MarketDirectory({
     (c) =>
       (!region || c.region === region) &&
       (!q ||
-        `${c.name} ${c.currency} ${c.currencyName} ${searchAliases[c.id]}`
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .includes(
-            q
-              .toLowerCase()
-              .normalize("NFD")
-              .replace(/[\u0300-\u036f]/g, ""),
-          )) &&
+        plain(
+          `${c.name} ${c.currency} ${c.currencyName} ${searchAliases[c.id]}`,
+        ).includes(plain(q))) &&
       (!flow || c.availability.some((a) => a.flowId === flow)) &&
       (!methodType ||
         countryMethods(c.id).some((m) => m.category === methodType)),
@@ -148,52 +160,78 @@ export function MarketDirectory({
       .join(",");
   return (
     <>
-      <section className="directory-hero dark">
+      <section className="directory-hero paper">
+        <Portraits
+          markets={filtered.map((c) => c.id as MarketId)}
+          className="directory-print"
+          fallback={filtered.map((c) => (
+            <FlatPortrait
+              key={c.id}
+              market={c.id as MarketId}
+              pitch={26}
+            />
+          ))}
+          compose={(w, h) =>
+            w > h * 1.1
+              ? {
+                  area: [0, 50 + w * 0.126, w, h * 1.03],
+                  fade: [-60, 1, 112 + w * 0.126, 26],
+                  gap: Math.max(4.4, h / 130),
+                }
+              : {
+                  area: [0, h * 0.42, w * 0.97, h * 0.98],
+                  fade: [-60, 1, h * 0.46, h * 0.03],
+                  gap: 4.4,
+                }
+          }
+        />
         <div className="wrap">
-          <div className="directory-title">
-            <Eyebrow>{page.eyebrow}</Eyebrow>
-            <h1>{page.h1}</h1>
-            <p className="lead">{page.summary}</p>
-          </div>
-          <Signature />
-          <div className="market-filters paper">
-            <label htmlFor="market-search">Search country or currency</label>
-            <div className="search-field">
-              <SearchIcon />
-              <input
-                id="market-search"
-                value={q}
-                maxLength={80}
-                placeholder="Ghana, GHS, Peru…"
-                onChange={(e) => {
-                  setQ(e.target.value);
-                  changeFilter("q", e.target.value);
-                }}
-              />
-              {q && (
-                <button
-                  aria-label="Clear search"
-                  onClick={() => {
-                    setQ("");
-                    changeFilter("q", "");
+          <Headline text={page.h1} />
+          <p className="lead">{page.summary}</p>
+        </div>
+      </section>
+      <section className="paper market-results">
+        <div className="wrap">
+          <Manta slot="market" className="market-manta" />
+          <div className="market-filters">
+            <label htmlFor="market-search" className="market-search">
+              Search country or currency
+              <span className="search-field">
+                <SearchIcon />
+                <input
+                  id="market-search"
+                  value={q}
+                  maxLength={80}
+                  placeholder="Ghana, GHS, Peru…"
+                  onChange={(e) => {
+                    setQ(e.target.value);
+                    changeFilter("q", e.target.value);
                   }}
-                >
-                  <Close />
-                </button>
-              )}
-            </div>
+                />
+                {q && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      setQ("");
+                      changeFilter("q", "");
+                    }}
+                  >
+                    <Close />
+                  </button>
+                )}
+              </span>
+            </label>
             <fieldset>
-              <legend>Regions</legend>
+              <legend>Region</legend>
               <div className="filter-toggles">
                 {[
-                  { id: "", label: "All regions" },
-                  ...regions.map((r) => ({
-                    id: r.id,
-                    label: r.id === "latam" ? "LATAM" : r.label,
-                  })),
+                  { id: "", label: "All" },
+                  ...regions.map((r) => ({ id: r.id, label: r.label })),
                 ].map((r) => (
                   <button
                     key={r.id}
+                    type="button"
                     aria-pressed={region === r.id}
                     onClick={() => {
                       setRegion(r.id);
@@ -206,11 +244,12 @@ export function MarketDirectory({
               </div>
             </fieldset>
             <fieldset>
-              <legend>Flow type</legend>
+              <legend>Flow</legend>
               <div className="filter-toggles">
-                {[{ id: "", title: "All products" }, ...products].map((p) => (
+                {[{ id: "", title: "All" }, ...products].map((p) => (
                   <button
                     key={p.id}
+                    type="button"
                     aria-pressed={flow === p.id}
                     onClick={() => {
                       setFlow(p.id);
@@ -241,138 +280,105 @@ export function MarketDirectory({
               </select>
             </label>
           </div>
-        </div>
-      </section>
-      <section className="paper market-results section">
-        <div className="wrap">
           <div className="results-top">
-            <div className="market-task-heading">
-              <Manta showcase slot="market" className="market-manta" />
-              <Eyebrow>
-                {preset
-                  ? `${regions.find((r) => r.id === preset)?.label.toUpperCase()} / FOCUS MARKETS`
-                  : "FOCUS MARKETS"}
-              </Eyebrow>
-            </div>
-            <p role="status" className="small muted">
+            <p role="status">
               {filtered.length} {filtered.length === 1 ? "market" : "markets"}{" "}
               shown
             </p>
-            <button className="text-button small" onClick={reset}>
+            <button className="text-button" type="button" onClick={reset}>
               Clear filters
             </button>
+            <p className="small muted">
+              Local method context is shown separately from merchant
+              availability. No route is live yet.
+            </p>
           </div>
           {invalid && (
             <div className="inline-notice" role="status">
               Some filters weren’t recognised. Valid choices are shown.{" "}
-              <button className="text-button" onClick={reset}>
+              <button className="text-button" type="button" onClick={reset}>
                 Reset filters
               </button>
             </div>
           )}
-          <p className="small muted market-scope-note">
-            Local method context is shown separately from merchant availability.
-            No route is live yet. Every market scope needs confirmation.
-          </p>
           {filtered.length ? (
-            <div className="country-table">
-              <div className="country-table-head" aria-hidden="true">
-                <span />
-                <span>Country</span>
-                <span>Region</span>
-                <span>Currency</span>
-                <span>Stage</span>
-                <span>Explore / Brief</span>
-              </div>
-              {filtered.map((c) => (
-                <div
-                  className="country-row"
-                  key={c.id}
-                  data-market-id={c.id}
-                  onPointerEnter={() =>
-                    signalCompanion({
-                      type: "market_selected",
-                      countryId: c.id,
-                    })
-                  }
-                  onFocusCapture={() =>
-                    signalCompanion({
-                      type: "market_selected",
-                      countryId: c.id,
-                    })
-                  }
-                >
-                  <label className="compare-checkbox">
-                    <input
-                      type="checkbox"
-                      aria-label={`Compare ${c.name}`}
-                      checked={compare.includes(c.id)}
-                      onChange={() => toggleCompare(c.id)}
-                    />
-                  </label>
-                  <Link href={`/markets/${c.id}`} className="country-name">
-                    <span className="iso-code">{c.iso2}</span>
-                    <strong>{c.name}</strong>
-                  </Link>
-                  <span className="country-region">
-                    {regions.find((r) => r.id === c.region)?.short}
-                  </span>
-                  <span className="country-currency">{c.currency}</span>
-                  <span className="country-status muted">
-                    {marketStageLabel(c.stage)}
-                  </span>
-                  <div className="country-actions">
-                    <Link href={`/markets/${c.id}`} className="link-line">
-                      Explore <Arrow />
+            <ul className="country-table">
+              {filtered.map((c) => {
+                const added = brief.marketIds.includes(c.id);
+                const signal = () =>
+                  signalCompanion({ type: "market_selected", countryId: c.id });
+                return (
+                  <li
+                    className="country-row"
+                    key={c.id}
+                    data-market-id={c.id}
+                    onPointerEnter={signal}
+                    onFocusCapture={signal}
+                  >
+                    <label className="compare-checkbox">
+                      <input
+                        type="checkbox"
+                        aria-label={`Compare ${c.name}`}
+                        checked={compare.includes(c.id)}
+                        onChange={() => toggleCompare(c.id)}
+                      />
+                      <span aria-hidden="true">Compare</span>
+                    </label>
+                    <Link href={`/markets/${c.id}`} className="country-name">
+                      <strong>{c.name}</strong>
+                      <span>{c.currency}</span>
                     </Link>
+                    <p className="country-status">
+                      {marketStageLabel(c.stage)}
+                      <span className="muted">
+                        {countryMethods(c.id)
+                          .map((m) => m.name)
+                          .join(", ")}
+                      </span>
+                    </p>
                     <button
-                      className="text-button small"
-                      aria-pressed={brief.marketIds.includes(c.id)}
+                      className="text-button"
+                      type="button"
+                      aria-pressed={added}
                       onClick={() => toggleMarket(c.id)}
                     >
-                      {brief.marketIds.includes(c.id)
-                        ? "Added ✓"
-                        : "Add to brief +"}
+                      {added ? "Added" : "Add to brief"}
+                      <span className="sr-only">: {c.name}</span>
+                      <SelectionMark selected={added} />
                     </button>
-                  </div>
-                </div>
-              ))}
-            </div>
+                  </li>
+                );
+              })}
+            </ul>
           ) : (
             <div className="empty-state">
-              <span className="empty-mark" aria-hidden="true">
-                ∅
-              </span>
-              <h2>
-                No markets match
-                <br />
-                these filters.
-              </h2>
+              <h2>No markets match these filters.</h2>
               <p>Clear a filter or tell us about another market.</p>
-              <button className="button" onClick={reset}>
-                Clear filters <Arrow />
+              <button className="button" type="button" onClick={reset}>
+                Show all markets
               </button>
               <Link href="/contact" className="link-line">
-                Tell us about another market <Arrow />
+                Tell us about another market
               </Link>
             </div>
           )}
-          <div className="compare-toolbar">
-            <span>
-              {compare.length} {compare.length === 1 ? "market" : "markets"}{" "}
-              selected <span className="muted small">/ up to 3</span>
-            </span>
-            <span className="small error-text" role="status">
+          <div className="compare-toolbar" data-active={compare.length > 0}>
+            <p>
+              <strong>
+                {compare.length} {compare.length === 1 ? "market" : "markets"}{" "}
+                selected
+              </strong>{" "}
+              <span className="muted">of up to 3</span>
+            </p>
+            <p className="error-text" role="status">
               {message}
-            </span>
+            </p>
             {compare.length ? (
               <Link className="button" href={compareHref}>
-                Compare setup <Arrow />
+                Compare setup
               </Link>
             ) : (
-              <span className="small muted">
-                Select countries to compare the details.
-              </span>
+              <p className="muted">Select countries to compare the details.</p>
             )}
           </div>
         </div>
@@ -380,14 +386,7 @@ export function MarketDirectory({
       <section className="section dark comparison-preview">
         <div className="wrap">
           <div className="comparison-heading">
-            <div>
-              <Eyebrow>MARKET COMPARISON</Eyebrow>
-              <h2>
-                Different markets.
-                <br />
-                One considered brief.
-              </h2>
-            </div>
+            <h2>Different markets. One considered brief.</h2>
             <p className="muted">
               Local methods shown as market context. Merchant availability is
               confirmed separately.
@@ -400,14 +399,15 @@ export function MarketDirectory({
       </section>
       {preset && (
         <section className="section paper">
-          <div className="wrap editorial-columns">
-            {page.sections.map((s, i) => (
-              <div key={s.heading}>
-                <span className="eyebrow">0{i + 1} / LOCAL CONTEXT</span>
-                <h3>{s.heading}</h3>
-                <p>{s.body}</p>
-              </div>
-            ))}
+          <div className="wrap">
+            <dl className="terms">
+              {page.sections.map((s) => (
+                <div key={s.heading}>
+                  <dt>{s.heading}</dt>
+                  <dd>{s.body}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
       )}
@@ -415,40 +415,40 @@ export function MarketDirectory({
   );
 }
 
+const criteria: { label: string; value: (id: string) => string }[] = [
+  {
+    label: "Currency",
+    value: (id) => {
+      const c = countries.find((c) => c.id === id)!;
+      return `${c.currencyName} (${c.currency})`;
+    },
+  },
+  {
+    label: "Stage",
+    value: (id) => marketStageLabel(countries.find((c) => c.id === id)!.stage),
+  },
+  {
+    label: "Local method context",
+    value: (id) =>
+      countryMethods(id)
+        .map((m) => m.name)
+        .join(", "),
+  },
+  {
+    label: "Payment scenario",
+    value: () => "Pay-ins, payouts and settlement to discuss.",
+  },
+  {
+    label: "Settlement conditions",
+    value: () =>
+      "Local currency to your verified bank account. Timing and reporting to agree.",
+  },
+  { label: "Setup to confirm", value: () => "Scope to confirm" },
+  { label: "Availability reviewed", value: () => "Not yet verified" },
+];
+
 export function ComparisonMatrix({ ids }: { ids: string[] }) {
   const selected = countries.filter((c) => ids.includes(c.id));
-  const criteria = [
-    {
-      label: "Currency",
-      value: (id: string) => {
-        const c = countries.find((c) => c.id === id)!;
-        return `${c.currency} — ${c.currencyName}`;
-      },
-    },
-    {
-      label: "Payment scenario",
-      value: () => "Pay-ins, payouts and settlement to discuss.",
-    },
-    {
-      label: "Local method context",
-      value: (id: string) =>
-        countryMethods(id)
-          .map((m) => m.name)
-          .join(", "),
-    },
-    {
-      label: "Stage",
-      value: (id: string) =>
-        marketStageLabel(countries.find((c) => c.id === id)!.stage),
-    },
-    { label: "Setup to confirm", value: () => "Scope to confirm" },
-    {
-      label: "Settlement conditions",
-      value: () =>
-        "Local currency to your verified bank account. Timing and reporting to agree.",
-    },
-    { label: "Availability reviewed", value: () => "Not yet verified" },
-  ];
   return (
     <>
       <table className="comparison-table">
@@ -458,18 +458,10 @@ export function ComparisonMatrix({ ids }: { ids: string[] }) {
         </caption>
         <thead>
           <tr>
-            <th scope="col">
-              <span className="small muted">OPERATING DETAIL</span>
-            </th>
+            <td />
             {selected.map((c) => (
               <th key={c.id} scope="col">
-                <Link href={`/markets/${c.id}`}>
-                  <span className="accent-line" />
-                  <strong>{c.name}</strong>
-                  <span className="small muted">
-                    {c.iso2} / {c.currency}
-                  </span>
-                </Link>
+                <Link href={`/markets/${c.id}`}>{c.name}</Link>
               </th>
             ))}
           </tr>
@@ -488,7 +480,7 @@ export function ComparisonMatrix({ ids }: { ids: string[] }) {
       <div className="comparison-mobile">
         {criteria.map((criterion) => (
           <section key={criterion.label}>
-            <h2>{criterion.label}</h2>
+            <h3>{criterion.label}</h3>
             <dl>
               {selected.map((c) => (
                 <div key={c.id}>
@@ -503,6 +495,7 @@ export function ComparisonMatrix({ ids }: { ids: string[] }) {
     </>
   );
 }
+
 export function ComparePage({ codes }: { codes: string }) {
   const { brief, update, announce } = useBrief();
   const parsed = codes.toUpperCase().split(",").filter(Boolean);
@@ -511,15 +504,10 @@ export function ComparePage({ codes }: { codes: string }) {
     parsed.length > 3 ||
     parsed.some((code) => !countries.some((c) => c.iso2 === code));
   return (
-    <section className="section dark compare-page">
+    <section className="compare-page dark">
       <div className="wrap">
-        <Eyebrow>COMPARE MARKET SETUP</Eyebrow>
-        <h1>
-          Compare the setup.
-          <br />
-          Keep the context.
-        </h1>
-        <p className="lead">
+        <Headline text="Compare the setup. Keep the context." />
+        <p className="lead muted">
           Compare up to three countries by operating context. Unknown
           availability stays visible.
         </p>
@@ -531,10 +519,12 @@ export function ComparePage({ codes }: { codes: string }) {
         )}
         {selected.length ? (
           <>
+            <h2 className="sr-only">Selected markets</h2>
             <ComparisonMatrix ids={selected.map((c) => c.id)} />
-            <div className="compare-actions">
+            <div className="actions">
               <button
                 className="button"
+                type="button"
                 onClick={() => {
                   update({
                     marketIds: [
@@ -547,13 +537,13 @@ export function ComparePage({ codes }: { codes: string }) {
                   announce("Selected countries added to your brief.");
                 }}
               >
-                Add selection to your brief <Arrow />
+                Add selection to your brief
               </button>
               <Link href="/contact" className="link-line">
-                Review brief <Arrow />
+                Review brief
               </Link>
               <Link href="/markets" className="link-line">
-                Change markets <Arrow />
+                Change markets
               </Link>
             </div>
           </>
@@ -562,7 +552,7 @@ export function ComparePage({ codes }: { codes: string }) {
             <h2>Choose your markets.</h2>
             <p>Select up to three countries from the market directory.</p>
             <Link className="button" href="/markets">
-              Explore markets <Arrow />
+              Explore markets
             </Link>
           </div>
         )}
