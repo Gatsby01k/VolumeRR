@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { routes, siteUrl, isPublicRelease } from "@/lib/content";
+import { routes, isPublicRelease } from "@/lib/content";
+import { siteUrl } from "@/lib/site-url";
 export default function sitemap(): MetadataRoute.Sitemap {
   return isPublicRelease
     ? routes

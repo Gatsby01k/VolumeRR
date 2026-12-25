@@ -5,7 +5,7 @@ import { InlineScript } from "@/components/inline-script";
 import { Header } from "@/components/navigation";
 import { PageTurn } from "@/components/page-turn";
 import { Footer } from "@/components/common";
-import { siteUrl } from "@/lib/content";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 import "@/styles/manta.css";
 
