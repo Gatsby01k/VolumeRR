@@ -33,7 +33,7 @@ export function metadataFor(path: string): Metadata {
           url: "/opengraph-image.png",
           width: 1200,
           height: 630,
-          alt: "VolumeRail. Move value. Open markets.",
+          alt: "VolumeRail. Move value. Open markets. Manta flies along a lime rail that carries a payment out of a phone.",
         },
       ],
     },

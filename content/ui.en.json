@@ -7,12 +7,12 @@
     "stale": "Details being reviewed"
   },
   "actions": {
-    "addMarket": "Add country to brief",
+    "addMarket": "Add country",
     "addFlow": "Add to brief",
     "remove": "Remove",
-    "review": "Review brief",
-    "send": "Send enquiry",
-    "sending": "Sending enquiry…",
+    "review": "Review your message",
+    "send": "Send",
+    "sending": "Sending…",
     "retry": "Retry safely",
     "back": "Back",
     "next": "Continue",
@@ -30,56 +30,56 @@
     "compareLimit": "You can compare up to three markets. Remove one to add another."
   },
   "brief": {
-    "title": "Your payment brief",
-    "empty": "Start with a market or a payment need.",
+    "title": "Your brief",
+    "empty": "Start with a country or with what you need.",
     "marketExploring": "Not sure yet",
     "otherMarket": "Other market",
-    "flowExploring": "Still exploring",
+    "flowExploring": "Not sure yet",
     "added": "Added to your brief.",
     "removed": "Removed from your brief.",
-    "invalidSaved": "Some saved choices are no longer available. Please review your brief."
+    "invalidSaved": "Some of your saved choices are gone. Please look at your brief again."
   },
   "form": {
     "steps": [
-      "Markets",
-      "Products",
-      "Business",
-      "Review"
+      "Country",
+      "Payments",
+      "You",
+      "Check"
     ],
     "company": "Company or project",
-    "email": "Contact email",
+    "email": "Email for our answer",
     "name": "Your name (optional)",
     "website": "Website (optional)",
     "volume": "Expected monthly volume (optional)",
-    "currency": "Volume currency",
-    "requirements": "Anything else we should know? (optional)",
-    "safeInput": "Please do not include bank details, passwords or identity documents.",
+    "currency": "Currency",
+    "requirements": "Anything else? (optional)",
+    "safeInput": "Please leave out bank details, passwords and identity documents.",
     "privacy": "I have read the Privacy Notice.",
-    "marketing": "Yes, I’d like to receive product updates (optional).",
-    "errorTitle": "Please check the highlighted details.",
-    "uncertainTitle": "We could not confirm the result yet.",
-    "uncertainBody": "Your enquiry may have been received. Retry safely to check without sending a duplicate.",
-    "unavailable": "We could not accept the enquiry. Your details are still here. Please try again.",
+    "marketing": "Send me news about the product (optional).",
+    "errorTitle": "Something is missing.",
+    "uncertainTitle": "We do not know yet whether it arrived.",
+    "uncertainBody": "The answer got lost on its way back. Checking again is safe: your message cannot arrive twice.",
+    "unavailable": "We could not take your message just now. Everything you typed is still here, so please try again.",
     "rateLimited": "Please wait a moment before trying again.",
-    "acceptedTitle": "Enquiry received.",
-    "missingReceipt": "There is no confirmed enquiry to show. Return to your brief to continue.",
-    "receiptLabel": "Enquiry reference",
-    "purpose": "What would you like to discuss?",
-    "companyError": "Enter your company or project.",
-    "emailError": "Enter a valid contact email.",
-    "marketError": "Select a market, add another or choose Not sure yet.",
-    "flowError": "Select a product or choose Still exploring.",
-    "privacyError": "Please read and acknowledge the Privacy Notice.",
-    "websiteError": "Enter a complete website address beginning with https:// or http://.",
-    "volumeError": "Enter a non-negative amount and select its currency.",
-    "partnerTypeError": "Choose the type of partnership.",
-    "unknownChoiceError": "This choice needs to be reviewed. Please select it again."
+    "acceptedTitle": "We have your message.",
+    "missingReceipt": "There is no message to show yet.",
+    "receiptLabel": "Your reference",
+    "purpose": "What is it about?",
+    "companyError": "Enter the name of your company or project.",
+    "emailError": "Enter an email address we can write to.",
+    "marketError": "Choose a country, name another one, or tick “Not sure yet”.",
+    "flowError": "Choose at least one, or tick “Not sure yet”.",
+    "privacyError": "Read the Privacy Notice and tick the box.",
+    "websiteError": "Start the address with https:// or http://.",
+    "volumeError": "Enter an amount of zero or more.",
+    "partnerTypeError": "Choose what kind of partnership it is.",
+    "unknownChoiceError": "Please choose this again."
   },
   "companion": {
     "hide": "Hide Manta",
     "show": "Show Manta",
     "motionReduced": "Reduced motion",
-    "role": "A living part of the flow.",
+    "role": "It shows you the way.",
     "speechBubbles": false
   },
   "general": {
@@ -97,8 +97,8 @@
     "copyError": "Could not copy. Select the text to copy it manually."
   },
   "marketStage": {
-    "first_corridor": "First corridor in diligence",
-    "expansion_candidate": "Expansion candidate",
-    "research_candidate": "Research candidate"
+    "first_corridor": "First market, in preparation",
+    "expansion_candidate": "Next candidate",
+    "research_candidate": "Being studied"
   }
 }

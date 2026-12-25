@@ -1,0 +1,275 @@
+/* The rail world: two canvases lie in the page, one under its text and one
+   above it. Sections must not form stacking contexts of their own, or the rail
+   could not pass between their background and their words. */
+.world {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.world-back,
+.world-front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.world-back {
+  z-index: 1;
+}
+.world-front {
+  z-index: 4;
+}
+.world[data-world="live"] :is(.world-back, .world-front) {
+  opacity: 1;
+}
+.world > section > .wrap {
+  position: relative;
+  z-index: 2;
+}
+/* Text that lies on the page, not over the phone. */
+.stand {
+  --k: 1;
+  position: relative;
+  width: calc(304px * var(--k));
+  height: calc(624px * var(--k));
+  flex: none;
+}
+@media (min-width: 1000px) and (max-height: 880px) {
+  .stand {
+    --k: 0.88;
+  }
+}
+@media (min-width: 1000px) and (max-height: 760px) {
+  .stand {
+    --k: 0.76;
+  }
+}
+@media (min-width: 1760px) and (min-height: 980px) {
+  .stand {
+    --k: 1.2;
+  }
+}
+@media (min-width: 2200px) and (min-height: 1240px) {
+  .stand {
+    --k: 1.5;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 999px) {
+  .stand {
+    --k: 1.2;
+  }
+}
+@media (max-width: 359px) {
+  .stand {
+    --k: 0.86;
+  }
+}
+
+/* The customer's screen. Without the drawing it wears a plain frame. */
+.phone {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 284px;
+  height: 604px;
+  transform-origin: 0 0;
+  transform: translate(calc(10px * var(--k)), calc(10px * var(--k)))
+    scale(var(--k));
+  display: flex;
+  flex-direction: column;
+  padding: 15px 18px 20px;
+  border-radius: 46px;
+  overflow: hidden;
+  background: radial-gradient(130% 60% at 50% 0, #243032, #0f1516 70%), #0f1516;
+  color: var(--paper);
+  --focus: var(--lime);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  backface-visibility: hidden;
+}
+.world:not([data-world="live"]) .phone {
+  overflow: visible;
+  box-shadow:
+    0 0 0 3px #050707,
+    0 0 0 9px #c3cacd,
+    0 0 0 10.5px #7f898c,
+    0 40px 70px -20px #000b;
+}
+.phone-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 10px 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.phone-bar i {
+  width: 24px;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, currentColor 74%, #fff4 74%);
+}
+.phone-tag {
+  align-self: center;
+  margin-top: 22px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #ffffff17;
+  color: #d4dbdd;
+  font-size: 13px;
+  font-weight: 650;
+}
+.phone-kind {
+  margin-top: 14px;
+  color: #aeb8bb;
+}
+.phone-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-inline: 4px;
+}
+.phone-store {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 14px;
+  border-radius: 21px;
+  background: var(--metal);
+  color: var(--ink);
+  font:
+    800 24px/1 var(--font-display),
+    Arial,
+    sans-serif;
+  box-shadow: 0 10px 22px -8px #000c;
+}
+.phone-note {
+  color: #aeb8bb;
+}
+.phone-sum {
+  font:
+    700 38px/1.1 var(--font-display),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.phone-sum small {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.phone-pin {
+  display: flex;
+  gap: 13px;
+  margin-top: 24px;
+}
+.phone-pin i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #5d6b6f;
+  transition:
+    background-color 0.1s,
+    box-shadow 0.1s;
+}
+.phone-pin[data-on="true"] i {
+  background: var(--lime);
+  box-shadow: none;
+}
+.phone-pin i:nth-child(2) {
+  transition-delay: 0.2s;
+}
+.phone-pin i:nth-child(3) {
+  transition-delay: 0.4s;
+}
+.phone-pin i:nth-child(4) {
+  transition-delay: 0.6s;
+}
+.phone-mark {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  animation: phone-pop 0.6s var(--settle) both;
+}
+.phone[data-view="declined"] .phone-mark {
+  background: var(--red);
+  color: #fff;
+}
+.phone[data-view="expired"] .phone-mark {
+  background: var(--metal);
+}
+.phone-mark svg {
+  width: 50px;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.phone-title {
+  font:
+    700 23px/1.15 var(--font-display),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+@keyframes phone-pop {
+  from {
+    transform: scale(0.4);
+  }
+}
+.phone-keys button {
+  min-height: 50px;
+  width: 100%;
+  border-radius: 99px;
+  text-align: center;
+  font-weight: 700;
+  background: #ffffff14;
+  transition: background-color 0.15s;
+}
+.phone-keys button:hover:not(:disabled) {
+  background: #ffffff26;
+}
+.phone-keys .phone-go {
+  min-height: 58px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 800;
+  box-shadow:
+    inset 0 -9px 14px -9px #5d7700,
+    inset 0 2px 0 #f0ffa8;
+}
+.phone-keys .phone-go:hover:not(:disabled) {
+  background: var(--lime-hover);
+}
+.phone-keys > div {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.phone-keys :disabled {
+  opacity: 0.62;
+}
+.phone-small {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #aeb8bb;
+}

@@ -1,13 +1,20 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { countries, methods, products, routes, pages } from "../lib/content";
 import navigation from "../content/navigation.json";
 import ui from "../content/ui.en.json";
 import copy from "../content/content.en.json";
 import sourceRoutes from "../content/route-paths.json";
 import marketScope from "../content/market-scope.json";
+import {
+  checkedOn,
+  comparison,
+  factSources,
+  marketFacts,
+  type MarketId,
+} from "../lib/market-facts";
 
-assert.equal(routes.length, 43);
+assert.equal(routes.length, 46);
 assert.equal(
   new Set(routes.map((r) => r.path)).size,
   routes.length,
@@ -69,6 +76,55 @@ for (const c of countries) {
     if (a.state === "available") assert(a.reviewedAt && a.evidenceIds.length);
   }
 }
+// Market facts: every figure and rule names a document from the list, every
+// document has an address and a date before the check, and none is left over.
+const cited = new Set<string>();
+const cite = (where: string, ...ids: (string | undefined)[]) => {
+  assert(ids.length, `${where} names no source`);
+  for (const id of ids) {
+    assert(id && factSources[id], `${where} names an unknown source: ${id}`);
+    cited.add(id);
+  }
+};
+assert(/^\d{4}-\d{2}-\d{2}$/.test(checkedOn));
+assert.deepEqual(
+  Object.keys(marketFacts),
+  countries.map((c) => c.id),
+  "content/market-facts.json must cover the listed markets in their order",
+);
+for (const [id, facts] of Object.entries(marketFacts)) {
+  for (const item of facts.figures) cite(`${id}: ${item.text}`, item.source);
+  for (const item of facts.rules) cite(`${id}: ${item.title}`, item.source);
+  cite(`${id}: ${facts.paying.title}`, ...facts.paying.sources);
+  cite(`${id}: ${facts.chart.title}`, ...facts.chart.sources);
+  for (const row of facts.chart.rows)
+    assert(
+      Math.abs(row.value - Number(row.shown.replaceAll(",", ""))) < 0.051,
+      `${id}: ${row.name} shows ${row.shown} for ${row.value}`,
+    );
+  assert(facts.open.length, `${id} has nothing left to settle?`);
+}
+for (const row of comparison)
+  for (const c of countries) {
+    const answer = row[c.id as MarketId];
+    assert(answer?.text, `${row.question} has no answer for ${c.id}`);
+    if (answer.source) cite(`${row.question} ${c.id}`, answer.source);
+  }
+// The page about ways to pay cites some of the same documents in its text.
+const methodsPage = readFileSync("components/views/methods.tsx", "utf8");
+for (const id of Object.keys(factSources))
+  if (methodsPage.includes(`"${id}"`)) cited.add(id);
+for (const [id, source] of Object.entries(factSources)) {
+  assert(cited.has(id), `No fact uses the source ${id}`);
+  assert.equal(new URL(source.url).protocol, "https:", `${id} needs https`);
+  assert(source.publisher && source.title && source.where && source.language);
+  assert(
+    source.published === null ||
+      (/^\d{4}(-\d{2}){0,2}$/.test(source.published) &&
+        source.published <= checkedOn),
+    `${id} was published after the check, on ${source.published}`,
+  );
+}
 for (const item of navigation.items)
   for (const child of [
     item,
@@ -85,6 +141,16 @@ for (const path of [
   "public/fonts/Unbounded.variable.woff2",
 ])
   assert(existsSync(path), `Missing ${path}`);
+const stills = readdirSync("public/stills");
+for (const [has, lacks] of [
+  [".webp", ".avif"],
+  [".avif", ".webp"],
+])
+  for (const file of stills.filter((name) => name.endsWith(has)))
+    assert(
+      stills.includes(file.replace(has, lacks)),
+      `${file} has no ${lacks} copy: run node scripts/light-pictures.mjs`,
+    );
 console.log(
-  `Content validated: ${routes.length} route contracts, ${routes.filter((r) => r.readiness !== "reserved").length} implemented routes, ${countries.length} markets, ${products.length} products, ${methods.length} method references.`,
+  `Content validated: ${routes.length} route contracts, ${routes.filter((r) => r.readiness !== "reserved").length} implemented routes, ${countries.length} markets, ${products.length} products, ${methods.length} method references, ${cited.size} documents behind the market facts.`,
 );

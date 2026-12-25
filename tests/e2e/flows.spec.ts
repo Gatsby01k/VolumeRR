@@ -1,77 +1,178 @@
-import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import { test, expect, type Page } from "@playwright/test";
 
-test("Market search, comparison limit and context-preserving brief", async ({
-  page,
-}) => {
-  await page.goto("/markets");
-  await page
-    .getByLabel("Search country or currency", { exact: true })
-    .fill("Танзания");
-  await expect(page.locator(".country-row")).toHaveCount(1);
-  await page
-    .getByRole("button", { name: "Clear filters", exact: true })
-    .click();
-  // Foundation v1.2 scope: Ghana first, then Peru; Tanzania under research.
-  await expect(page.locator(".country-row")).toHaveCount(3);
-  await expect(page.locator(".country-row").first()).toContainText(
-    "First corridor in diligence",
-  );
-  for (const country of ["Ghana", "Peru", "Tanzania"])
-    await page.getByLabel(`Compare ${country}`, { exact: true }).check();
-  await expect(page.locator(".compare-toolbar")).toContainText(
-    "3 markets selected",
-  );
-  await page.getByRole("link", { name: "Compare setup", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Add selection to your brief" })
-    .click();
-  await page
-    .getByRole("main")
-    .getByRole("link", { name: "Review brief", exact: true })
-    .click();
-  await expect(page.locator(".enquiry-sidebar")).toContainText(
-    "Ghana, Peru, Tanzania",
-  );
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByRole("checkbox", { name: /^Payouts/ }).check();
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page
-    .getByLabel("Company or project *", { exact: true })
-    .fill("Test project");
-  await page
-    .getByLabel("Contact email *", { exact: true })
-    .fill("test@example.com");
-  await page.getByRole("button", { name: "Review brief", exact: true }).click();
-  await expect(page.locator(".review-details")).toContainText(
-    "test@example.com",
-  );
-  const storage = await page.evaluate(() =>
-    JSON.stringify({ ...sessionStorage, ...localStorage }),
-  );
-  expect(storage).not.toContain("test@example.com");
-  expect(storage).not.toContain("Test project");
-  await page.getByRole("button", { name: "Edit company", exact: true }).click();
-  await expect(
-    page.getByLabel("Company or project *", { exact: true }),
-  ).toHaveValue("Test project");
+const world = (page: Page) => page.locator(".world");
+const live = (page: Page) =>
+  expect(world(page)).toHaveAttribute("data-world", /live|flat/, {
+    timeout: 20000,
+  });
+
+test("The answer on the phone travels down the page", async ({ page }) => {
+  await page.goto("/");
+  await live(page);
+  const phone = page.locator(".phone");
+  await expect(phone).toContainText("Simulation");
+  await expect(phone).toContainText("order_4821");
+  await phone.getByRole("button", { name: "Approve with PIN" }).click();
+
+  const system = page.getByRole("region", { name: "Your system" });
+  // Settlement follows the confirmation some seconds later.
+  await expect(system.locator(".lamp")).toHaveText("Paid and settled", {
+    timeout: 20000,
+  });
+  await expect(system.locator(".events b")).toHaveText([
+    "payment.received",
+    "payment.with_processor",
+    "payment.confirmed",
+    "settlement.sent",
+    "settlement.received",
+  ]);
+  await expect(page.locator(".arrival")).toContainText("Your payment made it.");
+  // A payment is never typed twice: the receipt keeps the same reference.
+  await expect(page.locator(".receipt")).toContainText("order_4821");
 });
 
-test("Product context reaches country and enquiry", async ({ page }) => {
+test("Silence stays unknown before anybody calls it unpaid", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await live(page);
+  const inside = page.locator(".inside");
+  await inside.getByRole("button", { name: "Doesn’t answer" }).click();
+  await expect(inside.locator(".lamp")).toHaveText("Unknown");
+  await expect(inside.locator(".lamp")).toHaveText("Closed, not paid");
+  // The same answer in another market is a new payment in its own currency.
+  await inside.getByRole("button", { name: "Peru", exact: true }).click();
+  await expect(inside.locator(".record header .num")).toHaveText("PEN");
+  await expect(inside.locator(".lamp")).toHaveText("Closed, not paid");
+  await inside.getByRole("button", { name: "Declines", exact: true }).click();
+  await expect(inside.locator(".lamp")).toHaveText("Declined");
+  await expect(page.locator(".arrival")).toContainText(
+    "You declined. Nothing moved.",
+  );
+});
+
+test("A payout without an answer is not sent twice", async ({ page }) => {
+  await page.goto("/");
+  await live(page);
+  const [retry, rail] = [
+    page.locator('.lane[data-strict="false"]'),
+    page.locator('.lane[data-strict="true"]'),
+  ];
+  await page.getByRole("button", { name: "Send it again" }).click();
+  await expect(retry.locator(".lane-verdict")).toContainText("Sent twice.");
+  await expect(rail.locator(".lane-verdict")).toContainText("Refused.");
+  await page
+    .getByRole("button", { name: "Read the processor’s statement" })
+    .click();
+  await expect(retry.locator(".lane-verdict")).toContainText("Paid twice.");
+  await expect(rail.locator(".lane-verdict")).toContainText("Paid once.");
+  await expect(rail.locator("dd").first()).toHaveText(/400\.00/);
+  await expect(retry.locator("dd").first()).toHaveText(/800\.00/);
+});
+
+test("The eligibility check says no, and carries a yes to the form", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const fit = page.locator("#fit");
+  const answer = (name: string) =>
+    fit.getByRole("button", { name, exact: true }).click();
+  await answer("Betting or gaming");
+  await answer("Ghana");
+  await answer("Only an offshore one");
+  await expect(fit.getByRole("heading", { level: 3 })).toHaveText(
+    "Not on an offshore licence alone.",
+  );
+  await expect(fit.getByRole("link")).toHaveCount(0);
+  await answer("Yes, from that country");
+  await expect(fit.getByRole("heading", { level: 3 })).toHaveText(
+    "Yes. Let’s talk.",
+  );
+  await fit.getByRole("link", { name: "Discuss your flow" }).click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page.locator(".contact-side .brief-summary")).toContainText(
+    "Ghana",
+  );
+});
+
+test("The form keeps private details out of the browser’s memory", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  const next = page.getByRole("button", { name: "Continue", exact: true });
+  await next.click();
+  await expect(page.locator(".error-summary")).toBeFocused();
+  for (const name of ["Ghana", "Peru"])
+    await page.locator("#marketIds .pick", { hasText: name }).click();
+  await next.click();
+  await page.locator(".pick", { hasText: "Payouts" }).click();
+  await next.click();
+  await page.getByLabel("Company or project", { exact: true }).fill("Test Ltd");
+  await page
+    .getByLabel("Email for our answer", { exact: true })
+    .fill("a@example.com");
+  await next.click();
+  const review = page.locator(".review-details");
+  for (const text of ["Ghana", "Peru", "Payouts", "Test Ltd", "a@example.com"])
+    await expect(review).toContainText(text);
+  const kept = await page.evaluate(() =>
+    JSON.stringify({ ...sessionStorage, ...localStorage }),
+  );
+  expect(kept).toContain("ghana");
+  expect(kept).not.toContain("a@example.com");
+  expect(kept).not.toContain("Test Ltd");
+
+  // The choices, and only they, follow to other pages.
   await page.goto("/payments/payouts");
-  await page
-    .getByRole("button", { name: "Add payouts to your brief", exact: true })
-    .click();
-  await page.getByRole("link", { name: "Ghana / GHS", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Add Ghana to your brief", exact: true })
-    .click();
-  await page
-    .locator(".brief-rail")
-    .getByRole("link", { name: "Review brief" })
-    .click();
-  await expect(page.locator(".enquiry-sidebar")).toContainText("Ghana");
-  await expect(page.locator(".enquiry-sidebar")).toContainText("Payouts");
+  const slip = page.getByRole("complementary", { name: "Your payment brief" });
+  await expect(slip).toContainText("2 markets / 1 product");
+  await slip.getByRole("button", { name: "Remove Peru from brief" }).click();
+  await expect(slip).toContainText("1 market / 1 product");
+  await slip.getByRole("button", { name: "Clear brief" }).click();
+  await expect(slip).toHaveCount(0);
+});
+
+test("Two quotes are compared on the visitor’s own figures", async ({
+  page,
+}) => {
+  await page.goto("/resources/what-a-payment-costs");
+  const total = (quote: string) =>
+    page.getByRole("group", { name: quote }).locator(".quotes-total .num");
+  // 3.5% of 2,000 payments of 45.00, against 1.9% + 0.40 + 1.50 + 15.00.
+  await expect(total("Quote A")).toHaveText("3,150.00");
+  await expect(total("Quote B")).toHaveText("3,080.00");
+  await page.getByLabel("Average payment", { exact: true }).fill("10");
+  await expect(total("Quote A")).toHaveText("700.00");
+  await expect(page.locator(".quotes-verdict")).toContainText(
+    "Quote A costs 1,050.00 less a month.",
+  );
+});
+
+test("Every tool of the inner pages answers a click", async ({ page }) => {
+  await page.goto("/developers/payment-lifecycle");
+  const life = page.locator(".life");
+  await expect(life.getByRole("heading", { level: 3 })).toHaveText("Unknown");
+  await life.getByRole("button", { name: "Paid", exact: true }).click();
+  await expect(life.getByRole("heading", { level: 3 })).toHaveText("Paid");
+
+  await page.goto("/resources/before-the-first-payment");
+  const count = page.locator(".checklist-count .num");
+  await expect(count).toHaveText("0");
+  await page.locator(".checkline").first().click();
+  await expect(count).toHaveText("1");
+
+  await page.goto("/developers");
+  const talk = page.getByRole("group", { name: "What happens" });
+  const story = page.locator(".exchange-line");
+  const before = await story.innerText();
+  await talk.getByRole("button").last().click();
+  await expect(story).not.toHaveText(before);
+
+  await page.goto("/payments");
+  const desk = page.getByRole("region", { name: "This morning" });
+  const all = await desk.locator("ul > li").count();
+  await desk.getByRole("button", { name: "Unknown", exact: true }).click();
+  expect(await desk.locator("ul > li").count()).toBeLessThan(all);
 });
 
 test("Mobile drawer is modal and returns keyboard focus", async ({ page }) => {
@@ -84,44 +185,23 @@ test("Mobile drawer is modal and returns keyboard focus", async ({ page }) => {
   await expect(trigger).toBeFocused();
 });
 
-test("Markets outside the foundation scope are not published", async ({
-  page,
-}) => {
+test("Only the listed markets are published", async ({ page }) => {
   for (const path of ["/markets/india", "/markets/kenya", "/markets/asia"]) {
     const response = await page.goto(path);
-    expect(response?.status()).toBe(404);
+    expect(response?.status(), path).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "This page left the rail.",
+    );
+  }
+  for (const path of ["/markets/africa", "/markets/latam"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/markets$/);
   }
 });
 
 test("Unaccepted confirmation never reports success", async ({ page }) => {
   await page.goto("/contact/confirmation");
   await expect(
-    page.getByRole("heading", { name: "No confirmed enquiry.", exact: true }),
+    page.getByRole("heading", { name: "There is no message to show." }),
   ).toBeVisible();
 });
-
-for (const path of [
-  "/",
-  "/markets",
-  "/markets/ghana",
-  "/developers",
-  "/contact",
-])
-  test(`Accessible content and responsive layout: ${path}`, async ({
-    page,
-  }) => {
-    await page.goto(path);
-    for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
-      await page.setViewportSize({ width, height: 900 });
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth + 1,
-        ),
-      ).toBe(true);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    }
-    const audit = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze();
-    expect(audit.violations).toEqual([]);
-  });

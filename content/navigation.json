@@ -21,8 +21,8 @@
           "visible": true
         },
         {
-          "label": "Local methods",
-          "href": "/payments/methods",
+          "label": "When it goes wrong",
+          "href": "/payments/when-it-goes-wrong",
           "visible": true
         }
       ]
@@ -33,29 +33,39 @@
       "visible": true,
       "children": [
         {
-          "label": "Africa",
-          "href": "/markets/africa",
+          "label": "Ghana",
+          "href": "/markets/ghana",
           "visible": true
         },
         {
-          "label": "Latin America",
-          "href": "/markets/latam",
+          "label": "Peru",
+          "href": "/markets/peru",
           "visible": true
         },
         {
-          "label": "All focus markets",
-          "href": "/markets",
+          "label": "Tanzania",
+          "href": "/markets/tanzania",
+          "visible": true
+        },
+        {
+          "label": "Side by side",
+          "href": "/markets/compare",
+          "visible": true
+        },
+        {
+          "label": "How people pay",
+          "href": "/payments/methods",
           "visible": true
         }
       ]
     },
     {
-      "label": "Industries",
+      "label": "For you",
       "href": "/industries",
       "visible": true,
       "children": [
         {
-          "label": "iGaming",
+          "label": "Licensed betting",
           "href": "/industries/igaming",
           "visible": true
         },
@@ -63,45 +73,50 @@
           "label": "Digital businesses",
           "href": "/industries/digital-businesses",
           "visible": true
+        },
+        {
+          "label": "Partners",
+          "href": "/partners",
+          "visible": true
         }
       ]
     },
     {
       "label": "Developers",
       "href": "/developers",
-      "visible": true
-    },
-    {
-      "label": "Company",
-      "href": "/company",
       "visible": true,
       "children": [
         {
-          "label": "Company",
-          "href": "/company",
+          "label": "Integration guide",
+          "href": "/developers/integration-guide",
           "visible": true
         },
         {
-          "label": "Operating approach",
-          "href": "/trust",
+          "label": "Payment lifecycle",
+          "href": "/developers/payment-lifecycle",
           "visible": true
         },
         {
-          "label": "Partners",
-          "href": "/partners",
+          "label": "Webhooks",
+          "href": "/developers/webhooks",
           "visible": true
         },
         {
-          "label": "Resources",
-          "href": "/resources",
-          "visible": true
-        },
-        {
-          "label": "Support",
-          "href": "/support",
+          "label": "Reconciliation",
+          "href": "/developers/reconciliation",
           "visible": true
         }
       ]
+    },
+    {
+      "label": "Guides",
+      "href": "/resources",
+      "visible": true
+    },
+    {
+      "label": "Trust",
+      "href": "/trust",
+      "visible": true
     }
   ],
   "primaryCta": {
@@ -116,25 +131,27 @@
         "/payments/pay-ins",
         "/payments/payouts",
         "/payments/settlement",
-        "/payments/methods"
+        "/payments/methods",
+        "/payments/when-it-goes-wrong"
       ]
     },
     {
-      "label": "Markets",
+      "label": "Guides",
       "items": [
-        "/markets/africa",
-        "/markets/latam"
+        "/resources/what-a-payment-costs",
+        "/resources/before-the-first-payment",
+        "/developers/integration-guide",
+        "/developers/reconciliation"
       ]
     },
     {
-      "label": "Explore",
+      "label": "VolumeRail",
       "items": [
-        "/industries/igaming",
-        "/developers",
-        "/partners",
         "/company",
         "/trust",
-        "/resources",
+        "/partners",
+        "/industries/igaming",
+        "/industries/digital-businesses",
         "/support"
       ]
     },

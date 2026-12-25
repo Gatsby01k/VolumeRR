@@ -1,21 +1,20 @@
-/* Page change: the old page is pulled off like a cover, lime is its lining.
-   Both pages are the browser's own pictures of the screen, so the cost does not
-   grow with their length. The fold is the line x * .848 + y * .53 = --turn-at
-   and moves in components/page-turn.tsx. */
+/* Page change: a stretch of the rail runs up the screen and leaves the next
+   page behind it. Both pages are the browser's own pictures of the screen, so
+   the cost does not grow with their length. Moved in components/page-turn.tsx. */
 @property --turn-at {
   syntax: "<length>";
   inherits: true;
   initial-value: 0px;
 }
-@property --turn-flap {
-  syntax: "<length>";
+@property --turn-x {
+  syntax: "<percentage>";
   inherits: true;
-  initial-value: 0px;
+  initial-value: 0%;
 }
 .page {
   min-height: 100svh;
 }
-/* Its leaving starts the change, and its layer carries the lining. */
+/* Its leaving starts the change, and its layer carries the rail. */
 .page-cue {
   position: fixed;
   top: 0;
@@ -37,53 +36,29 @@
 ::view-transition-group(root) {
   z-index: 0;
 }
-::view-transition-group(.page-cue) {
+::view-transition-old(root) {
   z-index: 1;
+  clip-path: inset(0 0 calc(100% - var(--turn-at)) 0);
+}
+::view-transition-new(root) {
+  transform: translateY(calc(max(var(--turn-at), 0px) * 0.16));
+}
+::view-transition-group(.page-cue) {
+  z-index: 2;
   width: 100%;
-  height: 100%;
-  transform: none;
-  background: linear-gradient(
-    122deg,
-    #4a5c0000 calc(var(--turn-at) - var(--turn-flap) - 1px),
-    #4a5c00 calc(var(--turn-at) - var(--turn-flap)),
-    var(--lime) calc(var(--turn-at) - var(--turn-flap) + 26px),
-    var(--lime) calc(var(--turn-at) - var(--turn-flap) * 0.42),
-    #e9ff8a calc(var(--turn-at) - var(--turn-flap) * 0.2),
-    #93b600 calc(var(--turn-at) - var(--turn-flap) * 0.08),
-    #4a5c00 var(--turn-at),
-    #4a5c0000 calc(var(--turn-at) + 1px)
-  );
+  height: min(34vh, 380px);
+  transform: translateY(var(--turn-at));
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 210'%3E%3Cdefs%3E%3ClinearGradient id='m' x2='.35' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.3' stop-color='%23e6eaeb'/%3E%3Cstop offset='.6' stop-color='%23bfc6c9'/%3E%3Cstop offset='1' stop-color='%23dfe3e4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='14' y='22' width='272' height='184' rx='50' fill='%23394a00' opacity='.45'/%3E%3Crect x='10' y='8' width='272' height='184' rx='50' fill='url(%23m)'/%3E%3Cpath d='M96 100h92m-38-40 40 40-40 40' fill='none' stroke='%23101719' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      var(--turn-x) 50% / auto 70% no-repeat,
+    linear-gradient(#93b800, #c4f200 9%, #d6ff33 40%, #cdff00 72%, #a5cd00);
+  box-shadow:
+    0 -22px 0 #1b2325,
+    0 22px 0 #1b2325,
+    0 -24px 0 #56646880,
+    0 60px 80px #000b,
+    0 -60px 80px #0008;
 }
 ::view-transition-image-pair(.page-cue) {
   display: none;
-}
-::view-transition-group(site-header) {
-  z-index: 3;
-}
-::view-transition-group(brief-rail) {
-  z-index: 4;
-}
-/* What is left of the old page: everything above the lining. */
-::view-transition-old(root) {
-  z-index: 1;
-}
-::view-transition-old(root),
-::view-transition-old(site-header) {
-  --at: calc(var(--turn-at) - var(--turn-flap));
-  clip-path: polygon(
-    calc(var(--at) * 0.848 - 106vmax) calc(var(--at) * 0.53 + 169.6vmax),
-    calc(var(--at) * 0.848 + 106vmax) calc(var(--at) * 0.53 - 169.6vmax),
-    calc(var(--at) * 0.848 - 63.6vmax) calc(var(--at) * 0.53 - 275.6vmax),
-    calc(var(--at) * 0.848 - 275.6vmax) calc(var(--at) * 0.53 + 63.6vmax)
-  );
-}
-/* The new bar comes out from under the fold together with its page. */
-::view-transition-new(site-header) {
-  --at: var(--turn-at);
-  clip-path: polygon(
-    calc(var(--at) * 0.848 - 106vmax) calc(var(--at) * 0.53 + 169.6vmax),
-    calc(var(--at) * 0.848 + 106vmax) calc(var(--at) * 0.53 - 169.6vmax),
-    calc(var(--at) * 0.848 + 275.6vmax) calc(var(--at) * 0.53 - 63.6vmax),
-    calc(var(--at) * 0.848 + 63.6vmax) calc(var(--at) * 0.53 + 275.6vmax)
-  );
 }

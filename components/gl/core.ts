@@ -21,6 +21,7 @@ export type Program = {
   use: () => void;
   set: (name: string, ...values: number[]) => void;
   vec: (name: string, size: 1 | 2 | 3 | 4, values: Float32Array) => void;
+  mat: (name: string, values: Float32Array) => void;
   int: (name: string, value: number) => void;
   dispose: () => void;
 };
@@ -111,6 +112,7 @@ export function createProgram(
       else if (size === 3) gl.uniform3fv(location, values);
       else gl.uniform4fv(location, values);
     },
+    mat: (name, values) => gl.uniformMatrix3fv(at(name), false, values),
     int: (name, value) => gl.uniform1i(at(name), value),
     dispose: () => {
       shaders.forEach((shader) => gl.deleteShader(shader));

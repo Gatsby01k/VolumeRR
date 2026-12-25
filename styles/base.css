@@ -47,6 +47,10 @@ ul,
 ol {
   list-style: none;
 }
+/* Only a wrapper: the picture inside takes part in the layout. */
+picture {
+  display: contents;
+}
 fieldset {
   border: 0;
   min-width: 0;

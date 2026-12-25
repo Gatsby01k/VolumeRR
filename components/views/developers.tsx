@@ -1,112 +1,111 @@
-import Link from "next/link";
-import { pages } from "@/lib/content";
-import { CTA, Section } from "../common";
-import { CopyCode } from "../flow";
-import { StateField } from "../state-field";
-import { ContextLink } from "../providers";
+import type { PageCopy } from "@/lib/content";
+import { Exchange } from "../parts/exchange";
+import { Band, BandHead, Ending, Questions, Scene, Tiles } from "../scene";
 
 export const docs = [
   {
     path: "/developers/integration-guide",
     name: "Integration guide",
-    summary: "Align scope, fields and dependencies.",
+    summary: "The six pieces you will build, in order.",
   },
   {
     path: "/developers/payment-lifecycle",
     name: "Payment lifecycle",
-    summary: "Connect instructions to outcomes.",
+    summary: "Every state, and which one may follow.",
   },
   {
     path: "/developers/webhooks",
     name: "Webhooks",
-    summary: "Plan delivery, retries and recovery.",
+    summary: "Signed, repeated and sometimes out of order.",
   },
   {
     path: "/developers/reconciliation",
     name: "Reconciliation",
-    summary: "Align records and resolve differences.",
+    summary: "Your orders, the statement and the bank.",
   },
 ];
-export const conceptualRecord = JSON.stringify(
-  {
-    reference: "your-internal-reference",
-    stage: "processing",
-    outcome: "not_yet_confirmed",
-    next: "agree_authoritative_event",
-  },
-  null,
-  2,
-);
 
-export function DevelopersPage() {
+export function DevelopersPage({ page }: { page: PageCopy }) {
   return (
     <>
-      <section className="developers-hero dark">
-        <div className="wrap">
-          <h1 className="shout">
-            <span>Make the flow</span> <span>understandable.</span>
-          </h1>
-          <div className="developers-lead">
-            <p className="lead">{pages.developers.summary}</p>
-            <Link className="button" href="/developers/integration-guide">
-              Explore integration guide
-            </Link>
-          </div>
-        </div>
-        <StateField />
-      </section>
-      <Section light id="get-started">
-        <div className="split">
-          <div className="stack">
-            <h2>Start with the operating model.</h2>
-            <p className="lead">Four areas to agree before writing code.</p>
-          </div>
-          <ul className="index-list">
-            {docs.map((doc) => (
-              <li key={doc.path}>
-                <Link href={doc.path}>
-                  <h3>{doc.name}</h3>
-                  <p>{doc.summary}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-      <section className="section lime" id="integration-brief">
-        <div className="wrap split">
-          <div className="stack">
-            <h2>An accepted instruction is not a completed payment.</h2>
-            <p>
-              Agree event meanings, retry rules and reporting before
-              implementation. The shape below is conceptual; the integration
-              contract defines the real fields.
-            </p>
-            <p className="developers-topics">
-              {[
-                "Market and flow",
-                "Required fields",
-                "Event handling",
-                "Reporting",
-                "Test and launch criteria",
-              ].join(". ")}
-              .
-            </p>
-            <ContextLink
-              cta={{
-                label: "Start an integration brief",
-                href: "/contact",
-                purpose: "technical",
-              }}
-            />
-          </div>
-          <CopyCode code={conceptualRecord} />
-        </div>
-      </section>
-      <CTA
-        title="Discuss a technical integration."
+      <Scene
+        surface="dark"
+        still="braces"
+        title={page.h1}
+        lead={page.summary}
+        cta={page.primaryCta}
+      />
+      <Band surface="paper" id="try">
+        <BandHead title="One request. Five outcomes.">
+          <p>
+            Your server sends the same call every time. What comes back depends
+            on people, phones and networks. Choose what happens.
+          </p>
+        </BandHead>
+        <Exchange />
+      </Band>
+      <Band surface="lime">
+        <BandHead title="Five rules for your code." />
+        <Tiles
+          tiles={[
+            {
+              title: "One reference per payment",
+              text: "Create it on your side, before the call. It also protects you when the same call goes out twice.",
+            },
+            {
+              title: "Accepted is not paid",
+              text: "The first answer only says that the request is on its way. Release nothing yet.",
+            },
+            {
+              title: "Every message may repeat",
+              text: "Remember which events you have seen, and make the second one harmless.",
+            },
+            {
+              title: "Unknown is a normal state",
+              text: "Give it a place on your screens. It is not an exception to catch and forget.",
+            },
+            {
+              title: "Money is text",
+              text: "Send “150.00”, not 150. Computers round numbers, and people notice.",
+            },
+          ]}
+        />
+      </Band>
+      <Band surface="dark">
+        <BandHead title="Read it in this order." />
+        <Tiles
+          wide
+          tiles={docs.map((doc) => ({
+            title: doc.name,
+            text: doc.summary,
+            href: doc.path,
+          }))}
+        />
+      </Band>
+      <Questions
+        items={[
+          {
+            question: "Is there a sandbox?",
+            answer:
+              "Not a public one yet. The simulations on this site follow the same rules as the design, but they run in your browser and never leave it.",
+          },
+          {
+            question: "Where is the API reference?",
+            answer:
+              "It will be published together with a version number, once the first processor’s contract is signed. Until then the field names here are examples and may change.",
+          },
+          {
+            question: "Do we have to change our checkout?",
+            answer:
+              "Only by a little: a button, a phone number and a screen that says the request is waiting on the customer’s phone.",
+          },
+        ]}
+      />
+      <Ending
+        title="Bring your hardest case."
+        text="Tell us about the payment your present setup cannot explain."
         cta={{
-          label: "Discuss technical scope",
+          label: "Discuss an integration",
           href: "/contact",
           purpose: "technical",
         }}

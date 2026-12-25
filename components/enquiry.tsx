@@ -5,16 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type {
   BriefContext,
-  EnquiryReceipt,
   WebsiteEnquiryPayload,
   FieldError,
 } from "@/contracts/content-model";
 import { countries, products, industries, globalCopy } from "@/lib/registry";
-import { useBrief, Manta } from "./providers";
-import { BriefSummary } from "./brief-builder";
-import { EngravedNote } from "./engraved-note";
-import { Headline } from "./headline";
-import { RailArt } from "./rail-art";
+import { BriefCard } from "./parts/brief-card";
+import { BriefSummary } from "./brief-summary";
+import { Manta, useBrief } from "./providers";
+import { Still } from "./still";
 
 type Config = {
   enabled: boolean;
@@ -48,28 +46,47 @@ const blankBusiness: Business = {
   faxNumber: "",
 };
 const purposes = [
-  { id: "merchant", label: "Payment setup" },
-  { id: "partner", label: "Partnership" },
-  { id: "technical", label: "Technical question" },
-  { id: "support", label: "Existing enquiry" },
+  { id: "merchant", label: "Taking or sending payments" },
+  { id: "partner", label: "A partnership" },
+  { id: "technical", label: "The integration" },
+  { id: "support", label: "A message I sent before" },
 ];
+const partnerTypes = [
+  { id: "payment_provider", label: "We process payments" },
+  { id: "commercial", label: "We bring merchants" },
+  { id: "technical", label: "We build technology" },
+  { id: "other", label: "Something else" },
+];
+const flowTexts: Record<string, string> = {
+  pay_in: "Customers pay us",
+  payout: "We pay people",
+  settlement: "Money reaches our bank",
+};
+/** What the step asks, in the words of the person who asks it. */
+const questions: Record<number, Partial<Record<string, string>>> = {
+  0: {
+    merchant: "Where are your customers?",
+    partner: "What could we do together?",
+    technical: "Where will it run?",
+  },
+  1: { merchant: "What do you need?" },
+  2: { merchant: "Who do we answer?", support: "Which message was it?" },
+  3: { merchant: "Is this right?" },
+};
 
 export function EnquiryWizard({
   config,
+  title,
+  lead,
   initialPurpose,
 }: {
   config: Config;
+  title: string;
+  lead: string;
   initialPurpose?: string;
 }) {
-  const {
-    initialized,
-    brief,
-    update,
-    clear,
-    announce,
-    signalCompanion,
-    reducedMotion,
-  } = useBrief();
+  const { initialized, brief, update, clear, announce, signalCompanion } =
+    useBrief();
   const [step, setStep] = useState(initialPurpose === "support" ? 2 : 0);
   const [business, setBusiness] = useState<Business>(blankBusiness);
   const [errors, setErrors] = useState<FieldError[]>([]);
@@ -96,7 +113,7 @@ export function EnquiryWizard({
         : [0, 1, 2, 3];
   const steps =
     brief.purpose === "partner"
-      ? ["Partnership", "Products", "Business", "Review"]
+      ? ["Partnership", ...globalCopy.form.steps.slice(1)]
       : globalCopy.form.steps;
   useEffect(() => {
     if (
@@ -151,7 +168,7 @@ export function EnquiryWizard({
         found.push(
           fail(
             "otherMarkets",
-            "Enter up to three market names, each 2–80 characters, separated by commas.",
+            "Name up to three countries, with commas between them.",
           ),
         );
       if (brief.purpose === "partner" && !business.partnerType)
@@ -276,7 +293,7 @@ export function EnquiryWizard({
         clear();
         setBusiness(blankBusiness);
         payloadRef.current = null;
-        announce("Enquiry received.");
+        announce(globalCopy.form.acceptedTitle);
         router.push("/contact/confirmation");
         return;
       }
@@ -284,7 +301,7 @@ export function EnquiryWizard({
         payloadRef.current = null;
         setStatus("idle");
         setErrors(
-          data.fieldErrors || [fail("form", "Please review your enquiry.")],
+          data.fieldErrors || [fail("form", globalCopy.form.errorTitle)],
         );
       } else if (res.status === 409) {
         setStatus("conflict");
@@ -312,21 +329,36 @@ export function EnquiryWizard({
   };
 
   const position = sequence.indexOf(step);
-  const industry = industries.find((item) => item.id === brief.industryId);
+  const question = questions[step][brief.purpose] ?? questions[step].merchant;
+  const errorStep = (name: string) =>
+    ["marketIds", "otherMarkets", "partnerType"].includes(name)
+      ? 0
+      : name === "flowIds"
+        ? 1
+        : name === "privacyAcknowledged"
+          ? 3
+          : 2;
+  const toggle = <T extends string>(list: T[], id: T, on: boolean) =>
+    on ? [...list, id] : list.filter((item) => item !== id);
   return (
     <section className="contact paper">
-      <div className="enquiry-main">
-        <h1>
-          <span className="shout">Let’s map</span>{" "}
-          <span className="shout">your next move.</span>
-        </h1>
-        <ol className="form-progress" aria-label="Enquiry progress">
+      <div className="contact-main">
+        <header>
+          <h1>{title}</h1>
+          <p className="lead">{lead}</p>
+        </header>
+        <ol
+          className="form-progress"
+          aria-label="Steps"
+          style={
+            {
+              "--n": sequence.length,
+              "--at": position,
+            } as React.CSSProperties
+          }
+        >
           {sequence.map((s, i) => (
-            <li
-              key={s}
-              className={`${step === s ? "current" : ""} ${position > i ? "complete" : ""}`}
-              aria-current={step === s ? "step" : undefined}
-            >
+            <li key={s} aria-current={step === s ? "step" : undefined}>
               <button
                 type="button"
                 disabled={frozen || position < i}
@@ -339,17 +371,7 @@ export function EnquiryWizard({
         </ol>
         <form onSubmit={handleSubmit} noValidate>
           <h2 ref={formHeading} tabIndex={-1}>
-            {step === 0
-              ? brief.purpose === "partner"
-                ? "A clearer partnership."
-                : "Where’s your next market?"
-              : step === 1
-                ? "How does value need to move?"
-                : step === 2
-                  ? brief.purpose === "support"
-                    ? "How can we help?"
-                    : "Tell us about your business."
-                  : "Review your brief."}
+            {question}
           </h2>
           {errors.length > 0 && (
             <div
@@ -358,26 +380,15 @@ export function EnquiryWizard({
               tabIndex={-1}
               role="alert"
             >
-              <h3>Please check the highlighted details.</h3>
+              <h3>{globalCopy.form.errorTitle}</h3>
               <ul>
                 {errors.map((error, i) => (
                   <li key={`${error.field}-${i}`}>
                     <a
                       href={`#${error.field}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        const targetStep = [
-                          "marketIds",
-                          "otherMarkets",
-                          "partnerType",
-                        ].includes(error.field)
-                          ? 0
-                          : error.field === "flowIds"
-                            ? 1
-                            : error.field === "privacyAcknowledged"
-                              ? 3
-                              : 2;
-                        setStep(targetStep);
+                      onClick={(event) => {
+                        event.preventDefault();
+                        setStep(errorStep(error.field));
                         setTimeout(
                           () => document.getElementById(error.field)?.focus(),
                           0,
@@ -392,9 +403,9 @@ export function EnquiryWizard({
             </div>
           )}
           <fieldset disabled={frozen} className="form-body">
-            {step !== 3 && (
+            {step !== 3 && step !== 1 && (
               <fieldset className="purpose-select">
-                <legend>What would you like to discuss?</legend>
+                <legend>{globalCopy.form.purpose}</legend>
                 <div className="purpose-options">
                   {purposes.map((p) => (
                     <button
@@ -422,13 +433,8 @@ export function EnquiryWizard({
                     className="form-choice-group"
                     {...invalidProps("partnerType")}
                   >
-                    <legend>Partnership type</legend>
-                    {[
-                      { id: "payment_provider", label: "Payment provider" },
-                      { id: "commercial", label: "Commercial partner" },
-                      { id: "technical", label: "Technology partner" },
-                      { id: "other", label: "Other partnership" },
-                    ].map((p) => (
+                    <legend>What do you do?</legend>
+                    {partnerTypes.map((p) => (
                       <label className="checkline" key={p.id}>
                         <input
                           type="radio"
@@ -443,36 +449,37 @@ export function EnquiryWizard({
                     {inlineError("partnerType")}
                   </fieldset>
                 )}
-                <p className="muted">
-                  {brief.purpose === "merchant"
-                    ? "Select your countries, add another market or choose Not sure yet."
-                    : "Add market context if it helps. You can also continue without a selection."}
-                </p>
                 <fieldset
                   id="marketIds"
-                  className="market-picks"
+                  className="picks"
                   tabIndex={-1}
                   {...invalidProps("marketIds")}
                 >
-                  <legend className="sr-only">Markets</legend>
+                  <legend
+                    className={brief.purpose === "merchant" ? "sr-only" : ""}
+                  >
+                    {brief.purpose === "merchant"
+                      ? "Countries"
+                      : "Country (optional)"}
+                  </legend>
                   {countries.map((c) => (
-                    <label
-                      className={`market-pick ${brief.marketIds.includes(c.id) ? "selected" : ""}`}
-                      key={c.id}
-                    >
+                    <label className="pick" key={c.id} data-market-id={c.id}>
+                      <Still file={`${c.id}-s`} width="480" height="420" />
                       <input
                         type="checkbox"
                         checked={brief.marketIds.includes(c.id)}
                         onChange={(e) =>
                           update({
-                            marketIds: e.target.checked
-                              ? [...brief.marketIds, c.id]
-                              : brief.marketIds.filter((id) => id !== c.id),
+                            marketIds: toggle(
+                              brief.marketIds,
+                              c.id,
+                              e.target.checked,
+                            ),
                           })
                         }
                       />
                       <strong>{c.name}</strong>
-                      <span>{c.currency}</span>
+                      <span>{c.currencyName}</span>
                     </label>
                   ))}
                 </fieldset>
@@ -486,21 +493,15 @@ export function EnquiryWizard({
                     }
                   />
                   Not sure yet
-                  {brief.marketIds.length ? (
-                    <span className="small muted">
-                      {" "}
-                      — also exploring other markets
-                    </span>
-                  ) : null}
                 </label>
                 <label className="field-label" htmlFor="otherMarkets">
-                  Other markets <span className="muted">(optional)</span>
+                  Another country <span className="muted">(optional)</span>
                   <input
                     id="otherMarkets"
                     value={business.otherMarkets}
                     maxLength={244}
                     onChange={(e) => field("otherMarkets", e.target.value)}
-                    placeholder="Up to 3 countries, separated by commas"
+                    placeholder="Up to three, with commas"
                     {...invalidProps("otherMarkets")}
                   />
                   {inlineError("otherMarkets")}
@@ -508,7 +509,7 @@ export function EnquiryWizard({
                 {brief.purpose === "technical" && (
                   <fieldset className="form-choice-group">
                     <legend>
-                      Products <span className="muted">(optional)</span>
+                      Which part? <span className="muted">(optional)</span>
                     </legend>
                     {products.map((p) => (
                       <label className="checkline" key={p.id}>
@@ -517,9 +518,11 @@ export function EnquiryWizard({
                           checked={brief.flowIds.includes(p.id)}
                           onChange={(e) =>
                             update({
-                              flowIds: e.target.checked
-                                ? [...brief.flowIds, p.id]
-                                : brief.flowIds.filter((id) => id !== p.id),
+                              flowIds: toggle(
+                                brief.flowIds,
+                                p.id,
+                                e.target.checked,
+                              ),
                             })
                           }
                         />
@@ -532,35 +535,31 @@ export function EnquiryWizard({
             )}
             {step === 1 && (
               <>
-                <p className="muted">
-                  Choose the connected parts of your payment operation.
-                </p>
                 <fieldset
                   id="flowIds"
-                  className="product-picks"
+                  className="picks"
                   tabIndex={-1}
                   {...invalidProps("flowIds")}
                 >
-                  <legend className="sr-only">Payment products</legend>
+                  <legend className="sr-only">Payments</legend>
                   {products.map((p) => (
-                    <label
-                      key={p.id}
-                      className={brief.flowIds.includes(p.id) ? "selected" : ""}
-                    >
+                    <label className="pick" key={p.id}>
+                      <Still file={`${p.id}-s`} width="480" height="420" />
                       <input
                         type="checkbox"
                         checked={brief.flowIds.includes(p.id)}
                         onChange={(e) =>
                           update({
-                            flowIds: e.target.checked
-                              ? [...brief.flowIds, p.id]
-                              : brief.flowIds.filter((id) => id !== p.id),
+                            flowIds: toggle(
+                              brief.flowIds,
+                              p.id,
+                              e.target.checked,
+                            ),
                           })
                         }
                       />
                       <strong>{p.title}</strong>
-                      <span className="small muted">{p.summary}</span>
-                      <RailArt flow={p.id} />
+                      <span>{flowTexts[p.id]}</span>
                     </label>
                   ))}
                 </fieldset>
@@ -573,10 +572,10 @@ export function EnquiryWizard({
                       update({ flowExploring: e.target.checked })
                     }
                   />
-                  Still exploring
+                  Not sure yet
                 </label>
                 <label className="field-label" htmlFor="settlementPreference">
-                  Settlement preference{" "}
+                  Where should your money arrive?{" "}
                   <span className="muted">(optional)</span>
                   <select
                     id="settlementPreference"
@@ -588,136 +587,137 @@ export function EnquiryWizard({
                       })
                     }
                   >
-                    <option value="not_sure">To discuss</option>
-                    <option value="bank">Local-currency bank settlement</option>
-                    <option value="other">Other</option>
+                    <option value="not_sure">We have to talk about it</option>
+                    <option value="bank">
+                      At our bank account in that country
+                    </option>
+                    <option value="other">Somewhere else</option>
                   </select>
                   <span className="small muted">
-                    A preference for discussion. Availability is not assumed. FX
-                    and stablecoin settlement are not offered at launch.
+                    At launch money is settled in the local currency only. We do
+                    not exchange currencies or pay out in stablecoins.
                   </span>
                 </label>
               </>
             )}
             {step === 2 && (
               <>
-                <p className="muted">
-                  Share a few details so we can prepare a useful next
-                  conversation.
-                </p>
-                {(["company", "email", "name", "website"] as const).map(
-                  (name) => (
-                    <label className="field-label" htmlFor={name} key={name}>
-                      {globalCopy.form[name]}
-                      {["company", "email"].includes(name) && (
-                        <span className="required"> *</span>
-                      )}
-                      <input
-                        id={name}
-                        name={name}
-                        type={
-                          name === "email"
-                            ? "email"
-                            : name === "website"
-                              ? "url"
-                              : "text"
-                        }
-                        autoComplete={
-                          {
-                            company: "organization",
-                            email: "email",
-                            name: "name",
-                            website: "url",
-                          }[name]
-                        }
-                        required={["company", "email"].includes(name)}
-                        maxLength={
-                          name === "email"
-                            ? 254
-                            : name === "website"
-                              ? 2048
-                              : 120
-                        }
-                        value={business[name]}
-                        onChange={(e) => field(name, e.target.value)}
-                        {...invalidProps(name)}
-                      />
-                      {inlineError(name)}
-                    </label>
-                  ),
-                )}
-                {brief.purpose === "support" ? (
-                  <label className="field-label" htmlFor="supportReference">
-                    Enquiry reference (optional)
-                    <input
-                      id="supportReference"
-                      maxLength={100}
-                      value={business.supportReference}
-                      onChange={(e) =>
-                        field("supportReference", e.target.value)
-                      }
-                    />
-                  </label>
-                ) : (
-                  <>
-                    <label className="field-label" htmlFor="industryId">
-                      Business model <span className="muted">(optional)</span>
-                      <select
-                        id="industryId"
-                        value={brief.industryId || ""}
-                        onChange={(e) =>
-                          update({ industryId: e.target.value || undefined })
-                        }
-                      >
-                        <option value="">To discuss</option>
-                        {industries.map((i) => (
-                          <option value={i.id} key={i.id}>
-                            {i.title}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <div className="volume-fields">
-                      <label className="field-label" htmlFor="amount">
-                        Expected monthly volume{" "}
-                        <span className="muted">(optional)</span>
+                <div className="field-pairs">
+                  {(["company", "email", "name", "website"] as const).map(
+                    (name) => (
+                      <label className="field-label" htmlFor={name} key={name}>
+                        {globalCopy.form[name].replace(" (optional)", "")}
+                        {["name", "website"].includes(name) && (
+                          <span className="muted"> (optional)</span>
+                        )}
                         <input
-                          id="amount"
-                          type="number"
-                          min="0"
-                          max="1000000000000000"
-                          step="any"
-                          inputMode="decimal"
-                          value={business.amount}
-                          onChange={(e) => field("amount", e.target.value)}
-                          placeholder="e.g. 100,000"
-                          {...invalidProps("amount")}
+                          id={name}
+                          name={name}
+                          type={
+                            name === "email"
+                              ? "email"
+                              : name === "website"
+                                ? "url"
+                                : "text"
+                          }
+                          autoComplete={
+                            {
+                              company: "organization",
+                              email: "email",
+                              name: "name",
+                              website: "url",
+                            }[name]
+                          }
+                          required={["company", "email"].includes(name)}
+                          maxLength={
+                            name === "email"
+                              ? 254
+                              : name === "website"
+                                ? 2048
+                                : 120
+                          }
+                          value={business[name]}
+                          onChange={(e) => field(name, e.target.value)}
+                          {...invalidProps(name)}
                         />
-                        {inlineError("amount")}
+                        {inlineError(name)}
                       </label>
-                      <label className="field-label" htmlFor="currency">
-                        Currency
+                    ),
+                  )}
+                  {brief.purpose === "support" ? (
+                    <label className="field-label" htmlFor="supportReference">
+                      Your reference <span className="muted">(optional)</span>
+                      <input
+                        id="supportReference"
+                        maxLength={100}
+                        value={business.supportReference}
+                        onChange={(e) =>
+                          field("supportReference", e.target.value)
+                        }
+                      />
+                    </label>
+                  ) : (
+                    <>
+                      <label className="field-label" htmlFor="industryId">
+                        Kind of business{" "}
+                        <span className="muted">(optional)</span>
                         <select
-                          id="currency"
-                          value={business.currency}
-                          onChange={(e) => field("currency", e.target.value)}
+                          id="industryId"
+                          value={brief.industryId || ""}
+                          onChange={(e) =>
+                            update({ industryId: e.target.value || undefined })
+                          }
                         >
-                          {["USD", "EUR", "GBP", "GHS", "PEN", "TZS"].map(
-                            (c) => (
-                              <option key={c}>{c}</option>
-                            ),
-                          )}
+                          <option value="">Something else</option>
+                          {industries.map((i) => (
+                            <option value={i.id} key={i.id}>
+                              {i.title}
+                            </option>
+                          ))}
                         </select>
                       </label>
-                    </div>
-                  </>
-                )}
+                      <div className="volume-fields">
+                        <label className="field-label" htmlFor="amount">
+                          Volume a month{" "}
+                          <span className="muted">(optional)</span>
+                          <input
+                            id="amount"
+                            type="number"
+                            min="0"
+                            max="1000000000000000"
+                            step="any"
+                            inputMode="decimal"
+                            value={business.amount}
+                            onChange={(e) => field("amount", e.target.value)}
+                            placeholder="A rough guess"
+                            {...invalidProps("amount")}
+                          />
+                          {inlineError("amount")}
+                        </label>
+                        <label className="field-label" htmlFor="currency">
+                          Currency
+                          <select
+                            id="currency"
+                            value={business.currency}
+                            onChange={(e) => field("currency", e.target.value)}
+                          >
+                            {["USD", "EUR", "GBP", "GHS", "PEN", "TZS"].map(
+                              (c) => (
+                                <option key={c}>{c}</option>
+                              ),
+                            )}
+                          </select>
+                        </label>
+                      </div>
+                    </>
+                  )}
+                </div>
                 <label className="field-label" htmlFor="requirements">
                   {brief.purpose === "technical"
-                    ? "Your technical question"
+                    ? "Your question"
                     : brief.purpose === "support"
-                      ? "How can we help?"
-                      : "Anything else we should know?"}{" "}
+                      ? "What is it about?"
+                      : "Anything else?"}{" "}
                   <span className="muted">(optional)</span>
                   <textarea
                     id="requirements"
@@ -725,7 +725,7 @@ export function EnquiryWizard({
                     rows={4}
                     value={business.requirements}
                     onChange={(e) => field("requirements", e.target.value)}
-                    placeholder="Markets, timing or operating requirements"
+                    placeholder="Your licence, your dates, your worries"
                   />
                 </label>
                 <p className="small muted">{globalCopy.form.safeInput}</p>
@@ -745,47 +745,41 @@ export function EnquiryWizard({
             )}
             {step === 3 && (
               <>
-                <p className="muted">
-                  Check the details before sending your enquiry.
-                </p>
-                <dl className="data-list review-details">
+                <dl className="pairs review-details">
                   {[
                     {
-                      label: "Purpose",
+                      label: "It is about",
                       value: purposes.find((p) => p.id === brief.purpose)
                         ?.label,
                       step: brief.purpose === "support" ? 2 : 0,
                     },
                     {
-                      label: "Markets",
+                      label: "Country",
                       value:
                         [
                           ...brief.marketIds.map(
                             (id) => countries.find((c) => c.id === id)?.name,
                           ),
                           business.otherMarkets,
-                          brief.marketExploring ? "Also exploring" : "",
+                          brief.marketExploring ? "not sure yet" : "",
                         ]
                           .filter(Boolean)
-                          .join(", ") || "To discuss",
+                          .join(", ") || "Not named",
                       step: 0,
                     },
                     {
-                      label: "Products",
+                      label: "Payments",
                       value:
                         brief.flowIds
                           .map((id) => products.find((p) => p.id === id)?.title)
-                          .join(", ") ||
-                        (brief.flowExploring
-                          ? "Still exploring"
-                          : "To discuss"),
+                          .join(", ") || "Not sure yet",
                       step: brief.purpose === "merchant" ? 1 : 0,
                     },
                     { label: "Company", value: business.company, step: 2 },
-                    { label: "Contact", value: business.email, step: 2 },
+                    { label: "Email", value: business.email, step: 2 },
                     {
-                      label: "Requirements",
-                      value: business.requirements || "Nothing to add",
+                      label: "Anything else",
+                      value: business.requirements || "Nothing",
                       step: 2,
                     },
                   ].map((row) => (
@@ -796,10 +790,10 @@ export function EnquiryWizard({
                         <button
                           className="text-button small"
                           type="button"
-                          aria-label={`Edit ${row.label.toLowerCase()}`}
+                          aria-label={`Change ${row.label.toLowerCase()}`}
                           onClick={() => changeStep(row.step)}
                         >
-                          Edit
+                          Change
                         </button>
                       </dd>
                     </div>
@@ -828,15 +822,15 @@ export function EnquiryWizard({
                     checked={marketing}
                     onChange={(e) => setMarketing(e.target.checked)}
                   />
-                  Yes, I’d like to receive product updates (optional).
+                  {globalCopy.form.marketing}
                 </label>
                 {!config.enabled && (
                   <div className="inline-notice">
-                    <strong>Public enquiries are not connected yet.</strong>
+                    <strong>The form is not open to the public yet.</strong>
                     <p>
-                      You can prepare and review your brief. Sending will be
-                      enabled once the responsible entity, approved privacy
-                      notice and receiving team are configured.
+                      You can fill it in and look at the result, but it cannot
+                      be sent. We open it when the legal texts of this site are
+                      approved and somebody is there to answer.
                     </p>
                   </div>
                 )}
@@ -846,16 +840,13 @@ export function EnquiryWizard({
           {status === "uncertain" && (
             <div className="error-summary" role="alert">
               <h3>{globalCopy.form.uncertainTitle}</h3>
-              <p>
-                {globalCopy.form.uncertainBody} Check the previous submission
-                before editing.
-              </p>
+              <p>{globalCopy.form.uncertainBody}</p>
               <button
                 type="button"
                 className="button"
                 onClick={() => void send()}
               >
-                Retry safely
+                Check again
               </button>
             </div>
           )}
@@ -867,16 +858,14 @@ export function EnquiryWizard({
           {status === "limited" && (
             <div className="error-summary" role="alert">
               Please wait {Math.max(0, Math.ceil((retryAt - now) / 1000))}{" "}
-              seconds before trying again. Your details are still here.
+              seconds and try again. Everything you typed is still here.
             </div>
           )}
           {status === "conflict" && (
             <div className="error-summary" role="alert">
-              <h3>
-                This submission key already belongs to a different enquiry.
-              </h3>
+              <h3>This message was changed after it was sent.</h3>
               <p>
-                Review your current details before starting a new submission.
+                To be sure that nothing gets mixed up, send it as a new message.
               </p>
               <button
                 type="button"
@@ -887,23 +876,23 @@ export function EnquiryWizard({
                   setStatus("idle");
                 }}
               >
-                Review as a new enquiry
+                Make it a new message
               </button>
             </div>
           )}
           <div className="form-actions">
-            {sequence.indexOf(step) > 0 ? (
+            {position > 0 ? (
               <button
                 type="button"
                 className="text-button"
                 disabled={frozen}
-                onClick={() => changeStep(sequence[sequence.indexOf(step) - 1])}
+                onClick={() => changeStep(sequence[position - 1])}
               >
-                Back
+                {globalCopy.actions.back}
               </button>
             ) : (
-              <Link className="link-line" href="/markets">
-                Explore markets
+              <Link className="link-line" href="/contact/basic">
+                All questions on one page
               </Link>
             )}
             {status !== "uncertain" && status !== "conflict" && (
@@ -918,139 +907,37 @@ export function EnquiryWizard({
                 }
               >
                 {status === "submitting"
-                  ? "Sending enquiry…"
+                  ? globalCopy.actions.sending
                   : step === 3
-                    ? "Send enquiry"
-                    : sequence[sequence.indexOf(step) + 1] === 3
-                      ? "Review brief"
-                      : "Continue"}
+                    ? globalCopy.actions.send
+                    : globalCopy.actions.next}
               </button>
             )}
           </div>
-          <p className="small muted basic-form-link">
-            Prefer one page?{" "}
-            <Link href="/contact/basic">Use the single-page form</Link>
-          </p>
           <noscript>
             <p>
-              JavaScript is disabled.{" "}
-              <a href="/contact/basic">
-                Use the accessible single-page enquiry form.
-              </a>
+              This form needs JavaScript.{" "}
+              <a href="/contact/basic">The one-page form works without it.</a>
             </p>
           </noscript>
         </form>
       </div>
-      <section className="enquiry-sidebar dark" aria-labelledby="side-brief">
+      <aside className="contact-side dark" aria-labelledby="side-brief">
         <div>
-          <h2 id="side-brief" className="sr-only">
-            Your brief
-          </h2>
-          <EngravedNote
-            scope={{ ...brief, industry: industry?.title }}
-            still={reducedMotion}
-          >
-            <Manta className="note-manta" slot="form" />
-          </EngravedNote>
+          <Manta className="brief-manta" slot="form" />
+          <h2 id="side-brief">{globalCopy.brief.title}</h2>
+          <BriefCard />
           <BriefSummary
-            editing
             onEdit={(s) => {
               if (!frozen) changeStep(brief.purpose === "support" ? 2 : s);
             }}
           />
           <p className="small muted">
-            Your contact details stay in this form. They are not saved in
-            browser storage.
+            What you type about yourself stays in this form. It is not saved in
+            your browser.
           </p>
         </div>
-      </section>
-    </section>
-  );
-}
-
-export function Receipt({
-  initialReceipt,
-}: {
-  initialReceipt?: EnquiryReceipt | null;
-}) {
-  const { confirmReceipt } = useBrief();
-  const [receipt, setReceipt] = useState<EnquiryReceipt | null>(
-    initialReceipt || null,
-  );
-  const [loading, setLoading] = useState(initialReceipt === undefined);
-  useEffect(() => {
-    if (receipt?.kind === "accepted") confirmReceipt(receipt);
-  }, [receipt, confirmReceipt]);
-  useEffect(() => {
-    const abort = new AbortController();
-    fetch("/api/receipt", { cache: "no-store", signal: abort.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data?.kind === "accepted") setReceipt(data);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-    return () => abort.abort();
-  }, []);
-  return (
-    <section className="receipt-page dark">
-      <div className="wrap">
-        <Headline
-          text={
-            loading
-              ? "Checking your reference."
-              : receipt
-                ? "Your next move. Starts here."
-                : "Keep your next step clear."
-          }
-        />
-        <div className="receipt-card slip paper">
-          {loading ? (
-            <p role="status">Checking for a confirmed enquiry…</p>
-          ) : receipt ? (
-            <>
-              <Manta showcase className="receipt-manta" slot="receipt" />
-              <h2>Your enquiry has been received.</h2>
-              <p>
-                Your enquiry has been accepted. Keep the reference below if you
-                need to follow up.
-              </p>
-              <dl className="data-list">
-                <div>
-                  <dt>Enquiry reference</dt>
-                  <dd>{receipt.receiptId}</dd>
-                </div>
-                <div>
-                  <dt>Accepted</dt>
-                  <dd>
-                    {new Date(receipt.acceptedAt).toLocaleString("en-GB", {
-                      timeZone: "UTC",
-                    })}{" "}
-                    UTC
-                  </dd>
-                </div>
-              </dl>
-              <p>
-                Your brief gives the team the context for the next conversation.
-              </p>
-              <Link className="button" href="/support">
-                Follow up on an enquiry
-              </Link>
-            </>
-          ) : (
-            <>
-              <h2>No confirmed enquiry.</h2>
-              <p>
-                There is no confirmed enquiry to show. Return to your brief to
-                continue.
-              </p>
-              <Link className="button" href="/contact">
-                Return to your brief
-              </Link>
-            </>
-          )}
-        </div>
-      </div>
+      </aside>
     </section>
   );
 }

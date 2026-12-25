@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { Receipt } from "@/components/enquiry";
+import { Receipt } from "@/components/receipt";
 import { metadataFor } from "@/lib/page-metadata";
 import { openStore, receiptForToken } from "@/lib/server/store";
 

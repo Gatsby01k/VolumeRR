@@ -1,32 +1,57 @@
 import Link from "next/link";
 import type { PageCopy } from "@/lib/content";
-import { CTA, FAQ } from "../common";
-import { Headline } from "../headline";
+import { Checklist } from "../parts/checklist";
+import { Quotes } from "../parts/quotes";
+import { Band, BandHead, Ending, Questions, Scene, Tiles } from "../scene";
+import { NextRead, Reading } from "./article";
 import { docs } from "./developers";
 
-const guides = [
-  "/resources/local-payment-methods",
-  "/resources/pay-ins-vs-payouts",
-  "/resources/settlement-readiness",
-];
-const routes = [
-  "/contact?purpose=merchant",
-  "/contact?purpose=technical",
-  "/contact?purpose=support",
+export const guides = [
+  {
+    href: "/resources/what-a-payment-costs",
+    title: "What a payment really costs",
+    text: "Put two quotes side by side on your own numbers.",
+  },
+  {
+    href: "/resources/before-the-first-payment",
+    title: "Before the first payment",
+    text: "What a processor asks for. To tick off and print.",
+  },
+  {
+    href: "/payments/when-it-goes-wrong",
+    title: "When it goes wrong",
+    text: "Seven troubles, and who does what in each of them.",
+  },
+  {
+    href: "/resources/local-payment-methods",
+    title: "Choosing a local method",
+    text: "Six questions to ask before a logo goes on your checkout.",
+  },
+  {
+    href: "/resources/pay-ins-vs-payouts",
+    title: "Pay-ins and payouts",
+    text: "Why money out is not money in with a minus sign.",
+  },
+  {
+    href: "/resources/settlement-readiness",
+    title: "Ready for settlement",
+    text: "What to agree on before money goes to your bank.",
+  },
 ];
 
-function BigIndex({
+/** Titles as large as the page allows, one under another. */
+function Shelf({
   items,
 }: {
-  items: { href: string; title: string; body: string }[];
+  items: { href: string; title: string; text: string }[];
 }) {
   return (
-    <ul className="big-index">
+    <ul className="shelf">
       {items.map((item) => (
         <li key={item.href}>
           <Link href={item.href}>
-            <h2>{item.title}</h2>
-            <p>{item.body}</p>
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
           </Link>
         </li>
       ))}
@@ -37,35 +62,36 @@ function BigIndex({
 export function ResourcesPage({ page }: { page: PageCopy }) {
   return (
     <>
-      <section className="index-page paper">
-        <div className="wrap">
-          <Headline text={page.h1} />
-          <p className="lead">{page.summary}</p>
-          <BigIndex
-            items={page.sections.map((section, i) => ({
-              href: guides[i],
-              title: section.heading,
-              body: section.body,
-            }))}
-          />
-        </div>
-      </section>
-      <section className="section lime">
-        <div className="wrap split">
-          <h2>For the team that builds it.</h2>
-          <ul className="index-list">
-            {docs.map((doc) => (
-              <li key={doc.path}>
-                <Link href={doc.path}>
-                  <h3>{doc.name}</h3>
-                  <p>{doc.summary}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      <CTA />
+      <Scene
+        surface="dark"
+        still="ask"
+        title={page.h1}
+        lead={page.summary}
+        cta={page.primaryCta}
+      />
+      <Band surface="paper" className="shelf-band">
+        <Shelf items={guides} />
+      </Band>
+      <Band surface="lime">
+        <BandHead title="For the team that builds it.">
+          <p>
+            Written as a design, before the API is published. The rules will
+            hold, the names may change.
+          </p>
+        </BandHead>
+        <Tiles
+          tiles={docs.map((doc) => ({
+            title: doc.name,
+            text: doc.summary,
+            href: doc.path,
+          }))}
+        />
+      </Band>
+      <Ending
+        title="Missing a question?"
+        text="Send it to us. If we know the answer, it becomes the next guide."
+        more={{ label: "Compare three markets", href: "/markets/compare" }}
+      />
     </>
   );
 }
@@ -73,20 +99,103 @@ export function ResourcesPage({ page }: { page: PageCopy }) {
 export function SupportPage({ page }: { page: PageCopy }) {
   return (
     <>
-      <section className="index-page paper">
-        <div className="wrap">
-          <Headline text={page.h1} />
-          <p className="lead">{page.summary}</p>
-          <BigIndex
-            items={page.sections.map((section, i) => ({
-              href: routes[i],
-              title: section.heading,
-              body: section.body,
-            }))}
-          />
-        </div>
-      </section>
-      <FAQ items={page.faq} />
+      <Scene surface="lime" title={page.h1} lead={page.summary} />
+      <Band surface="paper" className="shelf-band">
+        <Shelf
+          items={[
+            {
+              href: "/contact?purpose=merchant",
+              title: "I want to accept or send money",
+              text: "Your business, your country and what you need.",
+            },
+            {
+              href: "/contact?purpose=technical",
+              title: "I am building the integration",
+              text: "Questions about the documents, the statuses or your own case.",
+            },
+            {
+              href: "/contact?purpose=support",
+              title: "I already wrote to you",
+              text: "Give us the reference you received and we continue from there.",
+            },
+          ]}
+        />
+      </Band>
+      <Questions
+        surface="dark"
+        items={[
+          {
+            question: "My payment is stuck. Can you look at it?",
+            answer:
+              "No route of ours is live, so it cannot have gone through us. Write to the shop or the wallet you paid with. If somebody told you it was VolumeRail, tell us who.",
+          },
+          {
+            question: "Somebody asked me for a PIN in your name.",
+            answer:
+              "Do not give it to them. We never ask for a PIN, a password or a card number, and neither does this site.",
+          },
+          ...page.faq,
+        ]}
+      />
+      <Ending
+        title="Rather read first?"
+        text="Most first questions are answered in the guides."
+        cta={{ label: "Open the guides", href: "/resources" }}
+      />
+    </>
+  );
+}
+
+export function CostPage({ page }: { page: PageCopy }) {
+  return (
+    <>
+      <Scene
+        surface="lime"
+        crumbs={[{ label: "Guides", href: "/resources" }]}
+        title={page.h1}
+        lead={page.summary}
+      />
+      <Band surface="lime" className="quotes-band">
+        <Quotes />
+      </Band>
+      <Reading page={page} />
+      <NextRead href={guides[1].href} name={guides[1].title} />
+    </>
+  );
+}
+
+export function StartPage({ page }: { page: PageCopy }) {
+  return (
+    <>
+      <Scene
+        surface="paper"
+        crumbs={[{ label: "Guides", href: "/resources" }]}
+        title={page.h1}
+        lead={page.summary}
+      />
+      <Band surface="paper" className="checklist-band">
+        <Checklist />
+      </Band>
+      <Band surface="dark">
+        <BandHead title="Why they ask." />
+        <Tiles
+          tiles={[
+            {
+              title: "They answer for you",
+              text: "A licensed processor has to know whose money it moves. If it cannot explain a merchant to its supervisor, it loses the licence, not you.",
+            },
+            {
+              title: "Numbers set the limits",
+              text: "What you say about usual and large payments decides what will look strange later. An honest guess saves you a blocked Friday evening.",
+            },
+            {
+              title: "People stop mistakes",
+              text: "Two names for payouts mean that one tired person cannot send a month’s money to the wrong number.",
+            },
+          ]}
+        />
+      </Band>
+      <NextRead href={guides[2].href} name={guides[2].title} />
     </>
   );
 }

@@ -84,7 +84,6 @@ test("The complete Manta rig fits its 180 KiB asset / code budget", () => {
     statSync("public/brand/manta-small.webp").size;
   const source = [
     "components/manta-sprite.tsx",
-    "components/manta-scene.tsx",
     "components/providers.tsx",
     "lib/domain/companion.ts",
     "lib/manta/motion.ts",

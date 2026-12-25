@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:3018",
-  "checkedAt": "2026-12-25T01:01:18.521Z",
+  "checkedAt": "2026-12-25T16:22:04.827Z",
   "results": [
     {
       "path": "/",
@@ -33,6 +33,12 @@
       "ok": true
     },
     {
+      "path": "/payments/when-it-goes-wrong",
+      "status": 200,
+      "h1": 1,
+      "ok": true
+    },
+    {
       "path": "/payments/methods",
       "status": 200,
       "h1": 1,
@@ -52,14 +58,14 @@
     },
     {
       "path": "/markets/latam",
-      "status": 200,
-      "h1": 1,
+      "status": 307,
+      "h1": 0,
       "ok": true
     },
     {
       "path": "/markets/africa",
-      "status": 200,
-      "h1": 1,
+      "status": 307,
+      "h1": 0,
       "ok": true
     },
     {
@@ -166,6 +172,18 @@
     },
     {
       "path": "/resources",
+      "status": 200,
+      "h1": 1,
+      "ok": true
+    },
+    {
+      "path": "/resources/what-a-payment-costs",
+      "status": 200,
+      "h1": 1,
+      "ok": true
+    },
+    {
+      "path": "/resources/before-the-first-payment",
       "status": 200,
       "h1": 1,
       "ok": true
@@ -280,6 +298,630 @@
     },
     {
       "path": "/sitemap.xml",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/brand/manta-ready-v3.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/brand/wordmark-paper.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/brand/wordmark-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/brand/wordmark.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/ask-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/ask-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/ask-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/ask-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/braces-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/braces-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/braces-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/braces-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/cross-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/cross-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/cross-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/cross-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/digital-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/digital-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/digital-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/digital-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/digital.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/digital.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/end-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/end-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/end-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/end-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/gates-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/gates-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/gates-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/gates-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/ghana-l.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/ghana-l.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/ghana-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/ghana-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/ghana.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/ghana.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/handset-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/handset-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/handset-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/handset-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/hero-flat-low.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/hero-flat-low.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/hero-flat-m.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/hero-flat-m.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/hero-flat-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/hero-flat-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/hero-flat.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/hero-flat.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/link-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/link-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/link-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/link-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/loop-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/loop-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/loop-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/loop-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/loop.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/loop.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/pair-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/pair-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/pair-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/pair-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payins-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payins-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payins-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payins-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payins.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payins.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payouts-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payouts-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payouts-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payouts-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payouts.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/payouts.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/peru-l.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/peru-l.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/peru-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/peru-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/peru.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/peru.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/settlement-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/settlement-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/settlement-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/settlement-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/settlement.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/settlement.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/signal-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/signal-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/signal-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/signal-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/tanzania-l.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/tanzania-l.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/tanzania-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/tanzania-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/tanzania.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/tanzania.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/unknown-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/unknown-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/unknown-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/unknown-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/vee-wide-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/vee-wide-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/vee-wide.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/vee-wide.webp",
       "status": 200,
       "h1": 0,
       "ok": true

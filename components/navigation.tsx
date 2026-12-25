@@ -136,7 +136,7 @@ export function Header() {
             </div>
           ))}
         </nav>
-        <Link className="header-cta button ink" href="/contact">
+        <Link className="header-cta button" href="/contact">
           Discuss your flow
         </Link>
         <button
