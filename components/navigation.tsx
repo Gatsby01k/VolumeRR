@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import navigation from "@/content/navigation.json";
-import { Arrow, Chevron, Close } from "./icons";
+import { Chevron, Close, MenuMark } from "./icons";
 
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState<string | null>(null);
+  const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
@@ -20,6 +22,7 @@ export function Header() {
   };
   useEffect(() => {
     setOpen(null);
+    setHidden(false);
     drawer.current?.close();
     document.body.style.overflow = "";
   }, [path]);
@@ -30,22 +33,58 @@ export function Header() {
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, []);
+  // The bar steps aside while reading and returns on the way back up.
+  useEffect(() => {
+    let last = window.scrollY,
+      turned = last;
+    const scroll = () => {
+      const y = Math.max(0, window.scrollY);
+      const down = y > last;
+      if (down !== last > turned && y !== last) turned = last;
+      last = y;
+      setSolid(y > 40);
+      if (y < 80) setHidden(false);
+      else if (Math.abs(y - turned) > (down ? 12 : 44)) {
+        setHidden(down);
+        if (down) setOpen(null);
+      }
+    };
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
+  }, []);
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      data-solid={solid || !!open}
+      data-hidden={hidden && !open}
+    >
       <div className="header-inner wrap">
         <Link className="wordmark" href="/" aria-label="VolumeRail home">
           <img
+            className="on-dark"
             src="/brand/wordmark.webp"
             width="208"
             height="71"
-            alt="VolumeRail"
+            alt=""
             fetchPriority="high"
+          />
+          <img
+            className="on-light"
+            src="/brand/wordmark-paper.webp"
+            width="208"
+            height="34"
+            alt=""
+            loading="lazy"
           />
         </Link>
         <nav
           className="desktop-nav"
           aria-label="Main navigation"
           ref={nav}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) setOpen(null);
+          }}
           onKeyDown={(e) => {
             if (e.key === "Escape" && open) {
               triggers.current[open]?.focus();
@@ -58,14 +97,19 @@ export function Header() {
               <div
                 className={`nav-item ${path.startsWith(item.href) ? "active" : ""}`}
               >
-                <Link href={item.href}>{item.label}</Link>
+                <Link
+                  href={item.href}
+                  aria-current={path === item.href ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
                 {item.children && (
                   <button
                     ref={(el) => {
                       triggers.current[item.label] = el;
                     }}
                     className="nav-toggle"
-                    aria-label={`Open ${item.label} menu`}
+                    aria-label={`${open === item.label ? "Close" : "Open"} ${item.label} menu`}
                     aria-controls={`nav-${item.label}`}
                     aria-expanded={open === item.label}
                     onClick={() =>
@@ -78,9 +122,6 @@ export function Header() {
               </div>
               {item.children && open === item.label && (
                 <div className="nav-dropdown" id={`nav-${item.label}`}>
-                  <span className="eyebrow">
-                    EXPLORE {item.label.toUpperCase()}
-                  </span>
                   {item.children.map((child) => (
                     <Link
                       href={child.href}
@@ -88,7 +129,6 @@ export function Header() {
                       onClick={() => setOpen(null)}
                     >
                       {child.label}
-                      <Arrow />
                     </Link>
                   ))}
                 </div>
@@ -96,8 +136,8 @@ export function Header() {
             </div>
           ))}
         </nav>
-        <Link className="header-cta link-line" href="/contact">
-          Discuss your flow <Arrow />
+        <Link className="header-cta button ink" href="/contact">
+          Discuss your flow
         </Link>
         <button
           className="mobile-menu icon-button"
@@ -109,8 +149,7 @@ export function Header() {
             document.body.style.overflow = "hidden";
           }}
         >
-          <span />
-          <span />
+          <MenuMark />
         </button>
         <dialog
           className="mobile-drawer"
@@ -122,14 +161,7 @@ export function Header() {
           }}
         >
           <div className="drawer-head">
-            <Link className="wordmark" href="/" aria-label="VolumeRail home">
-              <img
-                src="/brand/wordmark.webp"
-                width="164"
-                height="56"
-                alt="VolumeRail"
-              />
-            </Link>
+            <strong>Navigation</strong>
             <button
               className="icon-button"
               aria-label="Close navigation"
@@ -139,31 +171,31 @@ export function Header() {
             </button>
           </div>
           <nav aria-label="Mobile navigation">
-            {navigation.items.map((item, i) => (
+            {navigation.items.map((item) => (
               <div className="drawer-group" key={item.href}>
                 <Link href={item.href} onClick={closeDrawer}>
-                  <span className="muted small">0{i + 1}</span>
                   {item.label}
-                  <Arrow />
                 </Link>
                 {item.children && (
                   <div className="drawer-children">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        onClick={closeDrawer}
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
+                    {item.children
+                      .filter((child) => child.href !== item.href)
+                      .map((child) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          onClick={closeDrawer}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
                   </div>
                 )}
               </div>
             ))}
           </nav>
           <Link className="button" href="/contact" onClick={closeDrawer}>
-            Discuss your flow <Arrow />
+            Discuss your flow
           </Link>
         </dialog>
       </div>

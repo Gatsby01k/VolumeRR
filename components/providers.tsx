@@ -24,7 +24,7 @@ import {
 } from "@/lib/domain/brief";
 import { countries, products } from "@/lib/registry";
 import Link from "next/link";
-import { Arrow, Chevron, Close } from "./icons";
+import { Chevron, Close, SelectionMark } from "./icons";
 import { MantaSprite, BriefImpulse, type MantaSlot } from "./manta-sprite";
 import {
   effectiveMantaState,
@@ -58,7 +58,9 @@ type Context = {
   confirmReceipt: (receipt: EnquiryReceipt) => void;
   reducedMotion: boolean;
   revealPhase: RevealPhase;
-  beginReveal: () => void;
+  revealStartedAt: number;
+  revealConsumed: boolean;
+  beginReveal: () => number | null;
   endReveal: (skipFuture?: boolean) => void;
   openPreferences: (type: "cookies" | "motion") => void;
 };
@@ -91,6 +93,7 @@ export function Providers({ children }: { children: ReactNode }) {
   const eventTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const revealed = useRef(false);
+  const [revealConsumed, setRevealConsumed] = useState(false);
   const previousBrief = useRef<BriefContext | null>(null);
   const observedBrief = useRef(false);
   const confirmedReceipt = useRef<string | null>(null);
@@ -103,6 +106,13 @@ export function Providers({ children }: { children: ReactNode }) {
   );
   const signalCompanion = useCallback((event: MantaEvent) => {
     if (document.visibilityState !== "visible") return;
+    if (event.type !== "reset") {
+      revealed.current = true;
+      setRevealConsumed(true);
+      setReveal((current) =>
+        current.phase === "ready" ? current : { ...current, phase: "ready" },
+      );
+    }
     setCompanionReaction((current) => reactManta(current, event));
   }, []);
   const confirmReceipt = useCallback(
@@ -119,15 +129,21 @@ export function Providers({ children }: { children: ReactNode }) {
     [signalCompanion],
   );
   const endReveal = useCallback((skipFuture = false) => {
-    if (skipFuture) revealed.current = true;
+    if (skipFuture) {
+      revealed.current = true;
+      setRevealConsumed(true);
+    }
     setReveal((current) =>
       current.phase === "ready" ? current : { ...current, phase: "ready" },
     );
   }, []);
   const beginReveal = useCallback(() => {
-    if (revealed.current || reducedMotion || !mantaVisible) return;
+    if (revealed.current || reducedMotion || !mantaVisible) return null;
     revealed.current = true;
-    setReveal({ phase: "peek", startedAt: performance.now() });
+    setRevealConsumed(true);
+    const startedAt = performance.now();
+    setReveal({ phase: "peek", startedAt });
+    return startedAt;
   }, [reducedMotion, mantaVisible]);
 
   useEffect(() => {
@@ -256,16 +272,17 @@ export function Providers({ children }: { children: ReactNode }) {
     }
   }, [brief, ready]);
   useEffect(() => {
-    document.documentElement.dataset.motion = motion;
-    if (ready) {
-      try {
-        localStorage.setItem(
-          "volumerail.preferences.v1",
-          JSON.stringify({ manta: mantaVisible, motion, analytics }),
-        );
-      } catch {}
-    }
-  }, [motion, mantaVisible, analytics, ready]);
+    // Until storage is read, the values set before the first paint stand.
+    if (!ready) return;
+    document.documentElement.dataset.motion = reducedMotion ? "reduced" : "full";
+    document.documentElement.dataset.manta = mantaVisible ? "on" : "off";
+    try {
+      localStorage.setItem(
+        "volumerail.preferences.v1",
+        JSON.stringify({ manta: mantaVisible, motion, analytics }),
+      );
+    } catch {}
+  }, [motion, reducedMotion, mantaVisible, analytics, ready]);
   useEffect(() => {
     if (preferences) dialog.current?.showModal();
     else dialog.current?.close();
@@ -346,6 +363,8 @@ export function Providers({ children }: { children: ReactNode }) {
         confirmReceipt,
         reducedMotion,
         revealPhase: reveal.phase,
+        revealStartedAt: reveal.startedAt,
+        revealConsumed,
         beginReveal,
         endReveal,
         openPreferences: setPreferences,
@@ -364,8 +383,7 @@ export function Providers({ children }: { children: ReactNode }) {
         {notice}
       </div>
       {notice && (
-        <div className="toast">
-          <span className="status-dot" />
+        <section className="toast" aria-label="Notification">
           {notice}
           <button
             aria-label="Dismiss notification"
@@ -373,7 +391,7 @@ export function Providers({ children }: { children: ReactNode }) {
           >
             <Close />
           </button>
-        </div>
+        </section>
       )}
       <dialog
         ref={dialog}
@@ -385,7 +403,7 @@ export function Providers({ children }: { children: ReactNode }) {
         }}
       >
         <div className="dialog-top">
-          <span className="eyebrow">YOUR PREFERENCES</span>
+          <span className="eyebrow">Your preferences</span>
           <button
             className="icon-button"
             aria-label="Close preferences"
@@ -422,9 +440,7 @@ export function Providers({ children }: { children: ReactNode }) {
               No analytics provider is connected. This preference alone does not
               send any data.
             </p>
-            <Link href="/legal/cookies">
-              Read cookie information <Arrow />
-            </Link>
+            <Link href="/legal/cookies">Read cookie information</Link>
           </>
         ) : (
           <>
@@ -461,7 +477,7 @@ export function Providers({ children }: { children: ReactNode }) {
           </>
         )}
         <button className="button" onClick={() => setPreferences(null)}>
-          Save preferences <Arrow />
+          Save preferences
         </button>
       </dialog>
     </Brief.Provider>
@@ -474,14 +490,20 @@ function BriefRail() {
   const [collapsed, setCollapsed] = useState(false);
   const path = usePathname();
   const hasBrief = brief.marketIds.length + brief.flowIds.length > 0;
+  const showRail =
+    hasBrief &&
+    !showcase &&
+    !path.startsWith("/contact") &&
+    !path.startsWith("/preview/") &&
+    path !== "/brief/sheet";
   useEffect(() => {
     document.body.classList.toggle(
       "has-brief",
-      hasBrief && !path.startsWith("/contact"),
+      showRail,
     );
     return () => document.body.classList.remove("has-brief");
-  }, [hasBrief, path]);
-  if (!hasBrief || path.startsWith("/contact")) return null;
+  }, [showRail]);
+  if (!showRail) return null;
   return (
     <aside
       className={`brief-rail ${collapsed ? "collapsed" : ""}`}
@@ -490,7 +512,7 @@ function BriefRail() {
     >
       <div className="rail-inner">
         <div className="rail-title">
-          <span className="eyebrow">YOUR PAYMENT BRIEF</span>
+          <span className="eyebrow">Your payment brief</span>
           <span>
             {brief.marketIds.length}{" "}
             {brief.marketIds.length === 1 ? "market" : "markets"}{" "}
@@ -517,12 +539,11 @@ function BriefRail() {
           </div>
         )}
         {mantaVisible &&
-          !showcase &&
           !path.startsWith("/legal") &&
           !path.startsWith("/developers/") &&
           path !== "/support" && <Manta className="rail-manta" slot="rail" />}
         <Link className="button" href="/contact">
-          Review brief <Arrow />
+          Review brief
         </Link>
         <button
           className="icon-button"
@@ -541,10 +562,12 @@ export function Manta({
   className = "",
   showcase = false,
   slot = "hero",
+  lazy = false,
 }: {
   className?: string;
   showcase?: boolean;
   slot?: MantaSlot;
+  lazy?: boolean;
 }) {
   const {
     mantaVisible,
@@ -553,7 +576,10 @@ export function Manta({
     setShowcase,
     reducedMotion,
     revealPhase,
+    revealStartedAt,
+    revealConsumed,
     beginReveal,
+    endReveal,
   } = useBrief();
   if (!mantaVisible) return null;
   return (
@@ -562,10 +588,15 @@ export function Manta({
       state={companionState}
       sequence={companionReaction.sequence}
       slot={slot}
+      lazy={lazy}
       reduced={reducedMotion}
       phase={revealPhase}
+      revealStartedAt={revealStartedAt}
+      revealConsumed={revealConsumed}
       onPresence={showcase ? setShowcase : undefined}
       onReveal={slot === "hero" ? beginReveal : undefined}
+      onUnavailable={endReveal}
+      countryId={companionReaction.countryId}
     />
   );
 }
@@ -590,7 +621,6 @@ export function ContextLink({
       onClick={() => addContext(cta)}
     >
       {cta.label}
-      <Arrow />
     </Link>
   );
 }
@@ -618,7 +648,7 @@ export function AddButton({
       }
     >
       {selected ? "Added to your brief" : label || "Add to brief"}
-      {selected ? <span aria-hidden="true">✓</span> : <Arrow />}
+      <SelectionMark selected={selected} />
     </button>
   );
 }

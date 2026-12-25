@@ -1,21 +1,18 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { countries, products, regions, routes } from "@/lib/content";
+import { useId, type ReactNode } from "react";
+import { countries, products, routes } from "@/lib/content";
 import navigation from "@/content/navigation.json";
-import { Arrow } from "./icons";
-import { ContextLink, PreferencesButtons } from "./providers";
 import type { CtaContext } from "@/contracts/content-model";
+import { reliefs, type MarketId } from "./gl/relief";
+import { SelectionMark } from "./icons";
+import { LocalTime } from "./local-time";
+import { ContextLink, PreferencesButtons } from "./providers";
+import { RailArt } from "./rail-art";
+import { WideWordmark } from "./wide-wordmark";
 
-export function Eyebrow({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return <div className={`eyebrow slash ${className}`}>{children}</div>;
-}
 export function Signature({ className = "" }: { className?: string }) {
+  const id = useId();
+  const paint = (part: string) => `url(#${id}-${part})`;
   return (
     <svg
       className={`signature ${className}`}
@@ -24,33 +21,53 @@ export function Signature({ className = "" }: { className?: string }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="paper-gradient" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#FAF9F4" />
-          <stop offset="1" stopColor="#F1F0E9" />
+        <linearGradient id={`${id}-paper`} x2=".95" y2=".85">
+          <stop stopColor="#e0ded6" />
+          <stop offset=".14" stopColor="#faf9f4" />
+          <stop offset=".48" stopColor="#f6f5ee" />
+          <stop offset="1" stopColor="#efeee7" />
         </linearGradient>
-        <linearGradient id="metal-gradient" x1="0" x2="1">
-          <stop stopColor="#758083" />
-          <stop offset=".35" stopColor="#F6F8F6" />
-          <stop offset=".7" stopColor="#CBD0D2" />
-          <stop offset="1" stopColor="#697579" />
+        <linearGradient id={`${id}-crease`} gradientUnits="userSpaceOnUse" x1="71" y1="300" x2="201" y2="253">
+          <stop stopColor="#e1ded4" />
+          <stop offset=".16" stopColor="#faf9f4" />
+          <stop offset=".58" stopColor="#fffef9" />
+          <stop offset=".85" stopColor="#cbc8be" />
+          <stop offset="1" stopColor="#f1f0e9" />
         </linearGradient>
+        <linearGradient id={`${id}-shadow`} x2="1" y2="0">
+          <stop stopColor="#504b3e" stopOpacity=".43" />
+          <stop offset="1" stopColor="#575247" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${id}-metal`} x1="0" y1="0" x2=".45" y2="1">
+          <stop stopColor="#fbfbf7" /><stop offset=".32" stopColor="#d9dcd4" />
+          <stop offset=".54" stopColor="#5c665f" /><stop offset=".76" stopColor="#ebede8" />
+          <stop offset="1" stopColor="#87918a" />
+        </linearGradient>
+        <clipPath id={`${id}-bounds`}><use href={`#${id}-face`} /></clipPath>
       </defs>
       <path
+        id={`${id}-face`}
         className="signature-paper"
         d="M90 4H900V620H228L14 260Q0 241 14 210L52 70Q68 20 90 4Z"
-        fill="url(#paper-gradient)"
+        fill={paint("paper")}
       />
+      <g clipPath={paint("bounds")}>
+        <path d="M90 4C122 1 121 98 142 165L305 620H246L36 262Z" fill={paint("shadow")} />
+        <path d="M90 4C100 9 104 31 110 64C125 160 166 319 271 620H209L-8 266L20 57Z" fill={paint("crease")} />
+        <path d="M90 4C100 9 104 31 110 64C125 160 166 319 271 620" fill="none" stroke="#fffdf8" strokeOpacity=".8" strokeWidth="1.2" />
+      </g>
       <g className="signature-edge">
         <path
           className="signature-lip"
           d="M90 4Q68 20 52 70L14 210Q0 241 14 260L228 620L240 620L26 254Q12 238 26 214L64 74Q80 24 102 4Z"
-          fill="url(#paper-gradient)"
+          fill={paint("crease")}
         />
         <path
+          className="signature-edge-line"
           d="M90 4Q68 20 52 70L14 210Q0 241 14 260L228 620"
           fill="none"
-          stroke="url(#metal-gradient)"
-          strokeWidth="8"
+          stroke={paint("metal")}
+          strokeWidth="3.5"
         />
         <path
           d="M83 10Q62 29 46 72L8 210"
@@ -61,22 +78,6 @@ export function Signature({ className = "" }: { className?: string }) {
         <path d="m178 554 41 59" fill="none" stroke="#FF251E" strokeWidth="4" />
       </g>
     </svg>
-  );
-}
-export function LinkArrow({
-  href,
-  children,
-  className = "",
-}: {
-  href: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <Link href={href} className={`link-line ${className}`}>
-      {children}
-      <Arrow />
-    </Link>
   );
 }
 export function Section({
@@ -101,27 +102,22 @@ export function Section({
 }
 export function FAQ({
   items,
+  light = true,
 }: {
   items: { question: string; answer: string }[];
+  light?: boolean;
 }) {
   if (!items.length) return null;
   return (
-    <Section light className="faq-section">
-      <div className="two-col">
+    <Section light={light} className="faq">
+      <div className="split">
+        <h2>Worth asking.</h2>
         <div>
-          <Eyebrow>THE USEFUL DETAIL</Eyebrow>
-          <h2>
-            A clearer
-            <br />
-            next step.
-          </h2>
-        </div>
-        <div className="faq-list">
           {items.map((q) => (
             <details key={q.question}>
               <summary>
                 {q.question}
-                <span aria-hidden="true">+</span>
+                <SelectionMark />
               </summary>
               <p>{q.answer}</p>
             </details>
@@ -131,81 +127,34 @@ export function FAQ({
     </Section>
   );
 }
-export function Foundation({ light = true }: { light?: boolean }) {
-  return (
-    <Section light={light} className="foundation">
-      <div className="foundation-grid">
-        <div>
-          <Eyebrow>03 / A STRONGER FOUNDATION</Eyebrow>
-          <h2>
-            Clarity before
-            <br />
-            the first flow.
-          </h2>
-          <p className="muted">
-            Licensed local execution. One corridor at a time.
-            <br />A clearer path from opportunity to operation.
-          </p>
-        </div>
-        <div className="foundation-points">
-          <div>
-            <h3>Market scope</h3>
-            <p>
-              Understand local payment methods, currency and operating
-              requirements in your target markets.
-            </p>
-          </div>
-          <div>
-            <h3>Integration scope</h3>
-            <p>
-              Plan the fields, events and technical approach for your use case
-              and internal systems.
-            </p>
-          </div>
-          <div>
-            <h3>Operating conditions</h3>
-            <p>
-              Set expectations for timing, eligibility, reconciliation and
-              ongoing operations.
-            </p>
-          </div>
-          <LinkArrow href="/trust">Explore the operating approach</LinkArrow>
-        </div>
-      </div>
-    </Section>
-  );
-}
 export function CTA({
   title = "Let’s map your next move.",
-  body = "Real markets. Practical paths. Tell us where you want to operate and how value needs to move.",
-  light = false,
+  body = "Tell us where you want to operate and how value needs to move.",
   cta,
 }: {
   title?: string;
   body?: string;
-  light?: boolean;
   cta?: CtaContext;
 }) {
   return (
-    <Section light={light} className="cta-section">
-      <div className="cta-grid">
-        <div>
-          <h2>{title}</h2>
-          <p>{body}</p>
+    <section className="closing dark">
+      <div className="wrap">
+        <h2>{title}</h2>
+        <div className="closing-row">
+          <p className="lead">{body}</p>
+          <ContextLink
+            cta={cta || { label: "Discuss your flow", href: "/contact" }}
+          />
         </div>
-        <ContextLink
-          cta={cta || { label: "Discuss your flow", href: "/contact" }}
-        />
       </div>
-    </Section>
+    </section>
   );
 }
 export function CountryLinks({ flowId }: { flowId?: CtaContext["flowIds"] }) {
   return (
-    <div className="country-links">
-      {countries.map((country, i) => (
-        <div className="list-link-row" key={country.id}>
-          <span className="small muted">0{i + 1}</span>
+    <div className="rows">
+      {countries.map((country) => (
+        <div key={country.id}>
           <ContextLink
             className="row-link"
             cta={{
@@ -221,69 +170,55 @@ export function CountryLinks({ flowId }: { flowId?: CtaContext["flowIds"] }) {
 }
 export function ProductLinks() {
   return (
-    <div className="product-links">
-      {products.map((p, i) => (
-        <Link href={`/payments/${p.slug}`} key={p.id}>
-          <span className="muted small">0{i + 1}</span>
-          <strong>{p.title}</strong>
-          <span className="muted">
-            {
-              [
-                "Collect locally.",
-                "Scope outgoing payments.",
-                "Close the loop.",
-              ][i]
-            }
-          </span>
-          <Arrow />
-        </Link>
+    <ul className="product-links">
+      {products.map((product) => (
+        <li key={product.id}>
+          <Link href={`/payments/${product.slug}`}>
+            <RailArt flow={product.id} />
+            <strong>{product.title}</strong>
+            <span>{product.summary}</span>
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 export function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer dark">
       <div className="wrap">
-        <div className="footer-top">
-          <Link className="wordmark" href="/" aria-label="VolumeRail home">
-            <img
-              src="/brand/wordmark.webp"
-              width="200"
-              height="68"
-              alt="VolumeRail"
-              loading="lazy"
-            />
-          </Link>
-          <p>
-            Pay-ins, payouts and settlement.
-            <br />
-            Built around local markets.
-          </p>
-          <div className="footer-regions">
-            {regions.map((region) => (
-              <Link key={region.id} href={`/markets/${region.id}`}>
-                {region.short}
-                <Arrow />
+        <ul className="footer-clocks">
+          {countries.map((country) => (
+            <li key={country.id}>
+              <Link href={`/markets/${country.id}`}>
+                <span>{reliefs[country.id as MarketId].cityName}</span>
+                <LocalTime zone={country.timeZone} />
               </Link>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
         <div className="footer-columns">
+          <p className="footer-brand">
+            Pay-ins, payouts and settlement. Built around local markets.
+          </p>
           {navigation.footerGroups.map((group) => (
             <div key={group.label}>
-              <h3 className="eyebrow">{group.label}</h3>
-              {group.items.map((path) => (
-                <Link key={path} href={path}>
-                  {routes.find((r) => r.path === path)?.title || path}
-                </Link>
-              ))}
+              <h2>{group.label}</h2>
+              <ul>
+                {group.items.map((path) => (
+                  <li key={path}>
+                    <Link href={path}>
+                      {routes.find((r) => r.path === path)?.title || path}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} VolumeRail</span>
-          <span className="footer-scope">
+          <span>
             Market availability and terms are confirmed for your business.
           </span>
           <div className="footer-settings">
@@ -291,6 +226,7 @@ export function Footer() {
           </div>
         </div>
       </div>
+      <WideWordmark />
     </footer>
   );
 }

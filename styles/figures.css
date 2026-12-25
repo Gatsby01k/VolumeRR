@@ -1,0 +1,504 @@
+/* Who does what. Signals thin, money thick. */
+.roles-diagram > div {
+  --row: clamp(150px, 13.5vw, 270px);
+  position: relative;
+  display: grid;
+  grid-template:
+    "system volumerail processor open" var(--row)
+    "customer apart processor bank" var(--row)
+    / 25fr 28fr 20fr 27fr;
+  overflow: clip;
+  font:
+    600 clamp(17px, 1.55vw, 32px) / 1.15 var(--font-display),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.role {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  justify-self: start;
+}
+.role-system,
+.role-volumerail {
+  background: var(--lime);
+  padding: 0.3em 0.7em 0.3em 0;
+}
+.role-system {
+  grid-area: system;
+  margin-left: var(--edge);
+}
+.role-volumerail {
+  grid-area: volumerail;
+  padding-left: 0.7em;
+  font-weight: 800;
+}
+.role-customer {
+  grid-area: customer;
+  margin-left: var(--edge);
+}
+.role-apart {
+  grid-area: apart;
+  padding-left: 0.7em;
+  font-weight: 250;
+}
+.role-bank {
+  grid-area: bank;
+  justify-self: end;
+  margin-right: var(--edge);
+}
+.role:is(.role-customer, .role-apart, .role-bank) {
+  color: var(--lime);
+}
+.role-processor {
+  grid-area: processor;
+  align-self: stretch;
+  justify-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: 22px;
+  padding: clamp(14px, 1.7vw, 34px);
+  background: var(--paper);
+  font-weight: 800;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - clamp(22px, 2.6vw, 48px)),
+    calc(100% - clamp(22px, 2.6vw, 48px)) 100%,
+    0 100%
+  );
+}
+.role-processor small {
+  font:
+    500 clamp(14px, 1.02vw, 20px) / 1.4 var(--font-body),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.005em;
+  color: var(--muted-light);
+}
+.roles-wires {
+  position: relative;
+  grid-area: 1 / 1 / 2 / 3;
+  align-self: center;
+  height: 48px;
+  overflow: clip;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 1.5px,
+    linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 1.5px,
+    linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 1.5px;
+  background-repeat: no-repeat;
+}
+.roles-wires::before,
+.roles-wires::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -400px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 40px 0 / 46px 6px,
+    linear-gradient(var(--ink), var(--ink)) 250px 100% / 24px 6px;
+  background-repeat: repeat-x;
+  background-size:
+    46px 6px,
+    24px 6px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 46px, #0000 46px 400px);
+  mask: repeating-linear-gradient(90deg, #000 0 46px, #0000 46px 400px);
+  animation: run-400 5.5s linear infinite;
+}
+.roles-wires::after {
+  inset: 0 -400px 0 0;
+  background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 6px no-repeat;
+  -webkit-mask-position: 180px 0;
+  mask-position: 180px 0;
+  animation-direction: reverse;
+  animation-name: run-back-400;
+}
+@keyframes run-400 {
+  to {
+    transform: translateX(400px);
+  }
+}
+@keyframes run-back-400 {
+  from {
+    transform: translateX(-400px);
+  }
+  to {
+    transform: none;
+  }
+}
+.roles-money {
+  position: relative;
+  grid-area: 2 / 1 / 3 / 5;
+  background: var(--ink);
+  overflow: clip;
+}
+.roles-money::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -640px;
+  background-image:
+    linear-gradient(90deg, #cdff0000, #cdff00 88%, #cdff0000),
+    linear-gradient(90deg, #cdff0000, #cdff00 88%, #cdff0000),
+    linear-gradient(90deg, #cdff0000, #cdff00 88%, #cdff0000),
+    linear-gradient(90deg, #cdff0000, #cdff00 88%, #cdff0000);
+  background-repeat: repeat-x;
+  background-size:
+    640px 4px,
+    320px 2px,
+    640px 7px,
+    320px 3px;
+  background-position:
+    0 9%,
+    120px 19%,
+    260px 86%,
+    40px 94%;
+  animation: run-640 7s linear infinite;
+}
+@keyframes run-640 {
+  to {
+    transform: translateX(640px);
+  }
+}
+@media (max-width: 759px) {
+  .roles-diagram > div {
+    grid-template:
+      "system customer" 108px
+      "volumerail apart" 108px
+      "processor processor" 112px
+      "open bank" 132px
+      / 47fr 53fr;
+    font-size: 18px;
+  }
+  .role-system,
+  .role-volumerail {
+    margin-left: var(--gutter);
+    padding: 0.45em 0.3em 0.45em 0;
+  }
+  .role:is(.role-customer, .role-apart, .role-bank) {
+    margin: 0 0 0 22px;
+    padding: 0;
+    justify-self: start;
+    max-width: 8.6em;
+  }
+  .role-processor {
+    margin: 0 0 0 var(--gutter);
+    padding: 14px 20px;
+  }
+  .roles-wires {
+    grid-area: 1 / 1 / 3 / 2;
+    justify-self: start;
+    align-self: stretch;
+    height: auto;
+    width: 48px;
+    margin-left: calc(var(--gutter) + 12px);
+    background:
+      linear-gradient(var(--ink), var(--ink)) 0 0 / 1.5px 100%,
+      linear-gradient(var(--ink), var(--ink)) 50% 0 / 1.5px 100%,
+      linear-gradient(var(--ink), var(--ink)) 100% 0 / 1.5px 100%;
+    background-repeat: no-repeat;
+  }
+  .roles-wires::before,
+  .roles-wires::after {
+    inset: -400px 0 0;
+    background:
+      linear-gradient(var(--ink), var(--ink)) 0 0 / 6px 100% no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 100% 0 / 6px 100% no-repeat;
+    -webkit-mask: repeating-linear-gradient(#000 0 30px, #0000 30px 200px);
+    mask: repeating-linear-gradient(#000 0 30px, #0000 30px 200px);
+    animation-name: fall-400;
+  }
+  .roles-wires::after {
+    background: linear-gradient(var(--ink), var(--ink)) 50% 0 / 6px 100%
+      no-repeat;
+    -webkit-mask-position: 0 90px;
+    mask-position: 0 90px;
+  }
+  .roles-money {
+    grid-area: 1 / 2 / 5 / 3;
+  }
+  .roles-money::before {
+    inset: -640px 0 0;
+    background-image:
+      linear-gradient(#cdff0000, #cdff00 88%, #cdff0000),
+      linear-gradient(#cdff0000, #cdff00 88%, #cdff0000),
+      linear-gradient(#cdff0000, #cdff00 88%, #cdff0000);
+    background-repeat: repeat-y;
+    background-size:
+      3px 320px,
+      5px 640px,
+      2px 320px;
+    background-position:
+      7px 60px,
+      95% 200px,
+      88% 0;
+    animation-name: fall-640;
+  }
+}
+@keyframes fall-400 {
+  to {
+    transform: translateY(400px);
+  }
+}
+@keyframes fall-640 {
+  to {
+    transform: translateY(640px);
+  }
+}
+
+/* Eleven rails, three movements. */
+.rail-art {
+  overflow: visible;
+}
+.rail-art path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.6;
+  vector-effect: non-scaling-stroke;
+}
+.rail-art .rail-pulse {
+  stroke: var(--lime);
+  stroke-width: 3.6;
+  stroke-dasharray: 9 91;
+  stroke-dashoffset: 9;
+  opacity: 0;
+}
+.rail-art.runs .rail-pulse,
+a:is(:hover, :focus-visible) > .rail-art .rail-pulse {
+  opacity: 1;
+  animation: rail-run 1.9s linear infinite;
+  animation-delay: calc(var(--lane) * -0.41s);
+}
+@keyframes rail-run {
+  to {
+    stroke-dashoffset: -91;
+  }
+}
+
+/* Portraits of markets. */
+.portraits {
+  position: relative;
+  overflow: clip;
+}
+.portraits > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The dot grows, then its label rolls out like a rail. */
+.city-mark {
+  --show: 0;
+  --rolled: calc(100% - 100% * var(--show));
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.city-mark i {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  margin: -7.5px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 4px var(--paper);
+  transform: scale(var(--show));
+}
+.city-mark i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  animation: ping 2.8s cubic-bezier(0.1, 0.6, 0.3, 1) infinite;
+}
+@keyframes ping {
+  to {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+.city-mark > span {
+  position: absolute;
+  left: 20px;
+  top: -0.8em;
+  padding: 0 8px;
+  white-space: nowrap;
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--paper);
+  color: var(--ink);
+  clip-path: inset(0 var(--rolled) 0 0);
+}
+.city-mark[data-side="left"] > span {
+  left: auto;
+  right: 20px;
+  clip-path: inset(0 0 0 var(--rolled));
+}
+.city-mark[data-bare="true"] > span {
+  display: none;
+}
+.local-time:not([data-ready="true"]) {
+  visibility: hidden;
+}
+.portraits-flat {
+  display: none;
+}
+:where(html:not([data-js]) .portraits, .portraits[data-gl="none"])
+  .portraits-flat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+.flat-portrait {
+  height: 100%;
+  max-width: 100%;
+}
+
+/* The brief as an engraved sheet. */
+.note-frame {
+  --lean-x: 0deg;
+  --lean-y: 0deg;
+  --sheen: 50%;
+  position: relative;
+  container-type: inline-size;
+  transform: perspective(1500px) rotateX(var(--lean-x)) rotateY(var(--lean-y));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.note {
+  position: relative;
+  aspect-ratio: 1.56;
+  overflow: hidden;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 7cqw),
+    calc(100% - 7cqw) 100%,
+    0 100%
+  );
+}
+.note::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 7cqw;
+  height: 7cqw;
+  background: linear-gradient(135deg, #e6ff7a, var(--lime) 40%, #7d9c00 50%);
+}
+.note-print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.note-text {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 37%;
+  padding: 3.8cqw 0 3.6cqw 4cqw;
+  display: flex;
+  flex-direction: column;
+}
+@container (max-width: 480px) {
+  .note-text {
+    width: 46%;
+  }
+}
+.note-kind {
+  font:
+    700 clamp(13px, 2.35cqw, 24px) / 1.2 var(--font-display),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.note-codes {
+  margin-top: auto;
+  font:
+    860 9.4cqw/0.94 var(--font-display),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.note-codes[data-count="3"] {
+  font-size: 8.4cqw;
+}
+.note-codes span,
+.note-flows span {
+  display: block;
+  animation: stamp 0.5s var(--ease);
+}
+.note-codes .note-blank {
+  font-size: 5.4cqw;
+  font-weight: 250;
+  line-height: 1;
+}
+.note-flows {
+  margin-top: 1.6cqw;
+  font-weight: 700;
+  font-size: clamp(13px, 2.35cqw, 23px);
+  line-height: 1.28;
+}
+.note-flows .note-blank {
+  font-weight: 450;
+}
+.note-fine {
+  margin-top: 2.4cqw;
+  font-size: clamp(9.5px, 1.36cqw, 13px);
+  line-height: 1.4;
+  color: var(--muted-light);
+}
+.note-seal {
+  position: absolute;
+  right: 9cqw;
+  bottom: 5cqw;
+  width: 21cqw;
+  rotate: -8deg;
+}
+.note-seal circle {
+  fill: var(--paper);
+  transform: scale(0);
+  transition: transform 0.9s var(--ease);
+}
+.note-seal[data-count="1"] circle {
+  transform: scale(0.62);
+}
+.note-seal[data-count="2"] circle {
+  transform: scale(0.86);
+}
+.note-seal[data-count="3"] circle {
+  transform: none;
+}
+.note-seal path {
+  fill: none;
+  stroke: #d31a13;
+  stroke-width: 0.85;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.5s var(--ease-both);
+}
+.note-ring[data-on="true"] path {
+  stroke-dashoffset: 0;
+}
+.note-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    #fff0 calc(var(--sheen) - 34%),
+    #ffffff59 var(--sheen),
+    #fff0 calc(var(--sheen) + 34%)
+  );
+}
+.note-manta {
+  position: absolute;
+  z-index: 3;
+  width: 22cqw;
+  left: -14.6cqw;
+  top: -13cqw;
+}

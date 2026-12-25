@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "volumerail",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "dev", "--hostname", "127.0.0.1", "--port", "3017"],
+      "port": 3017
+    },
+    {
+      "name": "volumerail-built",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "start", "--hostname", "127.0.0.1", "--port", "3018"],
+      "port": 3018
+    }
+  ]
+}

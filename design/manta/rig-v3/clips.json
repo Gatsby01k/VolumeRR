@@ -1,0 +1,27 @@
+{
+  "reveal": {
+    "start": 1,
+    "count": 49,
+    "durationMs": 800
+  },
+  "explore": {
+    "start": 50,
+    "count": 27,
+    "durationMs": 440
+  },
+  "brief_added": {
+    "start": 77,
+    "count": 20,
+    "durationMs": 320
+  },
+  "attention": {
+    "start": 97,
+    "count": 12,
+    "durationMs": 180
+  },
+  "enquiry_received": {
+    "start": 109,
+    "count": 26,
+    "durationMs": 420
+  }
+}

@@ -15,3 +15,13 @@ These raster adaptations are supplied alongside the untouched originals. They ar
 ## Manta motion atlas v2
 
 `manta-poses-v2.webp` is a new six-pose, 3-by-2 transparent atlas generated with the built-in ImageGen tool using the approved original Manta and the supplied `08-manta-storyboard.png` as references. It is a pre-rendered character asset, not an existing asset from the original handoff and not a GLB. The source PNG is retained in `design/manta/pose-atlas-source.png`; the exact prompts and cleanup request are in `docs/manta-asset-prompt.md`. The web export applies only proportional downscaling to 960×640 and WebP encoding. The original posters and wordmark remain available unchanged.
+
+## Exports of 25 December 2026
+
+These files apply only canvas trimming, resizing and WebP encoding to supplied originals:
+
+- `manta-hero.webp`: 832×832, from `00-originals/manta-approved-transparent.png`. The texture of the Manta that holds the cover on the home page.
+- `wordmark-wide.webp`: 1720 px wide, from `00-originals/volumerail-wordmark-approved.png`. The large wordmark in the footer.
+- `wordmark-paper.webp`: 560 px wide, from the supplied light-surface wordmark. Used on paper surfaces.
+
+`app/opengraph-image.png` is a photograph of the home page itself. The fold, the rails and the country portraits are drawn by the site's code; country outlines are simplified Natural Earth data in the public domain.

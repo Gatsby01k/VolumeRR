@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:3001",
-  "checkedAt": "2026-11-06T12:52:44.436Z",
+  "base": "http://127.0.0.1:3018",
+  "checkedAt": "2026-12-25T01:01:18.521Z",
   "results": [
     {
       "path": "/",
@@ -46,7 +46,7 @@
     },
     {
       "path": "/markets/asia",
-      "status": 200,
+      "status": 404,
       "h1": 1,
       "ok": true
     },
@@ -64,7 +64,7 @@
     },
     {
       "path": "/markets/india",
-      "status": 200,
+      "status": 404,
       "h1": 1,
       "ok": true
     },
@@ -81,8 +81,14 @@
       "ok": true
     },
     {
-      "path": "/markets/kenya",
+      "path": "/markets/tanzania",
       "status": 200,
+      "h1": 1,
+      "ok": true
+    },
+    {
+      "path": "/markets/kenya",
+      "status": 404,
       "h1": 1,
       "ok": true
     },
@@ -227,25 +233,25 @@
     {
       "path": "/developers/api-reference",
       "status": 404,
-      "h1": 0,
+      "h1": 1,
       "ok": true
     },
     {
       "path": "/status",
       "status": 404,
-      "h1": 0,
+      "h1": 1,
       "ok": true
     },
     {
       "path": "/customer-stories",
       "status": 404,
-      "h1": 0,
+      "h1": 1,
       "ok": true
     },
     {
       "path": "/pricing",
       "status": 404,
-      "h1": 0,
+      "h1": 1,
       "ok": true
     },
     {
