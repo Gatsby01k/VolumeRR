@@ -159,10 +159,10 @@ export function MantaSprite({
       action === "attention"
         ? document.querySelector(".error-summary")
         : action === "brief_added"
-          ? document.querySelector(".brief-rail .button,.brief-preview .button")
+          ? document.querySelector(".brief-rail .button,.brief-card")
           : countryId
             ? document.querySelector(
-                `[data-market-id="${CSS.escape(countryId)}"],[data-manta-target="${CSS.escape(countryId)}"]`,
+                `[data-market-id="${CSS.escape(countryId)}"]`,
               )
             : null;
     let direction: [number, number] = [0.016, -0.016];

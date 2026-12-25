@@ -11,34 +11,81 @@ function Mark({
   size?: number;
 }) {
   return (
-    <svg className={`vr-icon ${className}`} width={size} height={size}
-      viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65"
-      strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" focusable="false">
+    <svg
+      className={`vr-icon ${className}`}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      aria-hidden="true"
+      focusable="false"
+    >
       {children}
     </svg>
   );
 }
 
 export function Arrow({ className = "" }: { className?: string }) {
-  return <Mark className={`arrow ${className}`}><path d="M4.75 19.25 18.9 5.1M6.25 5h13v13" /></Mark>;
+  return (
+    <Mark className={`arrow ${className}`}>
+      <path d="M4.75 19.25 18.9 5.1M6.25 5h13v13" />
+    </Mark>
+  );
 }
 export function Chevron({ up = false }: { up?: boolean }) {
-  return <Mark size={16} className={up ? "chevron is-up" : "chevron"}><path d="m5.5 9 6.5 6.5L18.5 9" /></Mark>;
+  return (
+    <Mark size={16} className={up ? "chevron is-up" : "chevron"}>
+      <path d="m5.5 9 6.5 6.5L18.5 9" />
+    </Mark>
+  );
 }
 export function Close() {
-  return <Mark size={20}><path d="m5.75 5.75 12.5 12.5m0-12.5-12.5 12.5" /></Mark>;
+  return (
+    <Mark size={20}>
+      <path d="m5.75 5.75 12.5 12.5m0-12.5-12.5 12.5" />
+    </Mark>
+  );
 }
 export function SearchIcon() {
-  return <Mark size={22}><path d="M17 10.25a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0ZM15.15 15.15l5.6 5.6" /></Mark>;
+  return (
+    <Mark size={22}>
+      <path d="M17 10.25a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0ZM15.15 15.15l5.6 5.6" />
+    </Mark>
+  );
 }
 export function SelectionMark({ selected = false }: { selected?: boolean }) {
-  return <Mark size={18}>{selected
-    ? <path d="m4.25 12.25 4.5 4.5 10.75-11" />
-    : <><path d="M4.5 12h15" /><path className="mark-upright" d="M12 4.5v15" /></>}</Mark>;
+  return (
+    <Mark size={18}>
+      {selected ? (
+        <path d="m4.25 12.25 4.5 4.5 10.75-11" />
+      ) : (
+        <>
+          <path d="M4.5 12h15" />
+          <path className="mark-upright" d="M12 4.5v15" />
+        </>
+      )}
+    </Mark>
+  );
 }
 export function MenuMark() {
-  return <Mark size={28}><path fill="currentColor" stroke="none" d="M2 6h20l-2 2H2zm4 6h16l-2 2H4zm-4 6h16l-2 2H2z" /></Mark>;
+  return (
+    <Mark size={28}>
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M2 6h20l-2 2H2zm4 6h16l-2 2H4zm-4 6h16l-2 2H2z"
+      />
+    </Mark>
+  );
 }
 export function PrintMark() {
-  return <Mark size={20}><path d="M7 8V3.5h8l2 2V8M7 16H3.5V9h17v7H17M7 13.5h10v7H7zM16.5 11h1" /></Mark>;
+  return (
+    <Mark size={20}>
+      <path d="M7 8V3.5h8l2 2V8M7 16H3.5V9h17v7H17M7 13.5h10v7H7zM16.5 11h1" />
+    </Mark>
+  );
 }

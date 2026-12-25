@@ -1,18 +1,19 @@
 import { basicForm } from "@/lib/server/basic-form";
+
 export const metadata = {
-  title: "Single-page enquiry",
+  title: "All questions on one page",
   robots: { index: false, follow: true },
 };
 export const dynamic = "force-dynamic";
 export default function BasicEnquiry() {
   return (
-    <section className="basic-page paper">
+    <section className="scene paper" data-has-still="false">
       <div className="wrap">
+        <h1>All questions on one page.</h1>
         <div className="basic-enquiry">
-          <h1>Let’s map your next move.</h1>
           <p className="lead">
-            A single-page form that also works with JavaScript disabled. Check
-            all your details before sending.
+            The same form as before, without steps. It works without JavaScript
+            too.
           </p>
           <div dangerouslySetInnerHTML={{ __html: basicForm() }} />
         </div>

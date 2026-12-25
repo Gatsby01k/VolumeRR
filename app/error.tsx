@@ -1,12 +1,12 @@
 "use client";
+
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
-    <section className="plain-hero dark">
+    <section className="scene lost dark" data-has-still="false">
       <div className="wrap">
-        <h1>A pause in the flow.</h1>
+        <h1>Something broke on our side.</h1>
         <p className="lead">
-          This page could not load. Your saved market choices are still in this
-          session.
+          This page did not load. What you chose in your brief is still there.
         </p>
         <button className="button" type="button" onClick={reset}>
           Try again

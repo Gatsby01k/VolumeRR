@@ -1,5 +1,5 @@
 /** Used when neither the owner nor the host names an address. */
-const publicAddress = "https://volume-rr.vercel.app";
+const publicAddress = "https://www.volumerail.com";
 
 /**
  * Full address of the site for link cards, canonical links and the sitemap.

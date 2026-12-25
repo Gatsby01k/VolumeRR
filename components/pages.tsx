@@ -1,104 +1,74 @@
-import {
-  countries,
-  pages,
-  products,
-  regions,
-  type PageCopy,
-} from "@/lib/content";
-import { CTA, Section } from "./common";
-import { Headline } from "./headline";
+import type { ReactNode } from "react";
+import { countries, pages, products, type PageCopy } from "@/lib/content";
 import { HomePage } from "./home";
-import { MarketDirectory } from "./markets";
-import { MethodCatalogue } from "./method-catalogue";
 import { ArticlePage, LegalPage } from "./views/article";
 import { CountryPage } from "./views/country";
 import { DevelopersPage } from "./views/developers";
-import { ResourcesPage, SupportPage } from "./views/directory";
+import {
+  CostPage,
+  ResourcesPage,
+  StartPage,
+  SupportPage,
+} from "./views/directory";
 import { DigitalPage, GamingPage, IndustriesPage } from "./views/industries";
 import { CompanyPage, PartnersPage, TrustPage } from "./views/institution";
+import { ComparePage, MarketsPage } from "./views/markets";
+import { MethodsPage } from "./views/methods";
 import { NotFoundPage } from "./views/not-found";
-import { PaymentsPage } from "./views/payments";
-import { ProductPage } from "./views/product";
+import {
+  PayInsPage,
+  PaymentsPage,
+  PayoutsPage,
+  SettlementPage,
+  WrongPage,
+} from "./views/payments";
 
 export { NotFoundPage };
 
-const articles = [
-  "guide",
-  "lifecycle",
-  "webhooks",
-  "reconciliation",
-  "guide_methods",
-  "guide_flows",
-  "guide_settlement",
-];
+type View = (props: { page: PageCopy }) => ReactNode;
+const product = (id: string) => products.find((item) => item.id === id)!;
 
-function MethodsPage({ page }: { page: PageCopy }) {
-  return (
-    <>
-      <section className="plain-hero dark">
-        <div className="wrap">
-          <Headline text={page.h1} />
-          <p className="lead">{page.summary}</p>
-        </div>
-      </section>
-      <Section light>
-        <MethodCatalogue />
-      </Section>
-      <CTA title="Start with the market. Keep the context." />
-    </>
-  );
-}
+const views: Record<string, View> = {
+  home: HomePage,
+  payments: PaymentsPage,
+  pay_ins: ({ page }) => <PayInsPage page={page} product={product("pay_in")} />,
+  payouts: ({ page }) => (
+    <PayoutsPage page={page} product={product("payout")} />
+  ),
+  settlement: ({ page }) => (
+    <SettlementPage page={page} product={product("settlement")} />
+  ),
+  when_wrong: WrongPage,
+  methods: MethodsPage,
+  markets: MarketsPage,
+  compare: ComparePage,
+  industries: IndustriesPage,
+  igaming: GamingPage,
+  digital: DigitalPage,
+  developers: DevelopersPage,
+  guide: ArticlePage,
+  lifecycle: ArticlePage,
+  webhooks: ArticlePage,
+  reconciliation: ArticlePage,
+  resources: ResourcesPage,
+  guide_cost: CostPage,
+  guide_start: StartPage,
+  guide_methods: ArticlePage,
+  guide_flows: ArticlePage,
+  guide_settlement: ArticlePage,
+  partners: PartnersPage,
+  company: CompanyPage,
+  trust: TrustPage,
+  support: SupportPage,
+  privacy: ({ page }) => <LegalPage page={page} kind="privacy" />,
+  cookies: ({ page }) => <LegalPage page={page} kind="cookies" />,
+  terms: ({ page }) => <LegalPage page={page} kind="terms" />,
+};
 
 export function RoutePage({ id }: { id: string }) {
   const page = pages[id];
-  const product = products.find((p) => `/payments/${p.slug}` === page.path);
-  if (product) return <ProductPage page={page} product={product} />;
-  const country = countries.find((c) => c.id === id);
+  const country = countries.find((item) => item.id === id);
   if (country) return <CountryPage page={page} country={country} />;
-  if (id === "markets" || regions.some((r) => r.id === id))
-    return (
-      <>
-        <MarketDirectory page={page} preset={id === "markets" ? "" : id} />
-        <CTA title="Bring your next market." />
-      </>
-    );
-  if (articles.includes(id))
-    return (
-      <ArticlePage
-        page={page}
-        technical={page.path.startsWith("/developers")}
-      />
-    );
-  switch (id) {
-    case "home":
-      return <HomePage />;
-    case "developers":
-      return <DevelopersPage />;
-    case "payments":
-      return <PaymentsPage page={page} />;
-    case "methods":
-      return <MethodsPage page={page} />;
-    case "industries":
-      return <IndustriesPage page={page} />;
-    case "digital":
-      return <DigitalPage page={page} />;
-    case "igaming":
-      return <GamingPage page={page} />;
-    case "resources":
-      return <ResourcesPage page={page} />;
-    case "support":
-      return <SupportPage page={page} />;
-    case "partners":
-      return <PartnersPage page={page} />;
-    case "company":
-      return <CompanyPage page={page} />;
-    case "trust":
-      return <TrustPage page={page} />;
-    case "privacy":
-    case "cookies":
-    case "terms":
-      return <LegalPage page={page} kind={id} />;
-    default:
-      return <NotFoundPage />;
-  }
+  const View = views[id];
+  return View ? <View page={page} /> : <NotFoundPage />;
 }

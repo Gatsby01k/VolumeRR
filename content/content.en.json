@@ -10,12 +10,12 @@
       "stale": "Details being reviewed"
     },
     "actions": {
-      "addMarket": "Add country to brief",
+      "addMarket": "Add country",
       "addFlow": "Add to brief",
       "remove": "Remove",
-      "review": "Review brief",
-      "send": "Send enquiry",
-      "sending": "Sending enquiry…",
+      "review": "Review your message",
+      "send": "Send",
+      "sending": "Sending…",
       "retry": "Retry safely",
       "back": "Back",
       "next": "Continue",
@@ -33,56 +33,56 @@
       "compareLimit": "You can compare up to three markets. Remove one to add another."
     },
     "brief": {
-      "title": "Your payment brief",
-      "empty": "Start with a market or a payment need.",
+      "title": "Your brief",
+      "empty": "Start with a country or with what you need.",
       "marketExploring": "Not sure yet",
       "otherMarket": "Other market",
-      "flowExploring": "Still exploring",
+      "flowExploring": "Not sure yet",
       "added": "Added to your brief.",
       "removed": "Removed from your brief.",
-      "invalidSaved": "Some saved choices are no longer available. Please review your brief."
+      "invalidSaved": "Some of your saved choices are gone. Please look at your brief again."
     },
     "form": {
       "steps": [
-        "Markets",
-        "Products",
-        "Business",
-        "Review"
+        "Country",
+        "Payments",
+        "You",
+        "Check"
       ],
       "company": "Company or project",
-      "email": "Contact email",
+      "email": "Email for our answer",
       "name": "Your name (optional)",
       "website": "Website (optional)",
       "volume": "Expected monthly volume (optional)",
-      "currency": "Volume currency",
-      "requirements": "Anything else we should know? (optional)",
-      "safeInput": "Please do not include bank details, passwords or identity documents.",
+      "currency": "Currency",
+      "requirements": "Anything else? (optional)",
+      "safeInput": "Please leave out bank details, passwords and identity documents.",
       "privacy": "I have read the Privacy Notice.",
-      "marketing": "Yes, I’d like to receive product updates (optional).",
-      "errorTitle": "Please check the highlighted details.",
-      "uncertainTitle": "We could not confirm the result yet.",
-      "uncertainBody": "Your enquiry may have been received. Retry safely to check without sending a duplicate.",
-      "unavailable": "We could not accept the enquiry. Your details are still here. Please try again.",
+      "marketing": "Send me news about the product (optional).",
+      "errorTitle": "Something is missing.",
+      "uncertainTitle": "We do not know yet whether it arrived.",
+      "uncertainBody": "The answer got lost on its way back. Checking again is safe: your message cannot arrive twice.",
+      "unavailable": "We could not take your message just now. Everything you typed is still here, so please try again.",
       "rateLimited": "Please wait a moment before trying again.",
-      "acceptedTitle": "Enquiry received.",
-      "missingReceipt": "There is no confirmed enquiry to show. Return to your brief to continue.",
-      "receiptLabel": "Enquiry reference",
-      "purpose": "What would you like to discuss?",
-      "companyError": "Enter your company or project.",
-      "emailError": "Enter a valid contact email.",
-      "marketError": "Select a market, add another or choose Not sure yet.",
-      "flowError": "Select a product or choose Still exploring.",
-      "privacyError": "Please read and acknowledge the Privacy Notice.",
-      "websiteError": "Enter a complete website address beginning with https:// or http://.",
-      "volumeError": "Enter a non-negative amount and select its currency.",
-      "partnerTypeError": "Choose the type of partnership.",
-      "unknownChoiceError": "This choice needs to be reviewed. Please select it again."
+      "acceptedTitle": "We have your message.",
+      "missingReceipt": "There is no message to show yet.",
+      "receiptLabel": "Your reference",
+      "purpose": "What is it about?",
+      "companyError": "Enter the name of your company or project.",
+      "emailError": "Enter an email address we can write to.",
+      "marketError": "Choose a country, name another one, or tick “Not sure yet”.",
+      "flowError": "Choose at least one, or tick “Not sure yet”.",
+      "privacyError": "Read the Privacy Notice and tick the box.",
+      "websiteError": "Start the address with https:// or http://.",
+      "volumeError": "Enter an amount of zero or more.",
+      "partnerTypeError": "Choose what kind of partnership it is.",
+      "unknownChoiceError": "Please choose this again."
     },
     "companion": {
       "hide": "Hide Manta",
       "show": "Show Manta",
       "motionReduced": "Reduced motion",
-      "role": "A living part of the flow.",
+      "role": "It shows you the way.",
       "speechBubbles": false
     },
     "general": {
@@ -100,9 +100,9 @@
       "copyError": "Could not copy. Select the text to copy it manually."
     },
     "marketStage": {
-      "first_corridor": "First corridor in diligence",
-      "expansion_candidate": "Expansion candidate",
-      "research_candidate": "Research candidate"
+      "first_corridor": "First market, in preparation",
+      "expansion_candidate": "Next candidate",
+      "research_candidate": "Being studied"
     }
   },
   "pages": {
@@ -140,199 +140,92 @@
     "payments": {
       "path": "/payments",
       "eyebrow": "PAYMENTS",
-      "h1": "One operating flow. Three connected parts.",
-      "summary": "Scope local collection, outgoing payments and settlement as connected parts of your operation.",
+      "h1": "Collect, pay out, settle.",
+      "summary": "Take mobile money and wallet payments in a local market, pay people back the same way and bring the rest home to your bank. A licensed processor moves the money. We run everything around it.",
       "primaryCta": {
         "label": "Discuss your flow",
         "href": "/contact"
       },
-      "sections": [
-        {
-          "heading": "Pay-ins",
-          "body": "Define how customers should pay and which local methods to assess."
-        },
-        {
-          "heading": "Payouts",
-          "body": "Define recipients, required fields and confirmation for outgoing funds."
-        },
-        {
-          "heading": "Settlement",
-          "body": "Agree currency, reporting and the conditions for moving the resulting balance."
-        },
-        {
-          "heading": "You define. We confirm.",
-          "body": "You bring the business model, target markets and desired flow. We confirm the proposed scope, responsibilities and next steps."
-        }
-      ],
-      "faq": [
-        {
-          "question": "Can I discuss more than one product?",
-          "answer": "Yes. Add each relevant product to your brief and describe how they connect."
-        }
-      ],
+      "sections": [],
+      "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
     },
     "pay_ins": {
       "path": "/payments/pay-ins",
       "eyebrow": "PAY-INS",
-      "h1": "Local collection. A clearer start.",
-      "summary": "Define the customer payment journey around local methods and operating requirements.",
+      "h1": "Get paid the way they already pay.",
+      "summary": "A customer approves your request in the wallet on their own phone. You get one clear answer, under your own reference.",
       "primaryCta": {
-        "label": "Add pay-ins to your brief",
+        "label": "Discuss your flow",
         "href": "/contact",
         "flowIds": [
           "pay_in"
         ]
       },
-      "sections": [
-        {
-          "heading": "Customer instruction",
-          "body": "Which customer details and payment reference are needed?"
-        },
-        {
-          "heading": "Processing",
-          "body": "Which method, provider scope and exception paths should be agreed?"
-        },
-        {
-          "heading": "Confirmation",
-          "body": "Which event and record should your system treat as authoritative?"
-        },
-        {
-          "heading": "Built around your markets",
-          "body": "Choose the countries relevant to this flow. Availability and conditions are confirmed for your business."
-        },
-        {
-          "heading": "Plan the integration",
-          "body": "Agree required fields, event meanings, records and test criteria before launch."
-        }
-      ],
-      "faq": [
-        {
-          "question": "Are timing and pricing the same in every market?",
-          "answer": "They depend on the agreed market, method, merchant scope and operating arrangement. Include your requirements in the brief."
-        }
-      ],
+      "sections": [],
+      "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
     },
     "payouts": {
       "path": "/payments/payouts",
       "eyebrow": "PAYOUTS",
-      "h1": "Outgoing payments. A clearer path.",
-      "summary": "Plan outgoing funds around recipients, required data and a dependable record of the outcome.",
+      "h1": "Money out, sent once.",
+      "summary": "Winnings, refunds, sellers and staff, paid from your own confirmed money. When a reply gets lost, nothing is sent again until the first payout is explained.",
       "primaryCta": {
-        "label": "Add payouts to your brief",
+        "label": "Discuss your flow",
         "href": "/contact",
         "flowIds": [
           "payout"
         ]
       },
-      "sections": [
-        {
-          "heading": "Recipient scope",
-          "body": "Who receives funds and which account or wallet details are required?"
-        },
-        {
-          "heading": "Processing scope",
-          "body": "How should instructions, checks, retries and exceptions be handled?"
-        },
-        {
-          "heading": "Confirmation scope",
-          "body": "How will the recipient outcome and reconciliation record reach your team?"
-        },
-        {
-          "heading": "Built around your markets",
-          "body": "Choose the countries relevant to this flow. Availability and conditions are confirmed for your business."
-        },
-        {
-          "heading": "Plan the integration",
-          "body": "Agree required fields, event meanings, records and test criteria before launch."
-        }
-      ],
-      "faq": [
-        {
-          "question": "Are timing and pricing the same in every market?",
-          "answer": "They depend on the agreed market, method, merchant scope and operating arrangement. Include your requirements in the brief."
-        },
-        {
-          "question": "Can payouts be funded from expected collections?",
-          "answer": "No. A payout is sent only against merchant funds confirmed at the processor. Expected collections, reserves and credit are not treated as available funds."
-        }
-      ],
+      "sections": [],
+      "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
     },
     "settlement": {
       "path": "/payments/settlement",
       "eyebrow": "SETTLEMENT",
-      "h1": "Close the loop. Keep the record.",
-      "summary": "Bring currency, timing, destination and reconciliation into the same operating discussion.",
+      "h1": "Your money, home at your bank.",
+      "summary": "The processor sends what it holds for you to your company’s account, with a statement that explains every line.",
       "primaryCta": {
-        "label": "Add settlement to your brief",
+        "label": "Discuss your flow",
         "href": "/contact",
         "flowIds": [
           "settlement"
         ]
       },
-      "sections": [
-        {
-          "heading": "Balance and scope",
-          "body": "What balance is being settled, by whom and under which agreement?"
-        },
-        {
-          "heading": "Destination and timing",
-          "body": "Which local-currency bank account, cut-off and schedule should be assessed?"
-        },
-        {
-          "heading": "Records and exceptions",
-          "body": "How should fees, references and differences appear in reporting?"
-        },
-        {
-          "heading": "Built around your markets",
-          "body": "Choose the countries relevant to this flow. Availability and conditions are confirmed for your business."
-        },
-        {
-          "heading": "Plan the integration",
-          "body": "Agree required fields, event meanings, records and test criteria before launch."
-        }
-      ],
-      "faq": [
-        {
-          "question": "Are timing and pricing the same in every market?",
-          "answer": "They depend on the agreed market, method, merchant scope and operating arrangement. Include your requirements in the brief."
-        },
-        {
-          "question": "Do you offer FX or stablecoin settlement?",
-          "answer": "Not at launch. Settlement is in local currency, from the licensed processor to your verified business bank account."
-        }
-      ],
+      "sections": [],
+      "faq": [],
+      "publicationMode": "editorial_review",
+      "ownerGates": []
+    },
+    "when_wrong": {
+      "path": "/payments/when-it-goes-wrong",
+      "eyebrow": "WHEN IT GOES WRONG",
+      "h1": "When a payment goes wrong.",
+      "summary": "It is easy to show a payment that works. Here are seven that do not, and what happens to the money in each.",
+      "primaryCta": {
+        "label": "Discuss your flow",
+        "href": "/contact"
+      },
+      "sections": [],
+      "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
     },
     "methods": {
       "path": "/payments/methods",
       "eyebrow": "LOCAL METHODS",
-      "h1": "The right method starts with the market.",
-      "summary": "Explore the local method landscape and separate market context from confirmed availability.",
+      "h1": "How people pay there.",
+      "summary": "The local ways to pay in our three markets, what each one asks of the customer and what is still open on our side.",
       "primaryCta": {
-        "label": "Explore a market",
-        "href": "/markets"
+        "label": "Discuss your flow",
+        "href": "/contact"
       },
-      "sections": [
-        {
-          "heading": "Local context",
-          "body": "Method descriptions explain the market. A listed name does not by itself confirm access through VolumeRail."
-        },
-        {
-          "heading": "Scope to confirm",
-          "body": "Share the country, direction of funds and business model so the relevant scope can be assessed."
-        },
-        {
-          "heading": "Missing a method?",
-          "body": "Include the method name in your brief. We can discuss the requirement with your chosen markets."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -340,26 +233,13 @@
     "markets": {
       "path": "/markets",
       "eyebrow": "MARKET FOCUS",
-      "h1": "Start with the local detail.",
-      "summary": "Explore market context, compare setup questions and carry your choices into a payment brief.",
+      "h1": "Three markets. Ghana first.",
+      "summary": "No route is live yet. See how people pay in each country, what the rules ask for and what is still open.",
       "primaryCta": {
-        "label": "Review your brief",
+        "label": "Discuss your flow",
         "href": "/contact"
       },
-      "sections": [
-        {
-          "heading": "One corridor first",
-          "body": "Ghana is the first corridor in diligence. Peru is the expansion candidate and Tanzania is under research. No route is live yet."
-        },
-        {
-          "heading": "Compare the operating detail",
-          "body": "Review currencies, local method context and questions to confirm before choosing a setup."
-        },
-        {
-          "heading": "A different market?",
-          "body": "Tell us where you want to operate, even if it is not listed here."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -478,33 +358,16 @@
     "peru": {
       "path": "/markets/peru",
       "eyebrow": "PERU",
-      "h1": "Peru. Build around the local flow.",
-      "summary": "Plan the PEN flow around local customer and recipient behaviour. Peru is the expansion candidate after Ghana; registration and payment-role requirements are confirmed before any route.",
+      "h1": "Peru",
+      "summary": "Soles, Yape and Plin. Peru is our next candidate, and three questions have to be answered before a route can open.",
       "primaryCta": {
-        "label": "Add Peru to your brief",
+        "label": "Discuss Peru",
         "href": "/contact",
         "marketIds": [
           "peru"
         ]
       },
-      "sections": [
-        {
-          "heading": "Local method landscape",
-          "body": "Yape, Plin. These are market context references. VolumeRail availability is subject to confirmation."
-        },
-        {
-          "heading": "Choose the flow",
-          "body": "Add pay-ins, payouts or settlement to your brief. If you are still exploring, you can say so."
-        },
-        {
-          "heading": "Questions for the setup",
-          "body": "Confirm required fields, merchant eligibility, currencies, operating responsibilities and the record of the outcome."
-        },
-        {
-          "heading": "Build around the local detail",
-          "body": "Add this country to your brief and continue with the same context."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -512,33 +375,16 @@
     "ghana": {
       "path": "/markets/ghana",
       "eyebrow": "GHANA",
-      "h1": "Ghana. Build around the local flow.",
-      "summary": "GHS collection and merchant-funded payouts over MTN Mobile Money, executed by a licensed local processor. This is the first corridor in diligence; no route is live yet.",
+      "h1": "Ghana",
+      "summary": "Deposits and payouts over MTN Mobile Money, in cedis, for businesses licensed in Ghana. This is the first route we are preparing.",
       "primaryCta": {
-        "label": "Add Ghana to your brief",
+        "label": "Discuss Ghana",
         "href": "/contact",
         "marketIds": [
           "ghana"
         ]
       },
-      "sections": [
-        {
-          "heading": "Local method landscape",
-          "body": "MTN Mobile Money. A market context reference. VolumeRail availability is subject to confirmation."
-        },
-        {
-          "heading": "Choose the flow",
-          "body": "Add pay-ins, payouts or settlement to your brief. If you are still exploring, you can say so."
-        },
-        {
-          "heading": "Questions for the setup",
-          "body": "Confirm your licence and customer geography, how payouts are funded at the processor, the settlement bank account and the record of the outcome."
-        },
-        {
-          "heading": "Build around the local detail",
-          "body": "Add this country to your brief and continue with the same context."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -546,33 +392,16 @@
     "tanzania": {
       "path": "/markets/tanzania",
       "eyebrow": "TANZANIA",
-      "h1": "Tanzania. Build around the local flow.",
-      "summary": "A research candidate. Current payment regulation, licence scope and partner terms are reviewed before any TZS flow is scoped.",
+      "h1": "Tanzania",
+      "summary": "Shillings, and several mobile money networks that work with each other. We are still studying the rules and have no date to offer.",
       "primaryCta": {
-        "label": "Add Tanzania to your brief",
+        "label": "Discuss Tanzania",
         "href": "/contact",
         "marketIds": [
           "tanzania"
         ]
       },
-      "sections": [
-        {
-          "heading": "Local method landscape",
-          "body": "Mobile money. A market context reference. VolumeRail availability is subject to confirmation."
-        },
-        {
-          "heading": "Choose the flow",
-          "body": "Add pay-ins, payouts or settlement to your brief. If you are still exploring, you can say so."
-        },
-        {
-          "heading": "Questions for the setup",
-          "body": "Confirm required fields, merchant eligibility, currencies, operating responsibilities and the record of the outcome."
-        },
-        {
-          "heading": "Build around the local detail",
-          "body": "Add this country to your brief and continue with the same context."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -616,22 +445,13 @@
     "compare": {
       "path": "/markets/compare",
       "eyebrow": "COMPARE MARKET SETUP",
-      "h1": "Compare the setup. Keep the context.",
-      "summary": "Compare up to three countries by operating context. Unknown availability stays visible.",
+      "h1": "Side by side.",
+      "summary": "The same questions for all three countries, each answer with its source and the day it was checked.",
       "primaryCta": {
-        "label": "Add selection to your brief",
+        "label": "Discuss your flow",
         "href": "/contact"
       },
-      "sections": [
-        {
-          "heading": "Compare the setup",
-          "body": "Currency, local method context, direction of funds, scope to confirm and source context."
-        },
-        {
-          "heading": "Keep the useful choices",
-          "body": "Add any selected countries to your brief, then review the products you need."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -639,26 +459,13 @@
     "industries": {
       "path": "/industries",
       "eyebrow": "INDUSTRIES",
-      "h1": "Built around the way your business operates.",
-      "summary": "Start with your business model, the customer journey and the countries involved.",
+      "h1": "Who we are building for.",
+      "summary": "Businesses that take many small payments and pay people back. Licensed betting comes first, because it needs both directions every day.",
       "primaryCta": {
-        "label": "Discuss your business model",
+        "label": "Discuss your flow",
         "href": "/contact"
       },
-      "sections": [
-        {
-          "heading": "iGaming",
-          "body": "Deposits and withdrawals for operators licensed where their players are. Ghana is the first corridor in diligence."
-        },
-        {
-          "heading": "Digital businesses",
-          "body": "Define online collection, platform payouts and settlement around the operation."
-        },
-        {
-          "heading": "A different model?",
-          "body": "Describe it in the brief so the scope can be assessed."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -666,35 +473,14 @@
     "igaming": {
       "path": "/industries/igaming",
       "eyebrow": "IGAMING",
-      "h1": "A payment flow built around the player journey.",
-      "summary": "Deposits and withdrawals for operators licensed where their players are, starting with Ghana. Eligibility is confirmed for each operator, product and market.",
+      "h1": "Deposits and withdrawals for licensed betting.",
+      "summary": "For operators licensed in the country where their players are. Ghana is the first one we are preparing.",
       "primaryCta": {
-        "label": "Discuss your operating model",
+        "label": "Discuss your flow",
         "href": "/contact",
         "industryId": "igaming"
       },
-      "sections": [
-        {
-          "heading": "Collection and withdrawals",
-          "body": "Map deposits and player withdrawals as separate scenarios, each with its own fields, references and records."
-        },
-        {
-          "heading": "Who we can work with",
-          "body": "Operators licensed for the exact product and customer geography where their players are. An offshore licence alone is not local permission."
-        },
-        {
-          "heading": "What we will not process",
-          "body": "Activity that is prohibited where the player is, or restricted by the processor. We never change a descriptor, hide a merchant or route payments through another entity."
-        },
-        {
-          "heading": "Withdrawals are funded first",
-          "body": "Player withdrawals are paid from merchant funds confirmed at the licensed processor, never from expected deposits."
-        },
-        {
-          "heading": "Records that support operations",
-          "body": "Agree payment references, event meanings, exceptions and reconciliation requirements."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": [
@@ -704,27 +490,14 @@
     "digital": {
       "path": "/industries/digital-businesses",
       "eyebrow": "DIGITAL BUSINESSES",
-      "h1": "Local payment context for digital businesses.",
-      "summary": "Connect customer collection, outgoing funds and settlement to your digital operation.",
+      "h1": "Sell to people who pay by phone.",
+      "summary": "Games, apps, courses, services and marketplaces. Customers pay from the wallet they use every day, and you can pay sellers back the same way.",
       "primaryCta": {
-        "label": "Discuss your operating model",
+        "label": "Discuss your flow",
         "href": "/contact",
         "industryId": "digital-businesses"
       },
-      "sections": [
-        {
-          "heading": "Online collection",
-          "body": "Define what is being sold, who pays and the local customer journey."
-        },
-        {
-          "heading": "Platform and business payouts",
-          "body": "Describe recipients, payment purpose and required records."
-        },
-        {
-          "heading": "A connected operating brief",
-          "body": "Carry target markets, products and integration requirements into the same conversation."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -732,27 +505,14 @@
     "developers": {
       "path": "/developers",
       "eyebrow": "DEVELOPERS",
-      "h1": "Make the flow understandable.",
-      "summary": "Plan the integration around events, records and real operating requirements.",
+      "h1": "One reference, from request to statement.",
+      "summary": "Few calls, honest statuses and signed notifications. The API is not published yet, so what you see here is the design we are building to.",
       "primaryCta": {
-        "label": "Discuss the technical scope",
+        "label": "Read the integration guide",
         "href": "/developers/integration-guide",
         "purpose": "technical"
       },
-      "sections": [
-        {
-          "heading": "Start with the operating model.",
-          "body": "Use the integration guide to align scope, required fields and dependencies."
-        },
-        {
-          "heading": "Design for the states in between.",
-          "body": "Agree the meaning of pending, unknown, confirmed and exception states before connecting systems. An accepted instruction is not a completed payment."
-        },
-        {
-          "heading": "Your integration brief.",
-          "body": "Bring market and flow, required fields, event handling, reporting, test and launch criteria."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -760,33 +520,68 @@
     "guide": {
       "path": "/developers/integration-guide",
       "eyebrow": "INTEGRATION GUIDE",
-      "h1": "Start with the integration scope.",
-      "summary": "A planning guide for the integration conversation. The final API and environment contract is agreed separately.",
+      "h1": "What you will build.",
+      "summary": "Six pieces, in the order you will need them. The field names are examples until the API is published.",
       "primaryCta": {
-        "label": "Prepare the technical brief",
+        "label": "Discuss an integration",
         "href": "/contact",
         "purpose": "technical"
       },
       "sections": [
         {
-          "heading": "1. Define the operating scope",
-          "body": "List countries, direction of funds, counterparties, currencies and responsibility for each stage."
+          "heading": "Choose the reference",
+          "body": "Give every payment a reference from your own system before you ask for it, such as order_4821. It travels with the payment all the way to the statement. If your server repeats the request, the same reference returns the same payment instead of a second one."
         },
         {
-          "heading": "2. Agree data and references",
-          "body": "Identify required fields, identifiers, validation rules and the reference shared across systems."
+          "heading": "Ask for the payment",
+          "body": "One call with a handful of fields. Amounts are text, so that no system rounds them on the way.",
+          "code": "POST /payments\nIdempotency-Key: order_4821\n\n{\n  \"reference\": \"order_4821\",\n  \"direction\": \"pay_in\",\n  \"amount\": \"150.00\",\n  \"currency\": \"GHS\",\n  \"wallet\": \"mtn_mobile_money\",\n  \"number\": \"+233 ••• ••• 118\"\n}"
         },
         {
-          "heading": "3. Agree events and recovery",
-          "body": "Define authoritative statuses, acknowledgement, duplicate handling, retries and manual escalation."
+          "heading": "Tell the customer what to do",
+          "body": "Say that a request is on their phone and how long you will wait for it. Do not show success yet: an accepted request only means that it is on its way."
         },
         {
-          "heading": "4. Agree reporting",
-          "body": "Map gross, fees, FX, net values, timestamps and reconciliation responsibilities where applicable."
+          "heading": "Listen, then check",
+          "body": "A signed notification tells you that something changed. Before you release anything, read the payment once more by its reference. That single read protects you from repeated, late and forged messages."
         },
         {
-          "heading": "5. Test and launch",
-          "body": "Agree positive, exception, duplicate and recovery scenarios with the actual integration contract."
+          "heading": "Handle five answers",
+          "body": "Each of them is a normal outcome, not an error in your code.",
+          "rows": [
+            [
+              "Paid",
+              "Release the order."
+            ],
+            [
+              "Declined",
+              "Offer another method or a new request."
+            ],
+            [
+              "No answer",
+              "Close the order if you like, but keep listening."
+            ],
+            [
+              "Unknown",
+              "Wait. Do not ask again and do not pay again."
+            ],
+            [
+              "Paid late",
+              "Ask somebody to decide: a new order or a refund."
+            ]
+          ]
+        },
+        {
+          "heading": "Break it on purpose",
+          "body": "Before the first real payment, try each of these and look at what your own screens say.",
+          "list": [
+            "The same request sent twice",
+            "A reply that never arrives",
+            "A payment that comes after the order has closed",
+            "Two notifications in the wrong order",
+            "A refund larger than the payment",
+            "A settlement that arrives short"
+          ]
         }
       ],
       "faq": [],
@@ -796,33 +591,29 @@
     "lifecycle": {
       "path": "/developers/payment-lifecycle",
       "eyebrow": "PAYMENT LIFECYCLE",
-      "h1": "Keep the instruction connected to the outcome.",
-      "summary": "A conceptual model for discussing instructions, processing, confirmation and exceptions.",
+      "h1": "The life of a payment.",
+      "summary": "Every state a payment can be in, what may follow it and what your system may do meanwhile.",
       "primaryCta": {
-        "label": "Discuss the state model",
+        "label": "Discuss an integration",
         "href": "/contact",
         "purpose": "technical"
       },
       "sections": [
         {
-          "heading": "Instruction",
-          "body": "An instruction being received is distinct from a payment being completed."
+          "heading": "Accepted is not paid",
+          "body": "When the processor takes a request, it has promised to try. No money has moved yet, and your customer may still be looking at the phone. Release nothing until the state says paid."
         },
         {
-          "heading": "Processing",
-          "body": "A pending state records work in progress. Its expected transitions and escalation rules must be agreed."
+          "heading": "Unknown is a state, not an error",
+          "body": "Sometimes the reply gets lost after the request has gone out. Then nobody can honestly say yes or no. The payment is marked unknown, its money stays set aside and nothing is sent again until the processor’s record shows what happened."
         },
         {
-          "heading": "Unknown outcomes",
-          "body": "When a result cannot be confirmed, the payment stays reserved and under investigation. It is never resent through another route until the original outcome is established."
+          "heading": "Time does not decide",
+          "body": "A payment does not turn into a failure because an hour has passed. An order can close after a while, but the payment stays open to the truth: if the money arrives later, it is recorded as paid late."
         },
         {
-          "heading": "Confirmation",
-          "body": "Define the authoritative event and record that your operation uses to recognise the outcome."
-        },
-        {
-          "heading": "Exceptions",
-          "body": "Agree rejection, failure, reversal and unresolved states where they apply. Do not collapse them into one visual success state."
+          "heading": "Corrections are added, not overwritten",
+          "body": "If the processor first reports a failure and later a payment, both messages stay in the history. The state changes, the past does not."
         }
       ],
       "faq": [],
@@ -832,29 +623,38 @@
     "webhooks": {
       "path": "/developers/webhooks",
       "eyebrow": "EVENTS AND WEBHOOKS",
-      "h1": "Make a change of state explicit.",
-      "summary": "Plan event delivery and recovery using the actual event contract agreed for your integration.",
+      "h1": "Notifications that may repeat.",
+      "summary": "They come signed, sometimes twice and not always in order. Write your code for that from the first day.",
       "primaryCta": {
-        "label": "Request current integration materials",
+        "label": "Discuss an integration",
         "href": "/contact",
         "purpose": "technical"
       },
       "sections": [
         {
-          "heading": "Identity and authenticity",
-          "body": "Agree event IDs, signing or authentication, secret rotation and accepted verification rules."
+          "heading": "What arrives",
+          "body": "A short message that says which payment changed. It names the version of the record, so you can tell an old message from a new one.",
+          "code": "POST /your-endpoint\nVolumeRail-Key: key_a\nVolumeRail-Time: 2027-01-14T09:41:26Z\nVolumeRail-Signature: 7c1f…\n\n{\n  \"event\": \"evt_30177\",\n  \"type\": \"payment.paid\",\n  \"reference\": \"order_4821\",\n  \"version\": 4\n}"
         },
         {
-          "heading": "Duplicates and ordering",
-          "body": "Design consumers to recognise repeated events and tolerate the documented ordering behaviour."
+          "heading": "Check who sent it",
+          "body": "Verify the signature over the untouched body, the time and the name of the key before you read anything else. Refuse messages that are more than a few minutes old. While you change keys, accept both the old and the new one."
         },
         {
-          "heading": "Acknowledgement and retry",
-          "body": "Agree response codes, timeout boundaries, retry policy and operational ownership."
+          "heading": "Expect the same one twice",
+          "body": "Every message is delivered at least once, which means that some come again. Remember the number of the event and do nothing the second time."
         },
         {
-          "heading": "Recovery and observability",
-          "body": "Record safe correlation IDs and provide a route to investigate missing or unresolved events."
+          "heading": "Expect them out of order",
+          "body": "If version 3 arrives after version 4, ignore it. When in doubt, read the payment by its reference: the record is always newer than the message."
+        },
+        {
+          "heading": "Answer fast, work later",
+          "body": "Store the message, answer with 200 and do the work afterwards. If your server is down, the message is tried again. Your own daily check of open payments catches whatever is still missing."
+        },
+        {
+          "heading": "No secrets inside",
+          "body": "A notification carries no PIN, no full phone number and no bank details. It tells you where to look and nothing more."
         }
       ],
       "faq": [],
@@ -866,29 +666,57 @@
     "reconciliation": {
       "path": "/developers/reconciliation",
       "eyebrow": "RECONCILIATION",
-      "h1": "Connect the records before closing the period.",
-      "summary": "Bring payment references and financial records into a shared operating view.",
+      "h1": "Three records, one payment.",
+      "summary": "Yours, the processor’s and the bank’s. A month can be closed when they agree, or when every difference has a name.",
       "primaryCta": {
-        "label": "Discuss reporting requirements",
+        "label": "Discuss an integration",
         "href": "/contact",
         "purpose": "technical"
       },
       "sections": [
         {
-          "heading": "Choose the record of truth",
-          "body": "Agree which reports or events govern the financial and operational record."
+          "heading": "Three books",
+          "body": "Your orders say what you asked for. The processor’s statement says what moved. Your bank’s statement says what arrived. Each is right about its own part and silent about the others."
         },
         {
-          "heading": "Map identifiers and amounts",
-          "body": "Confirm shared references, currency, timestamps and the meaning of gross, fees and net where applicable."
+          "heading": "Match by reference",
+          "body": "Two customers can pay the same amount in the same minute. The reference tells them apart, which is why every line of every statement has to carry it."
         },
         {
-          "heading": "Handle differences",
-          "body": "Define how missing, delayed, duplicated or reversed entries are identified and resolved."
+          "heading": "Name the difference",
+          "body": "A line without a partner is not an accident to be rounded away. It is one of four things.",
+          "rows": [
+            [
+              "In your orders only",
+              "Not paid, or not yet. It stays open."
+            ],
+            [
+              "In the statement only",
+              "Money without an owner. It is kept apart and investigated."
+            ],
+            [
+              "In both, with other amounts",
+              "A charge, a partial refund or a mistake. The difference is shown."
+            ],
+            [
+              "Unknown here, paid there",
+              "The statement answers the question, and the payment closes with proof."
+            ]
+          ]
         },
         {
-          "heading": "Agree the close",
-          "body": "Define reporting periods, cutoffs and responsibility for reconciliation under the actual arrangement."
+          "heading": "Close the period",
+          "body": "The opening balance has to equal the last closing one. Every line needs a partner or a named difference. Then somebody signs the list of what stays open, and the period is closed."
+        },
+        {
+          "heading": "What finance takes away",
+          "body": "Files that a spreadsheet can open, with the same references as on the screen.",
+          "list": [
+            "Payments with your reference and the processor’s",
+            "Charges by type, next to the contract rate",
+            "Settlements with the line from the bank",
+            "Open differences with their age and the person in charge"
+          ]
         }
       ],
       "faq": [],
@@ -898,31 +726,14 @@
     "partners": {
       "path": "/partners",
       "eyebrow": "PARTNERS",
-      "h1": "Better connected. Clearly scoped.",
-      "summary": "Bring a clear market, capability or operating contribution to the conversation.",
+      "h1": "Looking for licensed processors.",
+      "summary": "You hold the licence and the money. We bring merchants, controls and clean records. The contract says who does what.",
       "primaryCta": {
-        "label": "Start a partner enquiry",
+        "label": "Describe your company",
         "href": "/contact",
         "purpose": "partner"
       },
-      "sections": [
-        {
-          "heading": "Payment providers",
-          "body": "Licensed processors with segregated merchant positions, delegated API authorization, stable transaction IDs and downloadable statements. Describe your licence, countries, methods and role."
-        },
-        {
-          "heading": "Commercial partners",
-          "body": "Describe your audience, markets and the proposed referral or distribution model."
-        },
-        {
-          "heading": "Technology partners",
-          "body": "Describe your platform, integration surface and the operating problem you want to solve."
-        },
-        {
-          "heading": "Start with a partner brief",
-          "body": "Select your partner type and share enough context for the next conversation."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -930,26 +741,13 @@
     "company": {
       "path": "/company",
       "eyebrow": "COMPANY",
-      "h1": "Built around the flow.",
-      "summary": "VolumeRail is building a merchant payment service on licensed local processors, one corridor at a time, starting with Ghana.",
+      "h1": "We build what surrounds a payment.",
+      "summary": "VolumeRail is a merchant payment service in the making. We open one country at a time, starting with Ghana.",
       "primaryCta": {
         "label": "Discuss your flow",
         "href": "/contact"
       },
-      "sections": [
-        {
-          "heading": "Built around the flow",
-          "body": "Connect collection, outgoing funds and settlement as a coherent operating discussion."
-        },
-        {
-          "heading": "Local detail before broad claims",
-          "body": "Each corridor gets a named processor, a confirmed licence scope and reconciled records before it is offered. No global coverage claims."
-        },
-        {
-          "heading": "A clear next step",
-          "body": "Turn exploration into a brief with markets, products and business context."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": [
@@ -959,34 +757,13 @@
     "trust": {
       "path": "/trust",
       "eyebrow": "OPERATING TRUST",
-      "h1": "Clarity before the first flow.",
-      "summary": "Understand the responsibilities, the movement of funds and the evidence behind the proposed setup.",
+      "h1": "Who holds your money?",
+      "summary": "A licensed processor in the country, under a contract you can read. Never us. Here is who does what, and what is not finished yet.",
       "primaryCta": {
-        "label": "Request due-diligence information",
+        "label": "Ask for due diligence",
         "href": "/contact"
       },
-      "sections": [
-        {
-          "heading": "Who does what",
-          "body": "VolumeRail operates the merchant service: API, instruction controls, status, reconciliation and investigations. A named, licensed local processor executes payments and holds merchant funds. The merchant keeps a direct claim on its funds at that processor."
-        },
-        {
-          "heading": "How funds move",
-          "body": "Collections settle from the processor to your verified business bank account in local currency. Payouts are sent only from merchant funds confirmed at the processor. VolumeRail invoices its own fee separately and never holds or advances your principal."
-        },
-        {
-          "heading": "What is confirmed",
-          "body": "This arrangement is being established and no route is live yet. The processor, its licence and the exact scope are named before any live flow. Availability, eligibility, timing and terms follow the agreed arrangement."
-        },
-        {
-          "heading": "Not offered at launch",
-          "body": "FX conversion, card payments, cash, stablecoin settlement, pooled accounts and unconditional payout guarantees."
-        },
-        {
-          "heading": "What supports each claim",
-          "body": "Published credentials and capabilities must have a current source, clear scope and permission to publish."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": [
@@ -996,26 +773,70 @@
     "resources": {
       "path": "/resources",
       "eyebrow": "RESOURCES",
-      "h1": "Useful detail for the next market.",
-      "summary": "Practical reading for local markets, payment flows and implementation planning.",
+      "h1": "Read before you sign.",
+      "summary": "Short guides for choosing a payment provider. They work for any of them, us included.",
       "primaryCta": {
-        "label": "Explore a guide",
-        "href": "/resources/local-payment-methods"
+        "label": "Compare two quotes",
+        "href": "/resources/what-a-payment-costs"
+      },
+      "sections": [],
+      "faq": [],
+      "publicationMode": "editorial_review",
+      "ownerGates": []
+    },
+    "guide_cost": {
+      "path": "/resources/what-a-payment-costs",
+      "eyebrow": "WHAT A PAYMENT COSTS",
+      "h1": "What a payment really costs.",
+      "summary": "Put two quotes side by side, then ask about the parts that quotes tend to leave out.",
+      "primaryCta": {
+        "label": "Discuss your flow",
+        "href": "/contact"
       },
       "sections": [
         {
-          "heading": "Local payment methods",
-          "body": "Separate scheme context, provider access and merchant eligibility."
+          "heading": "Ask for every part",
+          "body": "One headline rate says little. Ask for each of these as its own line, even if the answer is zero.",
+          "list": [
+            "Each successful pay-in, as a percentage and as a fixed amount",
+            "Each payout, small or large",
+            "Failed, refunded and returned payments",
+            "Each transfer to your bank",
+            "Setup, monthly minimum and leaving",
+            "Currency conversion, and the rate it uses"
+          ]
         },
         {
-          "heading": "Pay-ins and payouts",
-          "body": "Understand the direction of funds and the questions each scenario raises."
+          "heading": "Ask who pays it",
+          "body": "A network may charge the customer for sending as well. A low rate for you can hide a high one for them, and they are the ones who decide whether to pay."
         },
         {
-          "heading": "Settlement readiness",
-          "body": "Prepare currencies, destinations, records and operating questions before implementation."
+          "heading": "Ask what stays behind",
+          "body": "A reserve is not a fee, but money you cannot use has a price too. Ask how much is held, for how long and when it comes back."
+        },
+        {
+          "heading": "Ask what the law adds",
+          "body": "Levies on electronic payments come and go. A good quote names the tax, the rate and the day it was checked."
+        },
+        {
+          "heading": "How ours will look",
+          "body": "Three separate parts: the processor’s charge from its own statement, our service fee on an invoice, and whatever the law adds. We publish no numbers before there is a live route to price."
         }
       ],
+      "faq": [],
+      "publicationMode": "editorial_review",
+      "ownerGates": []
+    },
+    "guide_start": {
+      "path": "/resources/before-the-first-payment",
+      "eyebrow": "BEFORE THE FIRST PAYMENT",
+      "h1": "Before the first payment.",
+      "summary": "What a processor is likely to ask you for. Tick off what you have, then print the rest.",
+      "primaryCta": {
+        "label": "Discuss your flow",
+        "href": "/contact"
+      },
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
@@ -1024,27 +845,35 @@
       "path": "/resources/local-payment-methods",
       "eyebrow": "LOCAL PAYMENT METHODS",
       "h1": "A local method is more than a logo.",
-      "summary": "A familiar local method name is a starting point for a discussion, not a complete operating setup.",
+      "summary": "Six questions to answer before a wallet’s logo goes on your checkout.",
       "primaryCta": {
-        "label": "Build your market brief",
+        "label": "Discuss your flow",
         "href": "/contact"
       },
       "sections": [
         {
-          "heading": "1. Start with the country",
-          "body": "Identify the currency, payer or recipient and the direction of funds."
+          "heading": "Who runs it?",
+          "body": "A wallet run by a phone network, an app run by a bank and an instant transfer between banks can look the same at the checkout. They differ in who holds the customer’s money and who answers when it goes missing."
         },
         {
-          "heading": "2. Understand the method",
-          "body": "Use primary scheme or provider material to understand the local context."
+          "heading": "What does the customer do?",
+          "body": "Approve a prompt, scan a code, type a number or leave your page altogether. Try it yourself with a small amount, on a cheap phone and a weak connection."
         },
         {
-          "heading": "3. Confirm the access scope",
-          "body": "Ask who provides access, which merchant models are eligible and what conditions apply."
+          "heading": "Does it work both ways?",
+          "body": "Some methods take money in but cannot send it back to the same person. Ask about payouts and refunds separately."
         },
         {
-          "heading": "4. Agree the operating record",
-          "body": "Confirm references, event meanings, exception handling and reconciliation before launch."
+          "heading": "How much fits?",
+          "body": "Limits apply to a payment, to a day and to the balance a wallet may hold. They often depend on how well the customer has been identified. Ask for the table, and for its date."
+        },
+        {
+          "heading": "Is your business allowed?",
+          "body": "A method can be open to shops and closed to betting, lending or crypto. Ask about your exact activity and get the answer in writing."
+        },
+        {
+          "heading": "What proof do you get?",
+          "body": "Ask which record says that money moved, which reference it carries and how you reach it when the screen shows nothing."
         }
       ],
       "faq": [],
@@ -1054,28 +883,36 @@
     "guide_flows": {
       "path": "/resources/pay-ins-vs-payouts",
       "eyebrow": "PAY-INS AND PAYOUTS",
-      "h1": "Two directions. Different operating questions.",
-      "summary": "The direction of funds changes the data, user journey and operating questions.",
+      "h1": "Money out is not money in, reversed.",
+      "summary": "They share an API and little else. This is what changes when you start paying people.",
       "primaryCta": {
-        "label": "Choose your flow",
+        "label": "Discuss your flow",
         "href": "/contact"
       },
       "sections": [
         {
-          "heading": "Pay-ins",
-          "body": "Start with how a customer initiates payment and how the business recognises the result."
+          "heading": "Who starts it",
+          "body": "The customer approves a pay-in. You approve a payout. A mistake in the first costs you an order, a mistake in the second costs you the money."
         },
         {
-          "heading": "Payouts",
-          "body": "Start with the recipient, required details, payment purpose and confirmation."
+          "heading": "Whose money it is",
+          "body": "A pay-in belongs to the customer until the processor confirms it. A payout is yours from the start, and it has to be there before anything is sent."
         },
         {
-          "heading": "The connection",
-          "body": "Use shared identifiers and an agreed reporting model when the flows belong to the same operation."
+          "heading": "What a repeat does",
+          "body": "Repeat a request and the customer is asked twice, but can say no. Repeat a payout and it is paid twice, and nobody is asked."
         },
         {
-          "heading": "Build a useful brief",
-          "body": "List the countries and products involved, then describe the customer and recipient journeys."
+          "heading": "Who is checked",
+          "body": "A customer proves who they are to their own wallet. The recipient of a payout is named by you, so the name, the number and the reason are yours to check."
+        },
+        {
+          "heading": "How it is undone",
+          "body": "A pay-in can be refunded to the wallet it came from. A payout can only be asked back."
+        },
+        {
+          "heading": "What to write down",
+          "body": "For a pay-in, the order and the customer’s approval. For a payout, who prepared it, who approved it, why it was sent and the proof that it arrived."
         }
       ],
       "faq": [],
@@ -1085,28 +922,40 @@
     "guide_settlement": {
       "path": "/resources/settlement-readiness",
       "eyebrow": "SETTLEMENT READINESS",
-      "h1": "Define completion before the first settlement.",
-      "summary": "Prepare the questions that connect an operating balance to its destination and record.",
+      "h1": "Before your first settlement.",
+      "summary": "Seven things to agree on while everything still works.",
       "primaryCta": {
-        "label": "Prepare the settlement scope",
+        "label": "Discuss your flow",
         "href": "/contact"
       },
       "sections": [
         {
-          "heading": "Currency and destination",
-          "body": "Define the desired currency and destination. Treat preferences as requirements for discussion, not assumed availability."
+          "heading": "The account",
+          "body": "It has to belong to the company that signed the contract and accept the currency of the market. Start here, because nothing settles without it."
         },
         {
-          "heading": "Timing and conditions",
-          "body": "Agree scheduling, cutoffs, eligibility and dependencies in the actual arrangement."
+          "heading": "The calendar",
+          "body": "Ask which days count, when the day ends and what happens on a public holiday."
         },
         {
-          "heading": "Amounts and reporting",
-          "body": "Confirm the meaning of gross, fees, FX and net where applicable."
+          "heading": "The minimum",
+          "body": "Some processors hold a balance until it reaches a certain amount. Ask what it is and whether you can change it."
         },
         {
-          "heading": "Differences and close",
-          "body": "Define escalation, unresolved entries and ownership of the final reconciliation."
+          "heading": "The deductions",
+          "body": "Charges, refunds, reserves and returned payments can all be taken before you see a number. Ask for each of them as its own line."
+        },
+        {
+          "heading": "The reference",
+          "body": "The transfer on your bank’s statement needs a number that also appears on the processor’s. Without it, somebody will be matching by amount and by hand."
+        },
+        {
+          "heading": "The person",
+          "body": "Agree who answers when a settlement is short, and how soon."
+        },
+        {
+          "heading": "The rehearsal",
+          "body": "Settle a small amount first and follow it all the way to the line on your bank’s statement."
         }
       ],
       "faq": [],
@@ -1116,30 +965,13 @@
     "contact": {
       "path": "/contact",
       "eyebrow": "DISCUSS YOUR FLOW",
-      "h1": "Let’s map your next move.",
-      "summary": "A few details to help us understand your goals and discuss the right operating scope.",
+      "h1": "Tell us how your money moves.",
+      "summary": "Four short steps, and nothing you need to look up.",
       "primaryCta": {
         "label": "Send enquiry",
         "href": "/contact"
       },
-      "sections": [
-        {
-          "heading": "Markets",
-          "body": "Select your countries, add another market or choose Not sure yet."
-        },
-        {
-          "heading": "Products",
-          "body": "Select pay-ins, payouts or settlement. You can also say you are still exploring."
-        },
-        {
-          "heading": "Business",
-          "body": "Share your company or project and contact email. Add more context if it helps."
-        },
-        {
-          "heading": "Review",
-          "body": "Check the brief, read the Privacy Notice and send your enquiry."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": [
@@ -1149,22 +981,13 @@
     "confirmation": {
       "path": "/contact/confirmation",
       "eyebrow": "ENQUIRY RECEIVED",
-      "h1": "Your enquiry has been received.",
-      "summary": "Your enquiry has been accepted. Keep the reference below if you need to follow up.",
+      "h1": "We have your message.",
+      "summary": "Keep the reference below in case you write to us again.",
       "primaryCta": {
         "label": "Return to your brief",
         "href": "/contact"
       },
-      "sections": [
-        {
-          "heading": "What happens next",
-          "body": "Your brief gives the team the context for the next conversation."
-        },
-        {
-          "heading": "Need to add something?",
-          "body": "Use the verified support route and quote your enquiry reference."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": [
@@ -1174,26 +997,13 @@
     "support": {
       "path": "/support",
       "eyebrow": "SUPPORT",
-      "h1": "Find the right next step.",
-      "summary": "Choose the right route for a commercial, technical or existing relationship question.",
+      "h1": "Where can we help?",
+      "summary": "Pick the closest one. You can explain the rest in your own words.",
       "primaryCta": {
         "label": "Contact support",
         "href": "/contact"
       },
-      "sections": [
-        {
-          "heading": "A new payment setup",
-          "body": "Build a payment brief with the countries and products you want to discuss."
-        },
-        {
-          "heading": "An integration question",
-          "body": "Choose Technical and include a safe reference or a short description."
-        },
-        {
-          "heading": "An existing enquiry",
-          "body": "Choose Support and include your enquiry reference. Do not include passwords, bank details or identity documents."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": [
@@ -1298,22 +1108,13 @@
     "not_found": {
       "path": "/404",
       "eyebrow": "PAGE NOT FOUND",
-      "h1": "Find your flow.",
-      "summary": "This page could not be found. Your next step can still be clear.",
+      "h1": "This page left the rail.",
+      "summary": "The address is wrong, or the page has moved. One of these should help.",
       "primaryCta": {
         "label": "Explore markets",
         "href": "/markets"
       },
-      "sections": [
-        {
-          "heading": "Explore markets",
-          "body": "Return to the market directory and keep building your brief."
-        },
-        {
-          "heading": "Discuss your flow",
-          "body": "Go directly to a payment enquiry."
-        }
-      ],
+      "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []

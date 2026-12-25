@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintBrief } from "@/components/print-brief";
 import { ContextLink } from "@/components/providers";
-import { FlatPortrait } from "@/components/flat-portrait";
-import type { MarketId } from "@/components/gl/relief";
 import { countries, products, industries } from "@/lib/registry";
 import { readSheetScope } from "@/lib/domain/brief-sheet";
 
 export const metadata: Metadata = {
-  title: { absolute: "Payment brief sheet | VolumeRail" },
+  title: { absolute: "Your brief as a sheet | VolumeRail" },
   robots: { index: false, follow: false },
 };
 
-export default async function BriefSheet({ searchParams }: {
+export default async function BriefSheet({
+  searchParams,
+}: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const scope = readSheetScope(await searchParams);
@@ -30,28 +30,33 @@ export default async function BriefSheet({ searchParams }: {
             height="31"
             alt="VolumeRail"
           />
-          <span>Operating scope</span>
+          <span>For discussion</span>
         </div>
-        <h1>Payment brief.</h1>
+        <h1>What we need.</h1>
         {industry && <p className="sheet-industry">{industry.title}</p>}
         <div className="sheet-row">
-          <h2>Markets</h2>
+          <h2>Country</h2>
           {markets.length ? (
             <ul className="sheet-markets">
               {markets.map((country) => (
                 <li key={country.id}>
-                  <FlatPortrait market={country.id as MarketId} pitch={34} />
+                  <img
+                    src={`/stills/${country.id}-s.webp`}
+                    width="480"
+                    height="420"
+                    alt=""
+                  />
                   <strong>{country.name}</strong>
                   <span>{country.currency}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p>To discuss</p>
+            <p>Not chosen yet</p>
           )}
         </div>
         <div className="sheet-row">
-          <h2>Products</h2>
+          <h2>Payments</h2>
           {flows.length ? (
             <ul>
               {flows.map((product) => (
@@ -61,12 +66,12 @@ export default async function BriefSheet({ searchParams }: {
               ))}
             </ul>
           ) : (
-            <p>To discuss</p>
+            <p>Not chosen yet</p>
           )}
         </div>
         {flows.length > 0 && (
           <div className="sheet-row sheet-questions">
-            <h2>Setup questions</h2>
+            <h2>Questions to prepare</h2>
             <ul>
               {flows.map((product) => (
                 <li key={product.id}>{product.setupQuestions[0]}</li>
@@ -75,8 +80,8 @@ export default async function BriefSheet({ searchParams }: {
           </div>
         )}
         <p className="sheet-note">
-          For discussion. Eligibility, availability and commercial terms are
-          confirmed for the business and jurisdictions involved.
+          This sheet is a basis for a conversation, not an offer. No route is
+          live yet, and a licensed processor decides whom it accepts.
         </p>
       </div>
       <div className="sheet-tools">
@@ -88,7 +93,7 @@ export default async function BriefSheet({ searchParams }: {
               cta={{
                 ...scope,
                 href: "/contact",
-                label: "Add to enquiry",
+                label: "Send it to us",
                 ...(industry?.id === "igaming" && {
                   purpose: "merchant" as const,
                 }),
@@ -97,7 +102,7 @@ export default async function BriefSheet({ searchParams }: {
           </>
         ) : (
           <Link className="button" href="/markets">
-            Choose markets
+            Choose a country
           </Link>
         )}
       </div>

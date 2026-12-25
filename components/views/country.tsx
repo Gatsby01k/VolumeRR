@@ -1,153 +1,204 @@
 import Link from "next/link";
-import {
-  countryMethods,
-  marketStageLabel,
-  regions,
-  type PageCopy,
-} from "@/lib/content";
 import type { CountryRecord } from "@/contracts/content-model";
-import { BriefSummary, FlowPicker } from "../brief-builder";
-import { CTA, Section } from "../common";
-import { CountryPortrait } from "../country-hero";
-import { FlatPortrait } from "../flat-portrait";
-import type { MarketId } from "../gl/relief";
-import { AddButton } from "../providers";
-import { SunNote } from "../sun-note";
+import { papers } from "@/lib/domain/fit";
+import { countryMethods, marketStageLabel, type PageCopy } from "@/lib/content";
+import { marketFacts, sourcesOf, type MarketId } from "@/lib/market-facts";
+import { cityOf } from "../footer";
+import { LocalTime } from "../local-time";
+import { Bars } from "../parts/bars";
+import { Cite, Sources } from "../parts/sources";
+import { ContextLink } from "../providers";
+import { Band, BandHead, Ending, Tiles } from "../scene";
+import { Still } from "../still";
+
+const grounds: Record<MarketId, "paper" | "dark"> = {
+  ghana: "paper",
+  peru: "dark",
+  tanzania: "paper",
+};
 
 export function CountryPage({
-  country,
   page,
+  country,
 }: {
-  country: CountryRecord;
   page: PageCopy;
+  country: CountryRecord;
 }) {
-  const market = country.id as MarketId;
-  const region = regions.find((r) => r.id === country.region);
+  const id = country.id as MarketId;
+  const facts = marketFacts[id];
+  const sources = sourcesOf(id);
   return (
     <>
-      <section className="country-hero paper">
-        <CountryPortrait
-          market={market}
-          fallback={<FlatPortrait market={market} />}
-        />
+      <section className={`scene country-scene ${grounds[id]}`}>
         <div className="wrap">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <Link href="/markets">Markets</Link>
-            <Link href={`/markets/${country.region}`}>{region?.label}</Link>
           </nav>
-          <h1>
-            <span className="country-word" data-long={country.name.length > 6}>
-              {country.name}.
-            </span>{" "}
-            <span className="thin">Build around the local flow.</span>
+          <h1
+            data-size={
+              country.name.length > 6
+                ? "long"
+                : country.name.length < 5
+                  ? "short"
+                  : undefined
+            }
+          >
+            {page.h1}
           </h1>
-          <div className="country-hero-foot">
+          <Still
+            file={id}
+            set={[
+              [id, 960],
+              [`${id}-l`, 1500],
+            ]}
+            when={[["(max-width: 599px)", id]]}
+            sizes="(max-width: 999px) 100vw, 56vw"
+            width="1500"
+            height="1312"
+            fetchPriority="high"
+          />
+          <div className="country-lead">
+            <p className="stage-tag" data-stage={country.stage}>
+              {marketStageLabel(country.stage)}
+            </p>
             <p className="lead">{page.summary}</p>
-            <AddButton marketId={country.id} label={page.primaryCta.label} />
-            <SunNote market={market} />
+            <ContextLink cta={page.primaryCta} />
           </div>
-        </div>
-      </section>
-      <Section light className="country-facts">
-        <div className="split">
-          <p className="denomination" aria-hidden="true">
-            {country.currency}
-          </p>
-          <dl className="data-list">
-            <div>
-              <dt>Stage</dt>
-              <dd>
-                {marketStageLabel(country.stage)}
-                <span className="small muted">{country.stageNote}</span>
-              </dd>
-            </div>
+          <dl className="country-line">
             <div>
               <dt>Currency</dt>
               <dd>
-                {country.currency}
-                <span className="small muted">{country.currencyName}</span>
+                {country.currencyName}, {country.currency}
               </dd>
             </div>
             <div>
-              <dt>Products to scope</dt>
-              <dd>Pay-ins, payouts, settlement</dd>
-            </div>
-            <div>
-              <dt>Availability</dt>
+              <dt>Now in {cityOf(country.timeZone)}</dt>
               <dd>
-                Not yet verified
-                <span className="small muted">
-                  Confirmed for each merchant setup before any live flow.
-                </span>
+                <LocalTime zone={country.timeZone} />
               </dd>
+            </div>
+            <div>
+              <dt>Local methods</dt>
+              <dd>
+                {countryMethods(id)
+                  .map((method) => method.name)
+                  .join(", ")}
+              </dd>
+            </div>
+            <div>
+              <dt>Live routes</dt>
+              <dd>None yet</dd>
             </div>
           </dl>
         </div>
-      </Section>
-      <Section className="country-methods">
-        <div className="split">
-          <div className="stack">
-            <h2>How people here already pay.</h2>
-            <p className="muted">
-              These names describe the local market. Access through VolumeRail
-              and merchant eligibility are confirmed separately.
+      </section>
+      <Band surface="dark" className="figures-band">
+        <h2 className="sr-only">{country.name} in three figures</h2>
+        <ul>
+          {facts.figures.map((figure) => (
+            <li key={figure.text}>
+              <p className="figure-value">
+                {figure.value}
+                {figure.unit === "%" ? "%" : <small>{figure.unit}</small>}
+              </p>
+              <p className="lead">
+                {figure.text}
+                <Cite of={figure.source} among={sources} />
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Band>
+      <Band surface="lime" className="paying-band">
+        <div className="paying">
+          <div>
+            <h2>{facts.paying.title}</h2>
+            <p className="lead">
+              {facts.paying.text}
+              <Cite of={facts.paying.sources} among={sources} />
             </p>
-            <Link className="link-line" href="/payments/methods">
-              View local method context
-            </Link>
+            <p className="band-note">{facts.paying.note}</p>
           </div>
-          <ul className="method-names">
-            {countryMethods(country.id).map((method) => (
-              <li key={method.id}>
-                <h3>{method.name}</h3>
-                <p className="muted">
-                  <span className="capitalize">
-                    {method.category.replaceAll("_", " ")}
-                  </span>{" "}
-                  <a
-                    href={method.contextSourceUrls[0]}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Read the primary source
-                    <span className="sr-only"> for {method.name}</span>
-                  </a>
-                </p>
+          <Bars
+            title={facts.chart.title}
+            unit={facts.chart.unit}
+            rows={facts.chart.rows}
+          >
+            <p>
+              {facts.chart.note}
+              <Cite of={facts.chart.sources} among={sources} />
+            </p>
+          </Bars>
+        </div>
+      </Band>
+      <Band surface="paper">
+        <BandHead title="What the rules say.">
+          <p>
+            The parts that matter to a merchant, in plain words. This is not
+            legal advice.
+          </p>
+        </BandHead>
+        <Tiles
+          tiles={facts.rules.map((rule) => ({
+            title: rule.title,
+            text: (
+              <>
+                {rule.text}
+                <Cite of={rule.source} among={sources} />
+              </>
+            ),
+          }))}
+        />
+      </Band>
+      <Band surface="dark">
+        <div className="band-split">
+          <div>
+            <h2>What has to be true first.</h2>
+            <p className="lead">
+              No payment runs in {country.name} until every line here is
+              settled.
+            </p>
+          </div>
+          <ul className="open-list">
+            {facts.open.map((item) => (
+              <li key={item.title}>
+                <strong>{item.title}.</strong> {item.text}
               </li>
             ))}
           </ul>
         </div>
-      </Section>
-      <Section light>
-        <div className="split">
-          <div className="stack">
-            <h2>Four questions to settle first.</h2>
-          </div>
-          <ol className="questions">
-            {country.setupQuestions.map((question) => (
-              <li key={question}>{question}</li>
-            ))}
-          </ol>
-        </div>
-      </Section>
-      <section className="section lime">
-        <div className="wrap country-scope">
+      </Band>
+      <Band surface="paper">
+        <div className="two-sides">
           <div>
-            <h2>Define your {country.name} scope.</h2>
-            <FlowPicker countryId={country.id} />
+            <h2>We will ask you</h2>
+            <ul className="ticks">
+              {country.setupQuestions.map((question) => (
+                <li key={question}>{question}</li>
+              ))}
+            </ul>
           </div>
-          <div className="paper slip">
-            <BriefSummary />
+          <div>
+            <h2>The processor will ask for</h2>
+            <ul className="ticks">
+              {papers.map((paper) => (
+                <li key={paper}>{paper}</li>
+              ))}
+            </ul>
+            <p className="band-note">
+              <Link href="/resources/before-the-first-payment">
+                The whole list, to tick off and print
+              </Link>
+            </p>
           </div>
         </div>
-      </section>
-      <CTA
-        title={`Your ${country.name} flow. Start with the details.`}
-        cta={{
-          label: `Discuss ${country.name}`,
-          href: "/contact",
-          marketIds: [country.id],
-        }}
+      </Band>
+      <Sources ids={sources} />
+      <Ending
+        title={`Do you have customers in ${country.name}?`}
+        text="Tell us what they pay for and which licence you hold."
+        cta={page.primaryCta}
+        more={{ label: "Compare all three markets", href: "/markets/compare" }}
       />
     </>
   );

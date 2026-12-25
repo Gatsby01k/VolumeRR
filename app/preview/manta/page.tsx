@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Signature } from "@/components/common";
+import { Signature } from "@/components/signature";
 import { MantaMotionStudy } from "@/components/manta-motion-study";
 
 export const metadata: Metadata = {

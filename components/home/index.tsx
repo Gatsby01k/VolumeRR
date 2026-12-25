@@ -1,33 +1,29 @@
-import { countries, marketStageLabel } from "@/lib/content";
-import { CTA } from "../common";
-import { FlatPortrait } from "../flat-portrait";
-import { reliefs, type MarketId } from "../gl/relief";
-import { Brief } from "./brief";
-import { Lift } from "./lift";
-import { Payment } from "./payment";
-import { Products } from "./products";
-import { Roles } from "./roles";
+import { Answers } from "./answers";
+import { Arrival } from "./arrival";
+import { Custody } from "./custody";
+import { Fit } from "./fit";
+import { Flows } from "./flows";
+import { Hero } from "./hero";
+import { Inside } from "./inside";
+import { Places } from "./places";
+import { Silence } from "./silence";
+import { Stage } from "./stage";
+import { VisitProvider } from "./visit";
 
 export function HomePage() {
   return (
-    <>
-      <Lift
-        markets={countries.map((country) => ({
-          id: country.id as MarketId,
-          name: country.name,
-          currency: country.currency,
-          stage: marketStageLabel(country.stage),
-          zone: country.timeZone,
-          city: reliefs[country.id as MarketId].cityName,
-        }))}
-        note="No route is live yet. Each one opens after its licensed local processor, permissions and merchant eligibility are confirmed."
-        portrait={<FlatPortrait market="ghana" />}
-      />
-      <Payment />
-      <Roles />
-      <Products />
-      <Brief />
-      <CTA />
-    </>
+    <VisitProvider>
+      <Stage>
+        <Hero />
+        <Inside />
+        <Silence />
+        <Places />
+        <Flows />
+        <Custody />
+        <Fit />
+        <Answers />
+        <Arrival />
+      </Stage>
+    </VisitProvider>
   );
 }

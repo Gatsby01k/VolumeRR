@@ -4,33 +4,33 @@
     "slug": "pay-ins",
     "title": "Pay-ins",
     "heroLines": [
-      "Local collection. A clearer start."
+      "Get paid the way they already pay."
     ],
-    "summary": "Define the customer payment journey around local methods and operating requirements.",
+    "summary": "Customers pay you with a local wallet.",
     "stages": [
       {
         "id": "1",
-        "label": "Customer instruction",
-        "explanation": "Which customer details and payment reference are needed?",
-        "nextQuestion": "Which customer details and payment reference are needed?"
+        "label": "Request",
+        "explanation": "What do you know about the customer when they pay, and which reference do you use?",
+        "nextQuestion": "What do you know about the customer when they pay, and which reference do you use?"
       },
       {
         "id": "2",
-        "label": "Processing",
-        "explanation": "Which method, provider scope and exception paths should be agreed?",
-        "nextQuestion": "Which method, provider scope and exception paths should be agreed?"
+        "label": "Payment",
+        "explanation": "How long can your checkout wait, and what happens after that?",
+        "nextQuestion": "How long can your checkout wait, and what happens after that?"
       },
       {
         "id": "3",
-        "label": "Confirmation",
-        "explanation": "Which event and record should your system treat as authoritative?",
-        "nextQuestion": "Which event and record should your system treat as authoritative?"
+        "label": "Answer",
+        "explanation": "Which system of yours decides that an order is paid?",
+        "nextQuestion": "Which system of yours decides that an order is paid?"
       }
     ],
     "setupQuestions": [
-      "Which customer details and payment reference are needed?",
-      "Which method, provider scope and exception paths should be agreed?",
-      "Which event and record should your system treat as authoritative?"
+      "What do you know about the customer when they pay, and which reference do you use?",
+      "How long can your checkout wait, and what happens after that?",
+      "Which system of yours decides that an order is paid?"
     ],
     "relatedCountryIds": [
       "ghana",
@@ -45,33 +45,33 @@
     "slug": "payouts",
     "title": "Payouts",
     "heroLines": [
-      "Outgoing payments. A clearer path."
+      "Money out, sent once."
     ],
-    "summary": "Plan outgoing funds around recipients, required data and a dependable record of the outcome.",
+    "summary": "You pay winnings, refunds, sellers or staff.",
     "stages": [
       {
         "id": "1",
-        "label": "Recipient scope",
-        "explanation": "Who receives funds and which account or wallet details are required?",
-        "nextQuestion": "Who receives funds and which account or wallet details are required?"
+        "label": "Recipient",
+        "explanation": "Who receives the money, and how did you check the number?",
+        "nextQuestion": "Who receives the money, and how did you check the number?"
       },
       {
         "id": "2",
-        "label": "Processing scope",
-        "explanation": "How should instructions, checks, retries and exceptions be handled?",
-        "nextQuestion": "How should instructions, checks, retries and exceptions be handled?"
+        "label": "Payout",
+        "explanation": "Who approves a large payout on your side?",
+        "nextQuestion": "Who approves a large payout on your side?"
       },
       {
         "id": "3",
-        "label": "Confirmation scope",
-        "explanation": "How will the recipient outcome and reconciliation record reach your team?",
-        "nextQuestion": "How will the recipient outcome and reconciliation record reach your team?"
+        "label": "Proof",
+        "explanation": "Where should the proof of every payout arrive?",
+        "nextQuestion": "Where should the proof of every payout arrive?"
       }
     ],
     "setupQuestions": [
-      "Who receives funds and which account or wallet details are required?",
-      "How should instructions, checks, retries and exceptions be handled?",
-      "How will the recipient outcome and reconciliation record reach your team?"
+      "Who receives the money, and how did you check the number?",
+      "Who approves a large payout on your side?",
+      "Where should the proof of every payout arrive?"
     ],
     "relatedCountryIds": [
       "ghana",
@@ -86,33 +86,33 @@
     "slug": "settlement",
     "title": "Settlement",
     "heroLines": [
-      "Close the loop. Keep the record."
+      "Your money, home at your bank."
     ],
-    "summary": "Bring currency, timing, destination and reconciliation into the same operating discussion.",
+    "summary": "What you collected arrives at your bank.",
     "stages": [
       {
         "id": "1",
-        "label": "Balance and scope",
-        "explanation": "What balance is being settled, by whom and under which agreement?",
-        "nextQuestion": "What balance is being settled, by whom and under which agreement?"
+        "label": "Balance",
+        "explanation": "How often do you want the money at your bank?",
+        "nextQuestion": "How often do you want the money at your bank?"
       },
       {
         "id": "2",
-        "label": "Destination and timing",
-        "explanation": "Which local-currency bank account, cut-off and schedule should be assessed?",
-        "nextQuestion": "Which local-currency bank account, cut-off and schedule should be assessed?"
+        "label": "Transfer",
+        "explanation": "Which account should receive it, and who may change that account?",
+        "nextQuestion": "Which account should receive it, and who may change that account?"
       },
       {
         "id": "3",
-        "label": "Records and exceptions",
-        "explanation": "How should fees, references and differences appear in reporting?",
-        "nextQuestion": "How should fees, references and differences appear in reporting?"
+        "label": "Statement",
+        "explanation": "What does your accounting need to see on the statement?",
+        "nextQuestion": "What does your accounting need to see on the statement?"
       }
     ],
     "setupQuestions": [
-      "What balance is being settled, by whom and under which agreement?",
-      "Which local-currency bank account, cut-off and schedule should be assessed?",
-      "How should fees, references and differences appear in reporting?"
+      "How often do you want the money at your bank?",
+      "Which account should receive it, and who may change that account?",
+      "What does your accounting need to see on the statement?"
     ],
     "relatedCountryIds": [
       "ghana",

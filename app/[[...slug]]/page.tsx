@@ -7,7 +7,7 @@ import { metadataFor } from "@/lib/page-metadata";
 type Props = { params: Promise<{ slug?: string[] }> };
 
 // These routes read the request and have files of their own.
-const requestBound = ["contact", "confirmation", "compare", "not_found"];
+const requestBound = ["contact", "confirmation", "not_found"];
 
 // Everything else is printed at build time; the footer year is renewed daily.
 export const dynamicParams = false;

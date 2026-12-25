@@ -42,7 +42,7 @@ async function main() {
     allJsGzipBytes: sum("js"),
     modernJsGzipBytes: sum("js", true),
     cssGzipBytes: sum("css"),
-    heroPosterBytes: statSync("public/brand/manta-hero.webp").size,
+    heroPosterBytes: statSync("public/brand/manta.webp").size,
     budgets: { initialJsGzipBytes: 130 * 1024, cssGzipBytes: 40 * 1024 },
     assets: sizes,
   };

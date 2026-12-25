@@ -274,7 +274,9 @@ export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Until storage is read, the values set before the first paint stand.
     if (!ready) return;
-    document.documentElement.dataset.motion = reducedMotion ? "reduced" : "full";
+    document.documentElement.dataset.motion = reducedMotion
+      ? "reduced"
+      : "full";
     document.documentElement.dataset.manta = mantaVisible ? "on" : "off";
     try {
       localStorage.setItem(
@@ -497,10 +499,7 @@ function BriefRail() {
     !path.startsWith("/preview/") &&
     path !== "/brief/sheet";
   useEffect(() => {
-    document.body.classList.toggle(
-      "has-brief",
-      showRail,
-    );
+    document.body.classList.toggle("has-brief", showRail);
     return () => document.body.classList.remove("has-brief");
   }, [showRail]);
   if (!showRail) return null;
@@ -513,11 +512,16 @@ function BriefRail() {
       <div className="rail-inner">
         <div className="rail-title">
           <span className="eyebrow">Your payment brief</span>
-          <span>
-            {brief.marketIds.length}{" "}
-            {brief.marketIds.length === 1 ? "market" : "markets"}{" "}
-            <span className="muted">/</span> {brief.flowIds.length}{" "}
-            {brief.flowIds.length === 1 ? "product" : "products"}
+          <span className="rail-count">
+            <span>
+              {brief.marketIds.length}{" "}
+              {brief.marketIds.length === 1 ? "market" : "markets"}
+            </span>{" "}
+            <span className="muted">/</span>{" "}
+            <span>
+              {brief.flowIds.length}{" "}
+              {brief.flowIds.length === 1 ? "product" : "products"}
+            </span>
           </span>
         </div>
         {!collapsed && (

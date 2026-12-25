@@ -1,26 +1,30 @@
 import Link from "next/link";
-import { OpenWater } from "../open-water";
+import { pages } from "@/lib/content";
+import { WideStill } from "../scene";
+
+const ways = [
+  { href: "/", label: "Home" },
+  { href: "/payments", label: "Payments" },
+  { href: "/markets", label: "Markets" },
+  { href: "/resources", label: "Guides" },
+];
 
 export function NotFoundPage() {
+  const page = pages.not_found;
   return (
-    <section className="not-found paper">
-      <OpenWater />
+    <section className="scene lost dark" data-has-still="true">
       <div className="wrap">
-        <h1>
-          <span className="shout">Find your flow.</span>
-        </h1>
-        <p className="lead">
-          This page could not be found. Your next step can still be clear.
-        </p>
-        <div className="actions">
-          <Link className="button" href="/markets">
-            Explore markets
-          </Link>
-          <Link className="link-line" href="/">
-            Back to home
-          </Link>
-        </div>
+        <h1>{page.h1}</h1>
+        <p className="lead">{page.summary}</p>
+        <nav aria-label="Ways back">
+          {ways.map((way) => (
+            <Link className="chip" href={way.href} key={way.href}>
+              {way.label}
+            </Link>
+          ))}
+        </nav>
       </div>
+      <WideStill name="end" />
     </section>
   );
 }

@@ -25,9 +25,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: isPublicRelease ? "/" : undefined,
-        disallow: isPublicRelease
-          ? ["/api/", "/contact", "/markets/compare"]
-          : "/",
+        disallow: isPublicRelease ? ["/api/", "/contact"] : "/",
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

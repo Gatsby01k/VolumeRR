@@ -5,12 +5,12 @@
     "name": "Ghana",
     "region": "africa",
     "currency": "GHS",
-    "currencyName": "Ghanaian Cedi",
+    "currencyName": "Ghanaian cedi",
     "timeZone": "Africa/Accra",
     "marketStatus": "focus",
     "stage": "first_corridor",
-    "stageNote": "Processor contract, local classification and merchant eligibility are being confirmed. No route is live yet.",
-    "overview": "GHS collection and merchant-funded payouts over MTN Mobile Money, executed by a licensed local processor for locally licensed merchants. Settlement goes from the processor to the merchant’s verified bank account.",
+    "stageNote": "The contract with the processor, the permissions and the first merchant are being prepared. No route is live yet.",
+    "overview": "Payments and payouts in cedis over MTN Mobile Money, for businesses licensed in Ghana. A licensed local processor moves and holds the money.",
     "methodIds": [
       "ghana-mobile-money"
     ],
@@ -41,10 +41,10 @@
       }
     ],
     "setupQuestions": [
-      "Which direction of funds do you need: collection, payouts or both?",
-      "Which licence covers your product and customers in Ghana?",
-      "How will payouts be funded at the processor before they are sent?",
-      "Which GHS bank account should receive settlement?"
+      "Do you collect, pay out or both?",
+      "Which licence covers your product and your customers in Ghana?",
+      "Who puts up the money for payouts, and when?",
+      "Which bank account in cedis should receive your money?"
     ],
     "reviewedAt": null,
     "evidenceIds": [],
@@ -56,12 +56,12 @@
     "name": "Peru",
     "region": "latam",
     "currency": "PEN",
-    "currencyName": "Peruvian Sol",
+    "currencyName": "Peruvian sol",
     "timeZone": "America/Lima",
     "marketStatus": "focus",
     "stage": "expansion_candidate",
-    "stageNote": "Registration, payment-role requirements, PEN settlement and paid demand are confirmed before any route.",
-    "overview": "The expansion candidate after Ghana. Plan the PEN flow around local customer and recipient behaviour; registration and payment-role requirements are confirmed before any route.",
+    "stageNote": "Registration, the roles in the payment and settlement in soles are being confirmed. No route is live yet.",
+    "overview": "The next candidate after Ghana. The plan covers payments in soles from Yape and Plin.",
     "methodIds": [
       "yape",
       "plin"
@@ -93,10 +93,10 @@
       }
     ],
     "setupQuestions": [
-      "Which direction of funds do you need?",
-      "Which licence or registration covers your operation in Peru?",
-      "Which customer or recipient fields can you provide?",
-      "Which settlement currency and timing should we discuss?"
+      "Do you collect, pay out or both?",
+      "Which authorisation or registration covers your business in Peru?",
+      "What do you know about the person who pays: name, phone, document?",
+      "Which bank account in soles should receive your money, and how often?"
     ],
     "reviewedAt": null,
     "evidenceIds": [],
@@ -108,12 +108,12 @@
     "name": "Tanzania",
     "region": "africa",
     "currency": "TZS",
-    "currencyName": "Tanzanian Shilling",
+    "currencyName": "Tanzanian shilling",
     "timeZone": "Africa/Dar_es_Salaam",
     "marketStatus": "focus",
     "stage": "research_candidate",
-    "stageNote": "Current payment regulation, licence scope, local entity and FX rules are still under review.",
-    "overview": "A research candidate in East Africa. Current regulation, licence scope and partner terms are not yet established.",
+    "stageNote": "The rules, the right licence and a local partner are still being studied. No route is live yet.",
+    "overview": "A market we are studying in East Africa. Nothing has been decided and no partner has been chosen.",
     "methodIds": [
       "tanzania-mobile-money"
     ],
@@ -144,10 +144,10 @@
       }
     ],
     "setupQuestions": [
-      "Which direction of funds do you need?",
-      "Which customer or recipient fields can you provide?",
-      "How should events and records reach your team?",
-      "Which settlement currency and timing should we discuss?"
+      "Do you collect, pay out or both?",
+      "Which licence covers your business in Tanzania?",
+      "Do you already have a company there, or a partner who has one?",
+      "Which wallets do your customers use most?"
     ],
     "reviewedAt": null,
     "evidenceIds": [],

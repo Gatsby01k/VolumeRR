@@ -3,21 +3,29 @@
   .button,
   .chip,
   .icon-button,
-  :is(
-      .filter-toggles,
-      .purpose-options,
-      .journey-choices,
-      .state-tabs,
-      .payment-resend
-    )
-    button {
+  .switch button,
+  .cases-list button,
+  .life-map button,
+  .purpose-options button,
+  .phone-keys button {
     border: 1px solid;
-    clip-path: none;
   }
-  .button::after {
+  .button::before,
+  .button > .vr-icon {
     display: none;
   }
-  :is(.chip.selected, .chip[aria-pressed="true"], button[aria-pressed="true"]) {
+  .button,
+  .button:is(:hover, :focus-visible) {
+    padding-inline: 28px;
+  }
+  :is(
+    .chip,
+    .switch button,
+    .cases-list button,
+    .life-map button,
+    .statement-sheet button,
+    .purpose-options button
+  )[aria-pressed="true"] {
     forced-color-adjust: none;
     border-color: Highlight;
     background: Highlight;
@@ -32,27 +40,65 @@
     forced-color-adjust: none;
     background: HighlightText;
   }
-  .form-progress button::before {
-    forced-color-adjust: none;
-    background: GrayText;
+  .form-progress [aria-current] button {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
   }
-  .form-progress button::after,
-  .lift-markets li > a[data-active="true"]::before {
-    forced-color-adjust: none;
-    background: Highlight;
-  }
-  .note,
-  .payment-record,
-  .nav-dropdown {
+  .bars li i,
+  .desk-bar,
+  .quotes-rail,
+  .checklist-rail {
     border: 1px solid;
-    clip-path: none;
+  }
+  .bars li i::before,
+  .desk-bar i,
+  .quotes-rail i,
+  .checklist-rail i,
+  .stage-list li::after,
+  .steps::before,
+  .custody-rail {
+    forced-color-adjust: none;
+  }
+  .status::before,
+  .stage-tag::before,
+  .place-stage::before {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
+  :is(
+    .place,
+    .flow-card,
+    .who-card,
+    .method,
+    .pick,
+    .tiles li,
+    .bars,
+    .desk > section,
+    .statement-sheet,
+    .cases-sheet,
+    .exchange-line > li,
+    .contact-side > div,
+    .checklist-side,
+    .quotes fieldset,
+    .nav-dropdown,
+    .lane,
+    .panel,
+    .record,
+    .station,
+    .fit-answer,
+    .receipt
+  ) {
+    border: 1px solid;
+  }
+  /* The payout goes in and out of sight behind the hood. */
+  .lane-track,
+  .lane-load,
+  .lane-hood {
+    border: 1px solid;
+    background: Canvas;
   }
 }
-/* Ink on a dark theme: the engraving is printed in reverse. */
 @media (forced-colors: active) and (prefers-color-scheme: dark) {
-  .paper canvas:not(.manta, .manta canvas) {
-    filter: invert(1);
-  }
   .wordmark .on-light {
     display: none !important;
   }

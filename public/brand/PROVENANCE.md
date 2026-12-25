@@ -20,8 +20,11 @@ These raster adaptations are supplied alongside the untouched originals. They ar
 
 These files apply only canvas trimming, resizing and WebP encoding to supplied originals:
 
-- `manta-hero.webp`: 832×832, from `00-originals/manta-approved-transparent.png`. The texture of the Manta that holds the cover on the home page.
 - `wordmark-wide.webp`: 1720 px wide, from `00-originals/volumerail-wordmark-approved.png`. The large wordmark in the footer.
 - `wordmark-paper.webp`: 560 px wide, from the supplied light-surface wordmark. Used on paper surfaces.
 
-`app/opengraph-image.png` is a photograph of the home page itself. The fold, the rails and the country portraits are drawn by the site's code; country outlines are simplified Natural Earth data in the public domain.
+`app/opengraph-image.png` is a photograph of the first screen of the home page. The rail, the phone and the Manta on it are drawn by the site's code; that Manta is a surface modelled after the approved image, with the same colours, eyes and red tail tip.
+
+## Rendered pictures
+
+`public/stills/*` were made for this site: scenes built by `design/rail/stills.py` and rendered with Blender's Cycles. No stock pictures, no picture generator. The countries stand on their outlines from Natural Earth (public domain), simplified in `design/rail/countries.json`; their steps rise roughly where the mountains are and do not show measured heights. `hero-flat*.webp` are photographs of the site's own first screen for browsers without WebGL. The `.avif` files are lighter copies made by `scripts/light-pictures.mjs`.

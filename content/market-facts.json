@@ -1,0 +1,831 @@
+{
+  "checkedOn": "2026-12-25",
+  "sources": {
+    "gh_monthly": {
+      "publisher": "Bank of Ghana",
+      "title": "Summary of Economic and Financial Data, November 2026",
+      "url": "https://www.bog.gov.gh/wp-content/uploads/2026/11/Summary-of-Economic-and-Financial-Data-November-2026-1.pdf",
+      "where": "Section 11, page 13",
+      "published": "2026-11-17",
+      "language": "English",
+      "company": false
+    },
+    "gh_annual": {
+      "publisher": "Bank of Ghana",
+      "title": "Payment Systems Oversight Annual Report 2025",
+      "url": "https://www.bog.gov.gh/wp-content/uploads/2026/08/Payment-Systems-Annual-Report-2025-1.pdf",
+      "where": "Pages 18 and 26",
+      "published": "2026-08-31",
+      "language": "English",
+      "company": false
+    },
+    "gh_fintech": {
+      "publisher": "Bank of Ghana",
+      "title": "FinTech Sector Report, second quarter of 2026",
+      "url": "https://www.bog.gov.gh/wp-content/uploads/2026/10/FinTech-Sector-Report-2026-Q2.pdf",
+      "where": "Page 17",
+      "published": "2026-10",
+      "language": "English",
+      "company": false
+    },
+    "gh_networks": {
+      "publisher": "Ghana Interbank Payment and Settlement Systems",
+      "title": "Industry performance",
+      "url": "https://ghipss.net/industry-performance/",
+      "where": "Mobile Money Interoperability",
+      "published": null,
+      "language": "English",
+      "company": false
+    },
+    "mtn_request": {
+      "publisher": "MTN Group",
+      "title": "MoMo developer portal, use cases",
+      "url": "https://momodeveloper.mtn.com/api-documentation/use-cases",
+      "where": "Request To Pay",
+      "published": null,
+      "language": "English",
+      "company": true
+    },
+    "gh_limits": {
+      "publisher": "MTN Ghana",
+      "title": "Revised MoMo wallet and transaction limits",
+      "url": "https://mtn.com.gh/revised-momo-wallet-and-transaction-limits/",
+      "where": "Table 1",
+      "published": "2026-11-25",
+      "language": "English",
+      "company": true
+    },
+    "gh_daily": {
+      "publisher": "Bank of Ghana",
+      "title": "Press release on recent cyber attacks and service disruptions",
+      "url": "https://www.bog.gov.gh/wp-content/uploads/2026/11/PRESS-RELEASE-RECENT-CYBER-ATTACKS-AND-SERVICE-DISRUPTIONS-MEASURES-TO-SAFEGUARD-THE-FINANCIAL-SYSTEM-AND-PROTECT-CUSTOMERS-FUNDS-29112026-1.pdf",
+      "where": "Page 1",
+      "published": "2026-11-29",
+      "language": "English",
+      "company": false
+    },
+    "gh_issuers": {
+      "publisher": "Bank of Ghana",
+      "title": "Approved institutions",
+      "url": "https://www.bog.gov.gh/fintech-innovation/approved-institutions/",
+      "where": "Dedicated electronic money issuers",
+      "published": null,
+      "language": "English",
+      "company": false
+    },
+    "gh_licences": {
+      "publisher": "Bank of Ghana",
+      "title": "Licence categories",
+      "url": "https://www.bog.gov.gh/fintech-innovation/licence-categories/",
+      "where": "Payment Service Provider, Enhanced",
+      "published": null,
+      "language": "English",
+      "company": false
+    },
+    "gh_funds": {
+      "publisher": "Bank of Ghana",
+      "title": "Notice 43 of 2026 on merchant collection funds",
+      "url": "https://www.bog.gov.gh/wp-content/uploads/2026/11/Notice-No.43-MANAGEMENT-OF-MERCHANT-COLLECTION-FUNDS-BY-SETTLEMENT-BANKS-AND-PAYMENT-SERVICE-PROVIDERS.pdf",
+      "where": "Page 1",
+      "published": "2026-11-06",
+      "language": "English",
+      "company": false
+    },
+    "gh_gaming": {
+      "publisher": "Parliament of Ghana",
+      "title": "Gaming Act, 2006 (Act 721)",
+      "url": "https://repository.parliament.gh/server/api/core/bitstreams/cd784a04-7931-4684-8806-5c02870c50de/content",
+      "where": "Sections 13 and 32",
+      "published": "2006",
+      "language": "English",
+      "company": false
+    },
+    "gh_budget": {
+      "publisher": "Ministry of Finance, Ghana",
+      "title": "Budget speech for 2027",
+      "url": "https://mofep.gov.gh/sites/default/files/budget-statements/2027-Budget-Speech.pdf",
+      "where": "Page 33",
+      "published": "2026-11-12",
+      "language": "English",
+      "company": false
+    },
+    "gh_ggr": {
+      "publisher": "Ghana Revenue Authority",
+      "title": "Practice note on gaming tax",
+      "url": "https://gra.gov.gh/wp-content/uploads/2024/05/Amended-Practice-Note-on-Gaming-02-04-24-.pdf",
+      "where": "Section 5.1.3",
+      "published": "2024-04-24",
+      "language": "English",
+      "company": false
+    },
+    "yape_results": {
+      "publisher": "Credicorp, owner of Yape",
+      "title": "Results for the third quarter of 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001290/000100129026000011/credicorpltdex-9913q26ingls.htm",
+      "where": "Yape",
+      "published": "2026-11-09",
+      "language": "English",
+      "company": true
+    },
+    "plin_results": {
+      "publisher": "Intercorp Financial Services, owner of Interbank",
+      "title": "Results for the third quarter of 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1615903/000119312526453860/ifs-ex99_1.htm",
+      "where": "Banking and payments",
+      "published": "2026-11-09",
+      "language": "English",
+      "company": true
+    },
+    "yape_approve": {
+      "publisher": "Yape",
+      "title": "Help: approving an online purchase",
+      "url": "https://www.yape.com.pe/preguntas-frecuentes/compras-por-internet/como-apruebo-una-compra-por-internet-con-yape",
+      "where": "Whole page",
+      "published": null,
+      "language": "Spanish",
+      "company": true
+    },
+    "yape_code": {
+      "publisher": "Yape",
+      "title": "Help: the approval code",
+      "url": "https://www.yape.com.pe/preguntas-frecuentes/compras-por-internet/que-hago-si-no-aparece-o-no-funciona-mi-codigo-de-aprobacion",
+      "where": "Whole page",
+      "published": null,
+      "language": "Spanish",
+      "company": true
+    },
+    "yape_block": {
+      "publisher": "Yape",
+      "title": "Help: an account blocked for online purchases",
+      "url": "https://www.yape.com.pe/preguntas-frecuentes/compras-por-internet/que-hago-si-mi-cuenta-esta-bloqueada-para-compras-por-internet",
+      "where": "Whole page",
+      "published": null,
+      "language": "Spanish",
+      "company": true
+    },
+    "yape_link": {
+      "publisher": "Yape",
+      "title": "Help: linking Yape for subscriptions",
+      "url": "https://www.yape.com.pe/preguntas-frecuentes/compras-por-internet/como-afilio-mi-yape-para-pagar-suscripciones-y-servicios-digitales",
+      "where": "Whole page",
+      "published": null,
+      "language": "Spanish",
+      "company": true
+    },
+    "plin_limits": {
+      "publisher": "Plin",
+      "title": "Legal text of the home page",
+      "url": "https://plin.pe/",
+      "where": "Foot of the page",
+      "published": null,
+      "language": "Spanish",
+      "company": true
+    },
+    "pe_instant": {
+      "publisher": "Central Reserve Bank of Peru",
+      "title": "Circular 0017-2026-BCRP",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/2534807-1",
+      "where": "Section II, point d",
+      "published": "2026-07-15",
+      "language": "Spanish",
+      "company": false
+    },
+    "pe_together": {
+      "publisher": "Central Reserve Bank of Peru",
+      "title": "Circular 0024-2022-BCRP",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/2113366-1",
+      "where": "Final provisions and Annex 1",
+      "published": "2022-10-07",
+      "language": "Spanish",
+      "company": false
+    },
+    "pe_licence": {
+      "publisher": "Central Reserve Bank of Peru",
+      "title": "Circular 0022-2025-BCRP",
+      "url": "https://busquedas.elperuano.pe/dispositivo/SE/2466293-1",
+      "where": "Articles 32 to 35",
+      "published": "2025-12-06",
+      "language": "Spanish",
+      "company": false
+    },
+    "pe_hours": {
+      "publisher": "Central Reserve Bank of Peru",
+      "title": "Circular 0026-2026-BCRP",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/2561268-1",
+      "where": "Article 12",
+      "published": "2026-10-03",
+      "language": "Spanish",
+      "company": false
+    },
+    "pe_register": {
+      "publisher": "MINCETUR, ministry of foreign trade and tourism",
+      "title": "Register of authorised online operators",
+      "url": "https://consultasenlinea.mincetur.gob.pe/webCasinos/Index.aspx?po=frmRegistros_AD.aspx?opr=3",
+      "where": "Whole register",
+      "published": null,
+      "language": "Spanish",
+      "company": false
+    },
+    "pe_answers": {
+      "publisher": "MINCETUR, ministry of foreign trade and tourism",
+      "title": "Questions and answers on Law 31557",
+      "url": "https://apuestasdeportivas.mincetur.gob.pe/PDF/PREGUNTAS_FRECUENTES_v2.pdf",
+      "where": "Questions 34 and 39",
+      "published": "2024",
+      "language": "Spanish",
+      "company": false
+    },
+    "pe_bets": {
+      "publisher": "SUNAT, tax authority of Peru",
+      "title": "Excise tax on online games and sports bets",
+      "url": "https://orientacion.sunat.gob.pe/isc-juegos-distancia-y-apuestas-deportivas-distancia",
+      "where": "Rate",
+      "published": null,
+      "language": "Spanish",
+      "company": false
+    },
+    "pe_itf": {
+      "publisher": "SUNAT, tax authority of Peru",
+      "title": "Tax on financial transactions",
+      "url": "https://www.gob.pe/7960-impuesto-a-las-transacciones-financieras-itf",
+      "where": "First paragraph",
+      "published": "2021-09-06",
+      "language": "Spanish",
+      "company": false
+    },
+    "tz_accounts": {
+      "publisher": "Tanzania Communications Regulatory Authority",
+      "title": "Communications sector report, September 2026",
+      "url": "https://www.tcra.go.tz/tovuti/Communications_Sector_performance_report_September_17112026_c2a82b1dd3.pdf",
+      "where": "Pages 44 and 45",
+      "published": "2026-11-17",
+      "language": "English",
+      "company": false
+    },
+    "tz_annual": {
+      "publisher": "Bank of Tanzania",
+      "title": "National Payment Systems Annual Report 2025",
+      "url": "https://www.bot.go.tz/Publications/Regular/Annual%20Report/en/2026060211494565.pdf",
+      "where": "Pages 17, 18 and 33",
+      "published": "2026-06-02",
+      "language": "English",
+      "company": false
+    },
+    "tz_paying": {
+      "publisher": "Bank of Tanzania",
+      "title": "Customer Experience Guideline for Merchant Payments",
+      "url": "https://www.bot.go.tz/Publications/Acts,%20Regulations,%20Circulars,%20Guidelines/Guidelines/en/2023062016582893.pdf",
+      "where": "Section 2",
+      "published": "2023-05",
+      "language": "English",
+      "company": false
+    },
+    "tz_limits": {
+      "publisher": "Vodacom Tanzania",
+      "title": "M-Pesa customer transaction limits",
+      "url": "https://vodacom.co.tz/assets/uploads/v2/Customer_Transaction_Limits_Tier_Limits_Internet_website_English_edb76164fb.pdf",
+      "where": "Whole page",
+      "published": "2024-04-17",
+      "language": "English",
+      "company": true
+    },
+    "tz_licence": {
+      "publisher": "Bank of Tanzania",
+      "title": "National Payment Systems Act, 2015",
+      "url": "https://www.bot.go.tz/Publications/Acts,%20Regulations,%20Circulars,%20Guidelines/Acts/en/2020030902433783.pdf",
+      "where": "Sections 5 and 7",
+      "published": "2015-05-22",
+      "language": "English",
+      "company": false
+    },
+    "tz_levy": {
+      "publisher": "Tanzania Revenue Authority",
+      "title": "Finance Act, 2023",
+      "url": "https://www.tra.go.tz/images/uploads/acts/ACT_NO_7_THE_FINANCE_ACT_2023.pdf",
+      "where": "Section 48",
+      "published": "2023",
+      "language": "English",
+      "company": false
+    },
+    "tz_gaming": {
+      "publisher": "Tanzania Revenue Authority",
+      "title": "Gaming Act, revised edition 2023",
+      "url": "https://www.tra.go.tz/images/uploads/acts/THE_GAMING_ACT.pdf",
+      "where": "Section 14",
+      "published": "2023",
+      "language": "English",
+      "company": false
+    },
+    "tz_bets": {
+      "publisher": "Tanzania Revenue Authority",
+      "title": "Gaming tax",
+      "url": "https://www.tra.go.tz/page/gaming-tax",
+      "where": "Sports betting",
+      "published": null,
+      "language": "English",
+      "company": false
+    },
+    "tz_player": {
+      "publisher": "Tanzania Revenue Authority",
+      "title": "Internet Gaming Regulations, 2022",
+      "url": "https://www.tra.go.tz/images/uploads/regulations/GN_NO_478T_THE_GAMING_INTERNET_GAMING_REGULATIONS_2022.pdf",
+      "where": "Regulation 16",
+      "published": "2022-07-01",
+      "language": "English",
+      "company": false
+    }
+  },
+  "markets": {
+    "ghana": {
+      "figures": [
+        {
+          "value": "27.1",
+          "unit": "million",
+          "text": "mobile money accounts were in use in October 2026. One person may have several.",
+          "source": "gh_monthly"
+        },
+        {
+          "value": "9.7",
+          "unit": "billion",
+          "text": "mobile money transactions in 2025, a fifth more than the year before. Transfers between agents are included.",
+          "source": "gh_annual"
+        },
+        {
+          "value": "27",
+          "unit": "%",
+          "text": "of the value of payments to businesses was betting, from April to June 2026. Counted are payments through licensed payment companies, without the wallets’ own figures.",
+          "source": "gh_fintech"
+        }
+      ],
+      "paying": {
+        "title": "A question on the phone.",
+        "text": "The customer sees who is asking and how much, and approves or rejects it on their own phone, in the app or through the phone’s menu. Until then the payment stays pending.",
+        "note": "MTN describes it this way for all its markets. How long a request waits in Ghana is not published.",
+        "sources": [
+          "mtn_request"
+        ]
+      },
+      "chart": {
+        "title": "What an MTN customer can move in a month",
+        "unit": "GHS",
+        "rows": [
+          {
+            "name": "Basic identity check",
+            "value": 10000,
+            "shown": "10,000"
+          },
+          {
+            "name": "Medium",
+            "value": 150000,
+            "shown": "150,000"
+          },
+          {
+            "name": "Enhanced",
+            "value": 300000,
+            "shown": "300,000"
+          }
+        ],
+        "note": "In force since 24 November 2026. Daily limits exist too, but the central bank lowered them for a time on 29 November and has not published the amounts, so we do not quote any.",
+        "sources": [
+          "gh_limits",
+          "gh_daily"
+        ]
+      },
+      "rules": [
+        {
+          "title": "Collecting for merchants takes a licence",
+          "text": "The Bank of Ghana calls it Payment Service Provider, Enhanced. It covers merchant aggregation and payment gateways.",
+          "source": "gh_licences"
+        },
+        {
+          "title": "Your money stays yours",
+          "text": "Collected money has to sit in separate settlement accounts and belongs to the merchant until it is paid out.",
+          "source": "gh_funds"
+        },
+        {
+          "title": "Betting takes a licence from Ghana",
+          "text": "Only a limited liability company licensed by the Gaming Commission may run a game of chance.",
+          "source": "gh_gaming"
+        },
+        {
+          "title": "Operators pay a fifth",
+          "text": "20% of gross gaming revenue, which is the stakes minus the prizes.",
+          "source": "gh_ggr"
+        },
+        {
+          "title": "No levy on the transfer",
+          "text": "The levy on electronic transfers is abolished, and so is the tax withheld from winnings.",
+          "source": "gh_budget"
+        },
+        {
+          "title": "Wallets reach each other",
+          "text": "290 million transfers went from one network to another in 2025, 38% more than the year before.",
+          "source": "gh_networks"
+        }
+      ],
+      "open": [
+        {
+          "title": "The contract with a licensed processor",
+          "text": "When it is signed, its name and licence will stand here."
+        },
+        {
+          "title": "Our own part under the law",
+          "text": "We are having it confirmed how Ghana classifies the service we run."
+        },
+        {
+          "title": "The first merchant",
+          "text": "A company licensed in Ghana, checked and accepted by the processor."
+        },
+        {
+          "title": "Rules for betting online",
+          "text": "The Gaming Commission’s website did not answer when we checked, so we quote nothing from it yet."
+        },
+        {
+          "title": "The settlement calendar",
+          "text": "Days, cut-off times and holidays come with the processor’s contract."
+        }
+      ]
+    },
+    "peru": {
+      "figures": [
+        {
+          "value": "17",
+          "unit": "million",
+          "text": "people used Yape in September 2026, by its owner’s count.",
+          "source": "yape_results"
+        },
+        {
+          "value": "257",
+          "unit": "million",
+          "text": "payments were sent with Plin from July to September 2026, by the customers of one bank alone.",
+          "source": "plin_results"
+        },
+        {
+          "value": "93",
+          "unit": "",
+          "text": "authorisations for online betting stood in the public register on 25 December 2026: 48 for sports, 45 for other games.",
+          "source": "pe_register"
+        }
+      ],
+      "paying": {
+        "title": "An app, or a code that lives two minutes.",
+        "text": "With Yape the customer approves the purchase in the app or types a code from it. The code works once and changes every two minutes. Buying online has to be switched on in their profile first.",
+        "note": "Plin is a function inside the apps of several banks. We have found no official description of it at an online checkout.",
+        "sources": [
+          "yape_approve",
+          "yape_code"
+        ]
+      },
+      "chart": {
+        "title": "The most that fits",
+        "unit": "S/",
+        "rows": [
+          {
+            "name": "Plin, one payment",
+            "value": 500,
+            "shown": "500"
+          },
+          {
+            "name": "Yape, one day of online purchases",
+            "value": 2000,
+            "shown": "2,000"
+          },
+          {
+            "name": "Instant payment between banks",
+            "value": 30000,
+            "shown": "30,000"
+          }
+        ],
+        "note": "Plin also stops at S/2,000 a day, and each bank may set less. An online order above these amounts needs another way to pay.",
+        "sources": [
+          "plin_limits",
+          "yape_approve",
+          "pe_instant"
+        ]
+      },
+      "rules": [
+        {
+          "title": "Collecting for merchants is regulated",
+          "text": "Since April 2026 a company that collects or pays out for merchants has to be authorised by the central bank or registered with it.",
+          "source": "pe_licence"
+        },
+        {
+          "title": "Merchants are paid within 48 business hours",
+          "text": "The rule takes effect on 1 January 2027. Payments under review for fraud or a dispute may take longer.",
+          "source": "pe_hours"
+        },
+        {
+          "title": "Wallets have to work together",
+          "text": "Yape and Plin have been obliged to since 31 March 2023, and the other banks and wallets followed.",
+          "source": "pe_together"
+        },
+        {
+          "title": "Betting takes an authorisation",
+          "text": "The ministry MINCETUR gives it. Payment gateways that serve betting sites have to register there too.",
+          "source": "pe_answers"
+        },
+        {
+          "title": "One way to pay per player",
+          "text": "A player may register several payment methods but have only one switched on.",
+          "source": "pe_answers"
+        },
+        {
+          "title": "1% of every online sports bet",
+          "text": "An excise tax on the bet itself, apart from the operator’s gaming tax.",
+          "source": "pe_bets"
+        },
+        {
+          "title": "0.005% on money that moves",
+          "text": "A tax on what goes in and out of accounts. On S/2,000 it is S/0.10.",
+          "source": "pe_itf"
+        }
+      ],
+      "open": [
+        {
+          "title": "Authorisation or registration",
+          "text": "Which of the two applies to the processor, and which to our own part."
+        },
+        {
+          "title": "Yape and Plin for a business",
+          "text": "The terms for online checkouts, and for sending money to people."
+        },
+        {
+          "title": "Settlement in soles",
+          "text": "How money reaches the merchant’s bank account, and when."
+        },
+        {
+          "title": "Businesses that need it",
+          "text": "We open a market when somebody wants to pay for the service there."
+        }
+      ]
+    },
+    "tanzania": {
+      "figures": [
+        {
+          "value": "93.9",
+          "unit": "million",
+          "text": "mobile money accounts were in use at the end of September 2026. One person may have several.",
+          "source": "tz_accounts"
+        },
+        {
+          "value": "2.3",
+          "unit": "billion",
+          "text": "mobile money payments went to businesses in 2025, 30% more than the year before.",
+          "source": "tz_annual"
+        },
+        {
+          "value": "644",
+          "unit": "million",
+          "text": "instant transfers ran between banks and wallets in 2025, 42% more than the year before.",
+          "source": "tz_annual"
+        }
+      ],
+      "paying": {
+        "title": "One number for every shop.",
+        "text": "The customer opens their wallet, types the shop’s number, the Lipa Namba, or scans its code. They check the name and the fee and confirm with a PIN.",
+        "note": "This is how a payment works that the customer starts. For a request sent by an online shop we have found no official description yet.",
+        "sources": [
+          "tz_paying"
+        ]
+      },
+      "chart": {
+        "title": "Mobile money accounts by wallet",
+        "unit": "%",
+        "rows": [
+          {
+            "name": "M-Pesa",
+            "value": 41.43,
+            "shown": "41.4"
+          },
+          {
+            "name": "Mixx by Yas",
+            "value": 31.92,
+            "shown": "31.9"
+          },
+          {
+            "name": "Airtel Money",
+            "value": 15.53,
+            "shown": "15.5"
+          },
+          {
+            "name": "HaloPesa",
+            "value": 10.15,
+            "shown": "10.2"
+          },
+          {
+            "name": "T-Pesa",
+            "value": 0.87,
+            "shown": "0.9"
+          },
+          {
+            "name": "AzamPesa",
+            "value": 0.1,
+            "shown": "0.1"
+          }
+        ],
+        "note": "September 2026. A share of accounts, not of the money paid.",
+        "sources": [
+          "tz_accounts"
+        ]
+      },
+      "rules": [
+        {
+          "title": "Payment systems take a licence",
+          "text": "The Bank of Tanzania gives it for five years.",
+          "source": "tz_licence"
+        },
+        {
+          "title": "The levy is on cash",
+          "text": "Since July 2023 the government levy on mobile money applies to withdrawals only. Paying a shop carries none.",
+          "source": "tz_levy"
+        },
+        {
+          "title": "Betting takes a licence",
+          "text": "And at least 5% of the company has to belong to citizens of Tanzania.",
+          "source": "tz_gaming"
+        },
+        {
+          "title": "Betting is taxed twice",
+          "text": "25% of gross gaming revenue from the operator, and 15% of net winnings withheld from the player.",
+          "source": "tz_bets"
+        },
+        {
+          "title": "Players name their account",
+          "text": "Whoever plays online has to name the bank or mobile account their money moves through.",
+          "source": "tz_player"
+        },
+        {
+          "title": "Limits follow identity",
+          "text": "An M-Pesa customer can move TZS 1, 5 or 50 million a day, depending on the papers they have shown.",
+          "source": "tz_limits"
+        }
+      ],
+      "open": [
+        {
+          "title": "The right kind of licence",
+          "text": "None of the published categories is named after collecting for merchants."
+        },
+        {
+          "title": "A local company",
+          "text": "Whether one is needed, and what the currency rules ask of it."
+        },
+        {
+          "title": "A licensed partner",
+          "text": "Nobody has been chosen yet."
+        },
+        {
+          "title": "Requests from online shops",
+          "text": "What the customer sees, and how long a request waits."
+        }
+      ]
+    }
+  },
+  "compare": [
+    {
+      "question": "People who pay by phone",
+      "ghana": {
+        "text": "27.1 million mobile money accounts in use, October 2026",
+        "source": "gh_monthly"
+      },
+      "peru": {
+        "text": "17 million people use Yape every month, September 2026",
+        "source": "yape_results"
+      },
+      "tanzania": {
+        "text": "93.9 million mobile money accounts in use, September 2026",
+        "source": "tz_accounts"
+      }
+    },
+    {
+      "question": "Wallets",
+      "ghana": {
+        "text": "Five licensed issuers, among them MTN MoMo and Telecel Cash",
+        "source": "gh_issuers"
+      },
+      "peru": {
+        "text": "Yape, run by Banco de Crédito, and Plin, inside the apps of several banks",
+        "source": "pe_together"
+      },
+      "tanzania": {
+        "text": "M-Pesa, Mixx by Yas, Airtel Money, HaloPesa and two smaller ones",
+        "source": "tz_accounts"
+      }
+    },
+    {
+      "question": "How the customer approves",
+      "ghana": {
+        "text": "On their phone, in the app or through the phone’s menu",
+        "source": "mtn_request"
+      },
+      "peru": {
+        "text": "In the Yape app, or with a code that changes every two minutes",
+        "source": "yape_code"
+      },
+      "tanzania": {
+        "text": "With a PIN, after checking the shop’s name and the fee",
+        "source": "tz_paying"
+      }
+    },
+    {
+      "question": "How much fits",
+      "ghana": {
+        "text": "MTN MoMo: GHS 10,000 to 300,000 a month, depending on the identity check",
+        "source": "gh_limits"
+      },
+      "peru": {
+        "text": "Yape: S/2,000 of online purchases a day",
+        "source": "yape_approve"
+      },
+      "tanzania": {
+        "text": "M-Pesa: TZS 1 to 50 million a day, depending on the identity check",
+        "source": "tz_limits"
+      }
+    },
+    {
+      "question": "Licence to collect for merchants",
+      "ghana": {
+        "text": "Bank of Ghana: Payment Service Provider, Enhanced",
+        "source": "gh_licences"
+      },
+      "peru": {
+        "text": "Central bank: authorisation or registration, since April 2026",
+        "source": "pe_licence"
+      },
+      "tanzania": {
+        "text": "Bank of Tanzania. The right category is still an open question",
+        "source": "tz_licence"
+      }
+    },
+    {
+      "question": "What protects the merchant’s money",
+      "ghana": {
+        "text": "Separate accounts. It belongs to the merchant until it is paid out",
+        "source": "gh_funds"
+      },
+      "peru": {
+        "text": "From 2027 it has to be paid out within 48 business hours",
+        "source": "pe_hours"
+      },
+      "tanzania": {
+        "text": "Not confirmed yet"
+      }
+    },
+    {
+      "question": "Licence for betting",
+      "ghana": {
+        "text": "Gaming Commission",
+        "source": "gh_gaming"
+      },
+      "peru": {
+        "text": "MINCETUR, the ministry of foreign trade and tourism",
+        "source": "pe_register"
+      },
+      "tanzania": {
+        "text": "Gaming Board, with at least 5% Tanzanian ownership",
+        "source": "tz_gaming"
+      }
+    },
+    {
+      "question": "Tax on betting",
+      "ghana": {
+        "text": "20% of gross gaming revenue. Nothing is withheld from winnings",
+        "source": "gh_ggr"
+      },
+      "peru": {
+        "text": "1% of every online sports bet, besides the operator’s gaming tax",
+        "source": "pe_bets"
+      },
+      "tanzania": {
+        "text": "25% of gross gaming revenue, and 15% of the player’s net winnings",
+        "source": "tz_bets"
+      }
+    },
+    {
+      "question": "Levy on the payment itself",
+      "ghana": {
+        "text": "None. The levy was abolished in 2025",
+        "source": "gh_budget"
+      },
+      "peru": {
+        "text": "0.005% on money that moves through accounts",
+        "source": "pe_itf"
+      },
+      "tanzania": {
+        "text": "Only when cash is withdrawn",
+        "source": "tz_levy"
+      }
+    },
+    {
+      "question": "Still open on our side",
+      "ghana": {
+        "text": "Processor contract, permissions, first merchant"
+      },
+      "peru": {
+        "text": "Registration, payment roles, settlement in soles"
+      },
+      "tanzania": {
+        "text": "Rules, licence scope, a partner"
+      }
+    }
+  ]
+}

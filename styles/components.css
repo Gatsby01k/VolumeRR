@@ -1,85 +1,116 @@
-/* Buttons are small covers: the cut corner lifts and shows the other side. */
+/* A button is a short piece of rail: the parcel slides to its other end. */
 .button {
   --face: var(--lime);
   --text: var(--ink);
-  --under: linear-gradient(135deg, #fff, #e4e4da 36%, #8b8f80 50%);
-  --fold: 13px;
+  --shade: #5d7700;
+  --gloss: #f3ffb8;
+  --rim: #1b2325;
+  --puck: var(--metal);
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101719' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13.5M13 6.2l5.8 5.8-5.8 5.8'/%3E%3C/svg%3E");
+  --h: 62px;
+  --w: calc(var(--h) - 14px);
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-  min-height: 58px;
-  padding: 8px 34px 8px 24px;
+  justify-content: center;
+  min-height: var(--h);
+  padding: 8px 28px 8px calc(var(--w) + 24px);
+  border-radius: 99px;
   font:
-    700 clamp(16px, 0.35vw + 12px, 19px) / 1.2 var(--font-body),
+    750 clamp(16px, 0.35vw + 12px, 19px) / 1.2 var(--font-body),
     Arial,
     sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
+  text-align: center;
   text-decoration: none;
-  background: var(--face);
   color: var(--text);
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - var(--fold)),
-    calc(100% - var(--fold)) 100%,
-    0 100%
-  );
+  background: var(--face);
+  box-shadow:
+    inset 0 5px 9px -4px var(--shade),
+    inset 0 -3px 2px -1px var(--gloss),
+    0 0 0 3.5px var(--rim),
+    0 0 0 4.5px #ffffff2e,
+    0 16px 28px -12px #0009;
   transition:
-    --fold 0.5s var(--ease),
+    padding 0.6s var(--settle),
     background-color 0.2s;
 }
-.button::after {
+.button::before {
   content: "";
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: var(--fold);
-  height: var(--fold);
-  background: var(--under);
+  z-index: -1;
+  left: 7px;
+  top: 50%;
+  width: var(--w);
+  height: calc(var(--h) - 18px);
+  translate: 0 -50%;
+  border-radius: 16px;
+  background:
+    var(--arrow) 50% / 24px no-repeat,
+    var(--puck);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 0 -2px 3px #0000002e,
+    0 6px 10px -3px #0008;
+  transition: left 0.6s var(--settle);
 }
-.button:hover,
+.button:is(:hover, :focus-visible) {
+  padding: 8px calc(var(--w) + 24px) 8px 28px;
+}
+.button:is(:hover, :focus-visible)::before {
+  left: calc(100% - var(--w) - 7px);
+}
+.button:active::before {
+  scale: 0.94;
+}
 .button:focus-visible {
-  --fold: 27px;
-}
-.button:active {
-  --fold: 34px;
-}
-.button:focus-visible {
-  outline-offset: -5px;
-  outline-color: var(--text);
+  outline-offset: 7px;
 }
 .button:disabled,
 .button[aria-disabled="true"] {
-  opacity: 0.5;
-  --fold: 13px;
+  opacity: 0.55;
+}
+.button:is(:disabled, [aria-disabled="true"]) {
+  padding: 8px 28px 8px calc(var(--w) + 24px);
+}
+.button:is(:disabled, [aria-disabled="true"])::before {
+  left: 7px;
+}
+/* An icon given with the label travels on the parcel. */
+.button:has(> .vr-icon)::before {
+  background: var(--puck);
+}
+.button > .vr-icon {
+  position: absolute;
+  left: calc(7px + var(--w) / 2);
+  top: 50%;
+  translate: -50% -50%;
+  color: var(--ink);
+  transition: left 0.6s var(--settle);
+}
+.button:is(:hover, :focus-visible) > .vr-icon {
+  left: calc(100% - var(--w) / 2 - 7px);
 }
 .paper .button,
+.lime .button,
 .button.ink {
-  --face: var(--ink);
+  --face: #1a2224;
   --text: var(--paper);
-  --under: linear-gradient(135deg, #e6ff7a, var(--lime) 40%, #7d9c00 50%);
+  --shade: #000;
+  --gloss: #46565b;
+  --rim: #0c1112;
 }
-.lime .button {
-  --face: var(--ink);
-  --text: var(--lime);
-  --under: linear-gradient(135deg, #ffffff, var(--paper) 40%, #a5a798 50%);
-}
-.dark .button:not(.ink) {
-  --face: var(--lime);
-  --text: var(--ink);
-  --under: linear-gradient(135deg, #fff, #e4e4da 36%, #8b8f80 50%);
-}
+.paper .button.is-added,
+.dark .button.is-added,
 .button.is-added {
-  --face: var(--graphite-high);
-  --text: var(--paper);
-  --under: linear-gradient(135deg, #e6ff7a, var(--lime) 40%, #7d9c00 50%);
+  --puck: linear-gradient(168deg, #ecff94, var(--lime) 46%, #9fc700);
 }
-.paper .button.is-added {
-  --face: var(--lime);
-  --text: var(--ink);
-  --under: linear-gradient(135deg, #46565b, #1c2427 42%, #050707 50%);
+.dark .button.is-added {
+  --face: #1a2224;
+  --text: var(--paper);
+  --shade: #000;
+  --gloss: #46565b;
 }
 
 /* Links are rails: a hairline, and value running along it. */
@@ -147,28 +178,22 @@
 .filter-toggles button,
 .purpose-options button,
 .journey-choices button {
-  --fold: 9px;
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-height: 48px;
-  padding: 6px 20px 6px 16px;
+  padding: 6px 20px;
+  border-radius: 99px;
   font-weight: 650;
   letter-spacing: -0.01em;
-  background: color-mix(in srgb, var(--fg) 8%, transparent);
   color: var(--fg);
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - var(--fold)),
-    calc(100% - var(--fold)) 100%,
-    0 100%
-  );
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fg) 14%, transparent);
   transition:
     background-color 0.18s,
     color 0.18s,
-    --fold 0.4s var(--ease);
+    box-shadow 0.18s;
 }
 :is(
   .chip,
@@ -176,8 +201,7 @@
   .purpose-options button,
   .journey-choices button
 ):hover {
-  background: color-mix(in srgb, var(--fg) 15%, transparent);
-  --fold: 15px;
+  background: color-mix(in srgb, var(--fg) 17%, transparent);
 }
 :is(
   .chip.selected,
@@ -188,26 +212,10 @@
 ) {
   background: var(--lime);
   color: var(--ink);
-}
-.paper
-  :is(
-    .chip.selected,
-    .chip[aria-pressed="true"],
-    .filter-toggles button[aria-pressed="true"],
-    .purpose-options button[aria-pressed="true"],
-    .journey-choices button[aria-pressed="true"]
-  ) {
-  background: var(--ink);
-  color: var(--paper);
-}
-:is(
-  .chip,
-  .filter-toggles button,
-  .purpose-options button,
-  .journey-choices button
-):focus-visible {
-  outline-offset: -4px;
-  outline-color: currentColor;
+  box-shadow:
+    inset 0 -7px 11px -7px #5d7700,
+    inset 0 2px 0 #f0ffa8,
+    0 0 0 2.5px #1b2325;
 }
 .chip .vr-icon {
   opacity: 0.75;
@@ -218,7 +226,7 @@
 .journey-choices {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 /* Fields */
@@ -228,8 +236,8 @@ textarea {
   width: 100%;
   min-height: 56px;
   padding: 12px 16px;
-  border: 1px solid var(--field-line);
-  border-radius: 0;
+  border: 1.5px solid var(--field-line);
+  border-radius: var(--round-s);
   background: var(--field);
   color: var(--fg);
   font-size: max(16px, 1em);
@@ -277,11 +285,11 @@ select {
 ):focus-visible {
   outline: 0;
   border-color: var(--fg);
-  box-shadow: inset 5px 0 var(--fg);
+  box-shadow: 0 0 0 3px var(--focus);
 }
 [aria-invalid="true"]:is(input, select, textarea) {
   border-color: var(--error);
-  box-shadow: inset 5px 0 var(--error);
+  box-shadow: 0 0 0 2px var(--error);
 }
 ::placeholder {
   color: var(--muted);
@@ -294,6 +302,7 @@ input:is([type="checkbox"], [type="radio"]) {
   height: 24px;
   margin: 0;
   border: 1.5px solid var(--field-line);
+  border-radius: 8px;
   background: var(--field);
   display: grid;
   place-items: center;
@@ -394,17 +403,15 @@ input:is([type="checkbox"], [type="radio"]):disabled {
 .article-notice {
   margin-block: 22px;
   padding: 16px 20px;
-  background: color-mix(in srgb, var(--fg) 7%, transparent);
-  box-shadow: inset 5px 0 var(--fg);
-}
-.dark .inline-notice {
-  box-shadow: inset 5px 0 var(--lime);
+  border-radius: var(--round-s);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
 }
 .error-summary {
   margin-block: 26px;
   padding: 20px 24px;
+  border-radius: var(--round-s);
   background: var(--field);
-  box-shadow: inset 6px 0 var(--red);
+  box-shadow: 0 0 0 2px var(--red);
 }
 .error-summary :is(h2, h3) {
   font-size: 1.15em;
@@ -520,9 +527,17 @@ details > p {
   margin-top: 6px;
   font-weight: 450;
 }
+/* A clock says nothing until it knows the time. */
+.local-time {
+  transition: opacity 0.3s;
+}
+.local-time[data-ready="false"] {
+  opacity: 0;
+}
 .status-tag {
   display: inline-block;
   padding: 5px 12px;
+  border-radius: 99px;
   font-size: var(--text-small);
   font-weight: 600;
   background: color-mix(in srgb, var(--fg) 9%, transparent);
@@ -531,7 +546,10 @@ details > p {
 /* Code */
 .code-specimen {
   margin-top: 30px;
-  background: var(--graphite);
+  border-radius: var(--round);
+  overflow: clip;
+  box-shadow: var(--slab-dark);
+  background: linear-gradient(170deg, #263134, #141b1d 55%);
   color: var(--paper);
   --muted: var(--muted-dark);
   --rule: var(--line-dark);

@@ -17,15 +17,17 @@ Open http://127.0.0.1:3000. For a production build, run `npm run build` and `npm
 
 ## Included
 
-- 35 implemented blueprint routes and an additional accessible, JavaScript-free enquiry form at `/contact/basic`.
-- Eight reserved route contracts remain hidden and return 404 until approved content exists: the blueprint's five, plus Asia, India and Kenya after the Master Foundation v1.2 market decision.
+- 36 implemented routes and an additional accessible, JavaScript-free enquiry form at `/contact/basic`.
+- Ten reserved route contracts. `/markets/africa` and `/markets/latam` lead to `/markets`, which shows all three countries; the other eight (Asia, India, Kenya, API reference, status, customer stories and one of them, pricing) return 404 until approved content exists.
 - Markets follow the foundation: Ghana (first corridor in diligence), Peru (expansion candidate) and Tanzania (research candidate). See `docs/FOUNDATION-ALIGNMENT.md`.
-- Market / method filters, URL state, comparison of up to three countries, country and product context, and a session-scoped Brief Rail.
+- A home page on one 3D rail: the visitor answers a payment on a phone, and that payment travels down the page to its receipt.
+- An eligibility check that can say no (`lib/domain/fit.ts`), country pages on which every figure names its document (`content/market-facts.json`), a calculator for comparing two quotes, a lost reply to try out, a statement explained line by line, and a list of papers to tick off and print. All of them are labelled simulations or work on the visitor's own figures, without a request to a server.
+- Country and product context that follows the visitor into the enquiry, and a brief to print.
 - Merchant, partner, technical and support enquiry branches; review, field errors, rate limits, unavailable and uncertain states, and safe retries.
 - Server-side JSON Schema and registry validation, same-origin checks, 16 KB body limit, honeypot, persistent rate limits and private receipt cookies.
 - Atomic SQLite enquiry + outbox transactions, stable idempotency keys, duplicate / conflict handling, and a separately retryable signed delivery worker.
-- Reduced motion, Manta visibility and storage preferences; responsive native navigation and comparison layouts.
-- Drawings in plain WebGL2 without a library, with complete versions for reduced motion, no WebGL, no JavaScript and high contrast.
+- Reduced motion, Manta visibility and storage preferences; responsive native navigation.
+- Plain WebGL2 without a library, loaded only on the home page, with complete versions for reduced motion, no WebGL, no JavaScript and high contrast. All other pictures are rendered once and served as AVIF or WebP.
 - Content, routes, contracts, design tokens, fonts, asset provenance and the original written specifications are versioned alongside the code.
 
 ## Public enquiries and release configuration
@@ -57,11 +59,15 @@ The browser suite is `npm run test:e2e`. It needs the Playwright Chromium browse
 E2E_CHANNEL=chrome E2E_URL=http://127.0.0.1:3000 npm run test:e2e
 ```
 
-It covers the market → compare → brief → enquiry path, axe checks, the opening scene, the page change, reduced motion, and the site without WebGL and without JavaScript. The latest results, the JavaScript budget gap and what has not been verified are in `docs/DESIGN.md`. The inputs still required for release are in `docs/IMPLEMENTATION.md`.
+It covers the payment down the home page, the lost reply, the eligibility check, the enquiry form, every tool of the inner pages, the page change, reduced motion, and the site without WebGL and without JavaScript. Every page is checked with axe and for sideways scrolling from 320 to 1920 px. `flows` and `world` draw in 3D: run them with one worker on a small computer. The latest results, the JavaScript budget gap and what has not been verified are in `docs/DESIGN.md`. The inputs still required for release are in `docs/IMPLEMENTATION.md`.
+
+After adding or changing a picture in `public/stills`, run `node scripts/light-pictures.mjs`; `npm run validate` fails when a lighter copy is missing.
 
 ## Assets
 
-Manta is drawn in real time from the approved image on a rig written for this site (`lib/manta`); both original archives omit a GLB, rig and animation clips. Market exploration, brief updates, validation and accepted receipts have distinct gestures, and only one instance is visible at a time. `docs/DESIGN.md` lists the current behaviour; `docs/MANTA-MOTION.md` is the record of the first version.
+Both original archives omit a 3D model, rig and animation clips of Manta. On the home page Manta is a surface written for this site after the approved image (`components/world/manta-body.ts`); elsewhere the approved image itself moves on a rig (`lib/manta`). Only one instance is visible at a time. `docs/DESIGN.md` lists the current behaviour; `docs/MANTA-MOTION.md` is the record of the first version.
+
+The rail, the countries and the scenes at the top of the inner pages are rendered with Blender from `design/rail/stills.py`.
 
 The first load gets Latin cuts of the two fonts, made by `scripts/subset-fonts.mjs`; the complete files load for other characters. Font licenses are in `public/fonts`; brand provenance is in `public/brand/PROVENANCE.md`.
 

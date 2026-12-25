@@ -1,4 +1,5 @@
 import { EnquiryWizard } from "@/components/enquiry";
+import { pages } from "@/lib/content";
 import { metadataFor } from "@/lib/page-metadata";
 import { enquiryConfig } from "@/lib/server/config";
 
@@ -11,6 +12,8 @@ export default async function ContactPage({ searchParams }: Props) {
   return (
     <EnquiryWizard
       config={enquiryConfig()}
+      title={pages.contact.h1}
+      lead={pages.contact.summary}
       initialPurpose={typeof purpose === "string" ? purpose : undefined}
     />
   );

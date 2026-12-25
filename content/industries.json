@@ -1,12 +1,12 @@
 [
   {
     "id": "igaming",
-    "title": "iGaming",
-    "summary": "Plan payment flows around player journeys, merchant scope and the jurisdictions involved.",
+    "title": "Licensed betting",
+    "summary": "Deposits in seconds, withdrawals without doubt.",
     "operatingQuestions": [
-      "Merchant eligibility and jurisdictions",
-      "Collection and player withdrawals",
-      "References, events and reconciliation"
+      "Which licence covers you where the player is?",
+      "How fast do players expect a withdrawal?",
+      "How do you match deposits to accounts?"
     ],
     "relatedFlowIds": [
       "pay_in",
@@ -17,12 +17,12 @@
   },
   {
     "id": "digital-businesses",
-    "title": "Digital businesses",
-    "summary": "Connect customer collection, outgoing funds and settlement to your digital operation.",
+    "title": "Digital business",
+    "summary": "Games, apps, courses, services and marketplaces.",
     "operatingQuestions": [
-      "Business model and customer journey",
-      "Recipient scope",
-      "Local methods and reporting"
+      "What do you sell, and to whom?",
+      "Do you pay people as well?",
+      "Do you charge once or regularly?"
     ],
     "relatedFlowIds": [
       "pay_in",

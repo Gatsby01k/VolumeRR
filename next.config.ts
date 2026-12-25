@@ -5,8 +5,26 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   turbopack: { root: process.cwd() },
   serverExternalPackages: ["node:sqlite"],
+  async redirects() {
+    // The region pages became one page with all three markets on it.
+    return ["africa", "latam"].map((region) => ({
+      source: `/markets/${region}`,
+      destination: "/markets",
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
+      {
+        // Their names carry no hash, so a new picture is picked up in a day.
+        source: "/:folder(stills|brand|fonts)/:file*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=2592000",
+          },
+        ],
+      },
       {
         source: "/:path*",
         headers: [

@@ -1,30 +1,49 @@
 :root {
-  /* The cover: graphite skin outside, lime lining inside. */
-  --graphite: #090c0d;
-  --graphite-raised: #12181a;
-  --graphite-inset: #0d1112;
-  --graphite-high: #1b2326;
+  /* The rail: graphite skin outside, lime bed inside, a red end. */
+  --graphite: #0d1213;
+  --graphite-raised: #1a2224;
+  --graphite-inset: #0a0e0f;
+  --graphite-high: #263134;
   --lime: #cdff00;
-  --lime-hover: #deff4d;
+  --lime-hover: #dcff4a;
   --lime-deep: #8fb300;
   --olive: #2f3a00;
-  /* What the cover protects: paper and ink. */
-  --paper: #f1f0e9;
+  /* The studio it stands in. */
+  --paper: #efeee6;
   --paper-raised: #faf9f4;
-  --paper-deep: #e5e4db;
+  --paper-deep: #e2e1d7;
   --ink: #101719;
   --silver: #cbd0d2;
   /* Terminal, attention. Never decoration on its own. */
   --red: #ff251e;
-  --muted-dark: #aab3b6;
-  --muted-light: #586366;
-  --line-dark: #2b3538;
-  --line-light: #c2c7c2;
+  --muted-dark: #aeb8bb;
+  --muted-light: #535e61;
+  --line-dark: #2d383b;
+  --line-light: #c4c8c0;
   --error-light: #a31c17;
   --error-dark: #ff7a73;
   --focus-light: #345100;
   --input-border-dark: #748287;
   --input-border-light: #69777b;
+
+  /* Things are rounded slabs with light on the upper edge. */
+  --round-s: 14px;
+  --round: clamp(20px, 1.7vw, 32px);
+  --round-l: clamp(26px, 2.6vw, 48px);
+  --slab-dark:
+    inset 0 1.5px 0 #ffffff1f, inset 0 -18px 34px -26px #000c,
+    0 34px 60px -34px #000c, 0 10px 22px -14px #0009;
+  --slab-light:
+    inset 0 2px 0 #fff, inset 0 -16px 30px -26px #6d705c80,
+    0 34px 60px -34px #3b3f2a73, 0 10px 22px -14px #3b3f2a4d;
+  --metal: linear-gradient(
+    168deg,
+    #ffffff 0%,
+    #e6eaeb 24%,
+    #bfc6c9 52%,
+    #dfe3e4 74%,
+    #a9b2b5 100%
+  );
 
   --font-body: var(--font-body-latin), var(--font-body-rest);
   --font-display: var(--font-display-latin), var(--font-display-rest);
@@ -33,9 +52,25 @@
   --wrap: 2560px;
   /* Where the text of a full-width scene starts: in line with the wrap. */
   --edge: max(var(--gutter), calc(50vw - var(--wrap) / 2 + var(--gutter)));
-  --section: clamp(84px, 11vw, 208px);
+  --section: clamp(84px, 10vw, 190px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-both: cubic-bezier(0.66, 0, 0.2, 1);
+  /* A weight that slides, passes its place a little and settles. */
+  --settle: linear(
+    0,
+    0.012 2%,
+    0.05 4.2%,
+    0.2 9%,
+    0.62 19%,
+    0.81 24.5%,
+    0.94 30%,
+    1.018 36%,
+    1.041 41%,
+    1.043 46%,
+    1.008 63%,
+    0.998 76%,
+    1
+  );
 
   --text-small: clamp(14px, 0.94rem, 16px);
   --text-body: clamp(16.5px, 0.55vw + 12px, 20px);
@@ -43,7 +78,7 @@
   --text-row: clamp(21px, 1.35vw + 13px, 38px);
   --text-title: clamp(34px, 4.7vw, 92px);
   --text-shout: clamp(40px, 7.3vw, 144px);
-  --header: 76px;
+  --header: 92px;
 }
 @property --fold {
   syntax: "<length>";

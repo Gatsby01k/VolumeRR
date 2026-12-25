@@ -4,7 +4,7 @@ import { Providers } from "@/components/providers";
 import { InlineScript } from "@/components/inline-script";
 import { Header } from "@/components/navigation";
 import { PageTurn } from "@/components/page-turn";
-import { Footer } from "@/components/common";
+import { Footer } from "@/components/footer";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 import "@/styles/manta.css";
