@@ -23,7 +23,12 @@ const wide: Stop[] = [
   { on: "inside-phone", x: 0.42, y: 0.16, z: -96, roll: -16 },
   { on: "inside-phone", x: 0.86, y: 0.5, z: -100, roll: 0 },
   { on: "inside-phone", x: 0.34, y: 0.86, z: -96, roll: 16 },
-  { on: "inside", x: 0.4, y: 0.97, z: -40, roll: 16 },
+  { on: "inside", x: 0.4, y: 0.94, z: -60, roll: 16 },
+  // Behind the film, and out from under the pier in it.
+  { on: "film-screen", x: 0.62, y: 0.06, z: -110, roll: 0 },
+  { on: "film-screen", x: 0.54, y: 0.6, z: -120, roll: 0 },
+  { on: "film-screen", x: 0.5, y: 0.98, z: -100, roll: 0 },
+  { on: "film-screen", x: 0.47, y: 1, dy: 92, z: -40, roll: -6 },
   // Between the heading and its text, over the edge of the second card,
   // behind both and away under the buttons.
   { on: "silence", x: 0.44, y: 0.1, z: 30, roll: -8, front: true },
@@ -111,6 +116,12 @@ const narrow: Stop[] = [
   { on: "panels", x: 0.99, y: 0.07, z: -90, roll: 20 },
   { on: "panels", x: 1.05, y: 0.3, z: -90, roll: 60 },
   { on: "panels", x: 1, dx: 74, y: 0.97, z: -80, roll: 60 },
+  // Behind the film and down beside its words.
+  { on: "film-screen", x: 0.8, y: 0, dy: -30, z: -90, roll: 20 },
+  { on: "film-screen", x: 0.5, y: 0.5, z: -120, roll: 0 },
+  { on: "film-screen", x: 0.8, y: 0.96, z: -110, roll: 10 },
+  { on: "film-words", x: 1, dx: 62, y: 0.2, z: -80, roll: 60 },
+  { on: "film-words", x: 1, dx: 84, y: 0.9, z: -40, roll: 50 },
   // Behind Manta, past the heading and over the edge of the first card.
   { on: "silence-title", x: 1, dx: 100, y: 0, z: -20, roll: 10 },
   { on: "silence-title", x: 1, dx: 104, y: 0.5, z: -10, roll: 0 },

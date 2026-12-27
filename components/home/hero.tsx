@@ -1,5 +1,6 @@
 import { ContextLink } from "../providers";
 import { Still } from "../still";
+import { FilmLink } from "./cinema";
 import { Phone } from "./phone";
 
 export function Hero() {
@@ -29,7 +30,8 @@ export function Hero() {
         <div className="hero-foot" data-rail="hero-foot">
           <p>
             Pay-ins, payouts and settlement through local payment methods.
-            Answer the payment on the phone and follow it down the page.
+            Answer the payment on the phone and follow it, or{" "}
+            <FilmLink className="hero-film">watch the film</FilmLink>.
           </p>
           <ContextLink cta={{ label: "Discuss your flow", href: "/contact" }} />
         </div>

@@ -89,3 +89,49 @@ export function PrintMark() {
     </Mark>
   );
 }
+export function PlayMark() {
+  return (
+    <Mark size={26}>
+      <path fill="currentColor" stroke="none" d="M7 4v16l13-8z" />
+    </Mark>
+  );
+}
+export function PauseMark() {
+  return (
+    <Mark size={26}>
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M6 4.5h4.4v15H6zm7.6 0H18v15h-4.4z"
+      />
+    </Mark>
+  );
+}
+export function SoundMark({ on }: { on: boolean }) {
+  return (
+    <Mark size={26}>
+      <path fill="currentColor" d="M3.5 9.5v5H7l4.75 4V5.5L7 9.5z" />
+      <path
+        d={
+          on
+            ? "M15.25 9a4.4 4.4 0 0 1 0 6m2.7-8.7a8.2 8.2 0 0 1 0 11.4"
+            : "m15.75 9.5 5 5m0-5-5 5"
+        }
+      />
+    </Mark>
+  );
+}
+export function CaptionsMark() {
+  return (
+    <Mark size={26}>
+      <path d="M3.25 5.25h17.5v13.5H3.25zM10.6 10.3a2.35 2.35 0 1 0 0 3.4m6.4-3.4a2.35 2.35 0 1 0 0 3.4" />
+    </Mark>
+  );
+}
+export function FullScreenMark() {
+  return (
+    <Mark size={26}>
+      <path d="M4.25 9V4.25H9m6 0h4.75V9m0 6v4.75H15m-6 0H4.25V15" />
+    </Mark>
+  );
+}

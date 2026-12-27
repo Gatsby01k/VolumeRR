@@ -41,6 +41,8 @@ export type World = {
   signal: (next: Signal) => void;
   still: (next: boolean) => void;
   manta: (next: boolean) => void;
+  /** Nothing is drawn while something else covers the page. */
+  rest: (next: boolean) => void;
   dispose: () => void;
 };
 
@@ -293,6 +295,7 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
     late = 0,
     gone = false,
     near = true,
+    resting = false,
     dirty = true;
 
   const scrolled = () => window.scrollY - offset;
@@ -443,10 +446,14 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
       drag = 7.4;
     const far = Math.hypot(best.x - manta.x, best.y - manta.y);
     if (far > room * 1.6) {
-      // Out of sight anyway: come in from the edge of the screen.
-      const from = best.y > manta.y ? -1 : 1;
-      manta.x = best.x + from * width * 0.3;
-      manta.y = best.y + from * room * 0.7;
+      // Out of sight anyway: come in over the edge of the screen.
+      // A perch beside the page is where nobody sees her arrive.
+      const from = best.y > manta.y ? -1 : 1,
+        beside = best.x < 0 || best.x > width;
+      manta.x = beside ? best.x : best.x + from * width * 0.3;
+      manta.y = beside
+        ? best.y
+        : scrolled() + room / 2 + from * (room / 2 + best.size * 0.8);
     }
     const steps = Math.max(1, Math.ceil(delta / 0.017));
     for (let i = 0; i < steps; i++) {
@@ -790,7 +797,7 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
     if (!still) next();
   }
   const next = () => {
-    if (!frame && !gone && near && !document.hidden)
+    if (!frame && !gone && near && !resting && !document.hidden)
       frame = requestAnimationFrame(tick);
   };
   const wake = () => {
@@ -858,6 +865,10 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
       showManta = value;
       manta.set = false;
       next();
+    },
+    rest(value) {
+      resting = value;
+      wake();
     },
     dispose() {
       gone = true;
