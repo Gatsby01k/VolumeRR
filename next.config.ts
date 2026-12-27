@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
     return [
       {
         // Their names carry no hash, so a new picture is picked up in a day.
-        source: "/:folder(stills|brand|fonts)/:file*",
+        source: "/:folder(stills|brand|fonts|film)/:file*",
         headers: [
           {
             key: "Cache-Control",

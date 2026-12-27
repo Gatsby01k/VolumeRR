@@ -1,6 +1,8 @@
 import { Answers } from "./answers";
 import { Arrival } from "./arrival";
+import { Cinema } from "./cinema";
 import { Custody } from "./custody";
+import { Film } from "./film";
 import { Fit } from "./fit";
 import { Flows } from "./flows";
 import { Hero } from "./hero";
@@ -13,17 +15,20 @@ import { VisitProvider } from "./visit";
 export function HomePage() {
   return (
     <VisitProvider>
-      <Stage>
-        <Hero />
-        <Inside />
-        <Silence />
-        <Places />
-        <Flows />
-        <Custody />
-        <Fit />
-        <Answers />
-        <Arrival />
-      </Stage>
+      <Cinema>
+        <Stage>
+          <Hero />
+          <Inside />
+          <Film />
+          <Silence />
+          <Places />
+          <Flows />
+          <Custody />
+          <Fit />
+          <Answers />
+          <Arrival />
+        </Stage>
+      </Cinema>
     </VisitProvider>
   );
 }

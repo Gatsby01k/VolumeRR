@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { amountText, type PayState } from "@/lib/simulation";
 import { useBrief } from "../providers";
 import type { Signal, World } from "../world/world";
+import { useCinema } from "./cinema";
 import { homeRoute } from "./route";
 import { useVisit } from "./visit";
 
@@ -26,6 +27,7 @@ export function Stage({ children }: { children: ReactNode }) {
   const world = useRef<World | null>(null);
   const { reducedMotion, mantaVisible } = useBrief();
   const { payment, state } = useVisit();
+  const { watching } = useCinema();
   const label = {
     amount: amountText(payment.amount).replace(/\.00$/, ""),
     currency: payment.currency,
@@ -100,6 +102,10 @@ export function Stage({ children }: { children: ReactNode }) {
   useEffect(() => {
     world.current?.manta(mantaVisible);
   }, [mantaVisible]);
+  // The film covers the page: nothing is drawn behind it.
+  useEffect(() => {
+    world.current?.rest(watching);
+  }, [watching]);
 
   return (
     <div className="world" ref={root}>

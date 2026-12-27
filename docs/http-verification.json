@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:3018",
-  "checkedAt": "2026-12-25T16:22:04.827Z",
+  "checkedAt": "2026-12-27T03:20:07.971Z",
   "results": [
     {
       "path": "/",
@@ -454,6 +454,30 @@
     },
     {
       "path": "/stills/end-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/film-risen-tall.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/film-risen-tall.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/film-risen.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/film-risen.webp",
       "status": 200,
       "h1": 0,
       "ok": true
