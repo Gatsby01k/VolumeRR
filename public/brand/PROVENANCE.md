@@ -12,6 +12,17 @@ Extract only the central VR monogram from the approved avatar. Remove the dark b
 
 These raster adaptations are supplied alongside the untouched originals. They are not an editable vector master or a 3D model.
 
+The extracted VR monogram was the site's icon until 28 December 2026. No page uses it any more.
+
+## The mark of 28 December 2026
+
+One line of the rail draws a V and ends in one red payment. It was drawn for this site: `design/mark/mark.mjs` holds the drawing and writes the vector files beside it and the icons in `app/`.
+
+- `favicon.ico`, `icon.svg` and `icon.png` use a version for small sizes, with a thicker line on whole pixels.
+- `apple-icon.png` is the full mark as an object, from `design/mark/tile.webp`, a Blender picture of the same drawing.
+
+The wordmark is unchanged and stays the name's main form.
+
 ## Manta motion atlas v2
 
 `manta-poses-v2.webp` is a new six-pose, 3-by-2 transparent atlas generated with the built-in ImageGen tool using the approved original Manta and the supplied `08-manta-storyboard.png` as references. It is a pre-rendered character asset, not an existing asset from the original handoff and not a GLB. The source PNG is retained in `design/manta/pose-atlas-source.png`; the exact prompts and cleanup request are in `docs/manta-asset-prompt.md`. The web export applies only proportional downscaling to 960×640 and WebP encoding. The original posters and wordmark remain available unchanged.
