@@ -1,7 +1,37 @@
 {
-  "base": "http://127.0.0.1:3018",
-  "checkedAt": "2026-12-29T12:44:18.977Z",
+  "base": "http://127.0.0.1:3042",
+  "checkedAt": "2026-12-29T14:21:18.674Z",
   "results": [
+    {
+      "path": "/markets/africa",
+      "status": 307,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/markets/latam",
+      "status": 307,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/contact/basic",
+      "status": 307,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/contact/confirmation",
+      "status": 307,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/brief/sheet",
+      "status": 307,
+      "h1": 0,
+      "ok": true
+    },
     {
       "path": "/",
       "status": 200,
@@ -54,18 +84,6 @@
       "path": "/markets/asia",
       "status": 404,
       "h1": 1,
-      "ok": true
-    },
-    {
-      "path": "/markets/latam",
-      "status": 307,
-      "h1": 0,
-      "ok": true
-    },
-    {
-      "path": "/markets/africa",
-      "status": 307,
-      "h1": 0,
       "ok": true
     },
     {
@@ -237,12 +255,6 @@
       "ok": true
     },
     {
-      "path": "/contact/confirmation",
-      "status": 200,
-      "h1": 1,
-      "ok": true
-    },
-    {
       "path": "/support",
       "status": 200,
       "h1": 1,
@@ -297,19 +309,13 @@
       "ok": true
     },
     {
-      "path": "/contact/basic",
-      "status": 200,
-      "h1": 0,
-      "ok": true
-    },
-    {
       "path": "/this-route-does-not-exist",
       "status": 404,
       "h1": 0,
       "ok": true
     },
     {
-      "path": "/api/receipt",
+      "path": "/api/enquiries",
       "status": 404,
       "h1": 0,
       "ok": true
@@ -886,6 +892,30 @@
     },
     {
       "path": "/stills/signal-wide.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/talk-flat-s.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/talk-flat-s.webp",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/talk-flat.avif",
+      "status": 200,
+      "h1": 0,
+      "ok": true
+    },
+    {
+      "path": "/stills/talk-flat.webp",
       "status": 200,
       "h1": 0,
       "ok": true
