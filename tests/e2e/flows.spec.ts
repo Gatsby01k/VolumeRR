@@ -173,6 +173,14 @@ test("Every tool of the inner pages answers a click", async ({ page }) => {
   const all = await desk.locator("ul > li").count();
   await desk.getByRole("button", { name: "Unknown", exact: true }).click();
   expect(await desk.locator("ul > li").count()).toBeLessThan(all);
+
+  await page.goto("/payments/when-it-goes-wrong");
+  const trouble = page
+    .locator(".cases-sheet")
+    .getByRole("heading", { level: 3 });
+  await expect(trouble).toHaveText("The reply never came");
+  await page.getByRole("button", { name: "The processor is down" }).click();
+  await expect(trouble).toHaveText("The processor is down");
 });
 
 test("Mobile drawer is modal and returns keyboard focus", async ({ page }) => {

@@ -1,15 +1,12 @@
 import type { MetadataRoute } from "next";
-import { routes, isPublicRelease } from "@/lib/content";
+import { pages, routes } from "@/lib/content";
+import { openToSearch } from "@/lib/page-metadata";
 import { siteUrl } from "@/lib/site-url";
+
+/** The pages search engines may show. A date only where there is a true one. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return isPublicRelease
-    ? routes
-        .filter(
-          (r) =>
-            r.readiness !== "reserved" &&
-            r.indexing === "index" &&
-            r.publicationState === "published",
-        )
-        .map((r) => ({ url: siteUrl + r.path }))
-    : [];
+  return routes.filter(openToSearch).map(({ id, path }) => ({
+    url: siteUrl + (path === "/" ? "" : path),
+    ...(pages[id].updatedOn && { lastModified: pages[id].updatedOn }),
+  }));
 }

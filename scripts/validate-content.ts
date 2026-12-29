@@ -7,6 +7,7 @@ import copy from "../content/content.en.json";
 import sourceRoutes from "../content/route-paths.json";
 import marketScope from "../content/market-scope.json";
 import {
+  checkedDay,
   checkedOn,
   comparison,
   factSources,
@@ -14,7 +15,7 @@ import {
   type MarketId,
 } from "../lib/market-facts";
 
-assert.equal(routes.length, 46);
+assert.equal(routes.length, 49);
 assert.equal(
   new Set(routes.map((r) => r.path)).size,
   routes.length,
@@ -36,6 +37,28 @@ for (const route of routes) {
   assert(route.meta.title && route.meta.description);
   if (route.readiness === "reserved")
     assert(!route.navigation && route.indexing === "noindex");
+}
+// What a search engine shows of a page: whole, in the page's own words and
+// never the same twice.
+const open = routes.filter((r) => r.readiness !== "reserved");
+for (const part of ["title", "description"] as const)
+  assert.equal(
+    new Set(open.map((r) => r.meta[part])).size,
+    open.length,
+    `Two pages share a ${part}`,
+  );
+for (const { path, indexing, publicationState, ownerGates, meta } of open) {
+  assert(meta.title.length <= 60, `${path}: the title gets cut off`);
+  assert(meta.description.length <= 155, `${path}: the description is long`);
+  assert.equal(meta.canonicalPath, path);
+  if (publicationState !== "published") continue;
+  assert.equal(indexing, "index");
+  assert(meta.description.length >= 100, `${path}: the description is thin`);
+  assert.deepEqual(
+    ownerGates,
+    [],
+    `${path} waits for the owner, so search engines do not get it yet`,
+  );
 }
 // Foundation v1.2 market scope: every listed market carries its decided stage,
 // and a market the foundation excluded or deferred cannot be listed or routed.
@@ -110,6 +133,39 @@ for (const row of comparison)
     assert(answer?.text, `${row.question} has no answer for ${c.id}`);
     if (answer.source) cite(`${row.question} ${c.id}`, answer.source);
   }
+// Guides name their documents by section and by line, and their tables are full.
+for (const [id, page] of Object.entries(pages)) {
+  const names = page.sections.flatMap((section) => [
+    ...(section.sources ?? []),
+    ...(section.rows ?? []).flatMap((row) => row[2] ?? []),
+  ]);
+  if (names.length) cite(`Guide ${id}`, ...names);
+  if (page.updatedOn) {
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(page.updatedOn));
+    for (const name of names)
+      assert(
+        checkedDay(name) <= page.updatedOn,
+        `${id} is older than its look at ${name}`,
+      );
+  }
+  assert.equal(
+    new Set(page.sections.map((section) => section.heading)).size,
+    page.sections.length,
+    `${id} uses a heading twice`,
+  );
+  for (const { heading, table, more } of page.sections) {
+    for (const row of table?.rows ?? [])
+      assert(
+        row.length === table!.heads.length && row.every(Boolean),
+        `${id}, ${heading}: an unfinished line in the table`,
+      );
+    if (more)
+      assert(
+        open.some((r) => r.path === more.href),
+        `${id}, ${heading}: no page at ${more.href}`,
+      );
+  }
+}
 // The page about ways to pay cites some of the same documents in its text.
 const methodsPage = readFileSync("components/views/methods.tsx", "utf8");
 for (const id of Object.keys(factSources))
@@ -121,7 +177,7 @@ for (const [id, source] of Object.entries(factSources)) {
   assert(
     source.published === null ||
       (/^\d{4}(-\d{2}){0,2}$/.test(source.published) &&
-        source.published <= checkedOn),
+        source.published <= checkedDay(id)),
     `${id} was published after the check, on ${source.published}`,
   );
 }

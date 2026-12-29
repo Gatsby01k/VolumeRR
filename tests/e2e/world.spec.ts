@@ -126,6 +126,15 @@ test.describe("Without JavaScript", () => {
     await page.goto("/contact/basic");
     await expect(page.locator("form")).toBeVisible();
   });
+  test("All seven troubles stand open where nothing can be chosen", async ({
+    page,
+  }) => {
+    await page.goto("/payments/when-it-goes-wrong");
+    await expect(page.locator(".cases-list")).toBeHidden();
+    const sheets = page.locator(".cases-sheet > div");
+    await expect(sheets).toHaveCount(7);
+    for (const sheet of await sheets.all()) await expect(sheet).toBeVisible();
+  });
 });
 
 test("Pages change and the address, title and heading follow", async ({
@@ -141,11 +150,15 @@ test("Pages change and the address, title and heading follow", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     /Three markets\.\s*Ghana first\./,
   );
-  await expect(page).toHaveTitle("Markets | VolumeRail");
+  await expect(page).toHaveTitle(
+    "Payments in Ghana, Peru and Tanzania | VolumeRail",
+  );
   expect(await page.evaluate(() => scrollY)).toBe(0);
   await page.goBack();
   await drawn(page);
   await page.goForward();
-  await expect(page).toHaveTitle("Markets | VolumeRail");
+  await expect(page).toHaveTitle(
+    "Payments in Ghana, Peru and Tanzania | VolumeRail",
+  );
   expect(errors).toEqual([]);
 });

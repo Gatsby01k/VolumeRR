@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { pages, type PageCopy, type PageSection } from "@/lib/content";
+import { dateText, sourcesOfSections } from "@/lib/market-facts";
 import type { StillName } from "@/lib/stills";
 import { CopyCode } from "../copy-code";
 import { LifeMap } from "../parts/life-map";
+import { Cite, Sources } from "../parts/sources";
 import { ContextLink } from "../providers";
-import { Band, BandHead, Scene } from "../scene";
+import { Band, BandHead, Questions, Scene } from "../scene";
 import { docs } from "./developers";
 import { guides } from "./directory";
 
@@ -17,25 +19,83 @@ const stills: Record<string, StillName> = {
   "/resources/local-payment-methods": "handset",
   "/resources/pay-ins-vs-payouts": "payouts",
   "/resources/settlement-readiness": "settlement",
+  "/resources/licensed-payment-providers-ghana": "gates",
+  "/resources/betting-payments-ghana": "payins",
+  "/resources/mobile-money-reconciliation": "pair",
 };
 const grounds: Record<string, "paper" | "dark" | "lime"> = {
   "/developers/integration-guide": "lime",
   "/developers/reconciliation": "paper",
   "/resources/settlement-readiness": "lime",
+  "/resources/betting-payments-ghana": "lime",
 };
 const slug = (i: number) => `section-${i + 1}`;
+
+/**
+ * A table inside a text. With more than two columns every line becomes a small
+ * card on a phone, and `data-head` names its parts there.
+ */
+function Grid({ caption, heads, rows }: NonNullable<PageSection["table"]>) {
+  const sums = heads.map((_, i) =>
+    rows.every((row) => /^[−\d.,]+$/.test(row[i])),
+  );
+  return (
+    <table className="reading-table" data-columns={heads.length}>
+      <caption>{caption}</caption>
+      <thead>
+        <tr>
+          {heads.map((head, i) => (
+            <th key={head} scope="col" data-sums={sums[i]}>
+              {head}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([name, ...cells]) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            {cells.map((cell, i) => (
+              <td
+                key={heads[i + 1]}
+                data-head={heads[i + 1]}
+                data-sums={sums[i + 1]}
+              >
+                {cell}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 export function ArticleSection({
   section,
   id,
+  among = [],
 }: {
   section: PageSection;
   id: string;
+  /** All documents of the page: a citation shows its number among them. */
+  among?: string[];
 }) {
   return (
     <section id={id}>
       <h2>{section.heading}</h2>
-      <p>{section.body}</p>
+      <p>
+        {section.body}
+        {section.sources && <Cite of={section.sources} among={among} />}
+      </p>
+      {section.table && <Grid {...section.table} />}
+      {section.steps && (
+        <ol className="numbered">
+          {section.steps.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ol>
+      )}
       {section.list && (
         <ul className="ticks">
           {section.list.map((item) => (
@@ -45,15 +105,25 @@ export function ArticleSection({
       )}
       {section.rows && (
         <dl className="pairs">
-          {section.rows.map(([name, value]) => (
+          {section.rows.map(([name, value, source]) => (
             <div key={name}>
               <dt>{name}</dt>
-              <dd>{value}</dd>
+              <dd>
+                {value}
+                {source && <Cite of={source} among={among} />}
+              </dd>
             </div>
           ))}
         </dl>
       )}
       {section.code && <CopyCode code={section.code} />}
+      {section.more && (
+        <p className="reading-more">
+          <Link className="link-line" href={section.more.href}>
+            {section.more.label}
+          </Link>
+        </p>
+      )}
     </section>
   );
 }
@@ -68,6 +138,7 @@ export function Reading({
   note?: string;
   children?: ReactNode;
 }) {
+  const documents = sourcesOfSections(page.sections);
   return (
     <Band surface="paper" className="reading">
       <nav className="reading-nav" aria-label="On this page">
@@ -78,6 +149,12 @@ export function Reading({
             </li>
           ))}
         </ol>
+        {page.updatedOn && (
+          <p className="reading-date">
+            Updated on{" "}
+            <time dateTime={page.updatedOn}>{dateText(page.updatedOn)}</time>
+          </p>
+        )}
       </nav>
       <article className="reading-body">
         {note && <p className="reading-note">{note}</p>}
@@ -85,6 +162,7 @@ export function Reading({
           <ArticleSection
             section={section}
             id={slug(i)}
+            among={documents}
             key={section.heading}
           />
         ))}
@@ -107,6 +185,7 @@ export function NextRead({ href, name }: { href: string; name: string }) {
 
 export function ArticlePage({ page }: { page: PageCopy }) {
   const technical = page.path.startsWith("/developers");
+  const documents = sourcesOfSections(page.sections);
   const shelf = technical
     ? docs.map((doc) => ({ href: doc.path, name: doc.name }))
     : guides.map((guide) => ({ href: guide.href, name: guide.title }));
@@ -140,13 +219,17 @@ export function ArticlePage({ page }: { page: PageCopy }) {
         note={
           technical
             ? "A design preview. The API is not published yet, so names and fields may still change."
-            : undefined
+            : documents.length
+              ? "In plain words. This is not legal or tax advice."
+              : undefined
         }
       >
         <div className="reading-end">
           <ContextLink cta={page.primaryCta} />
         </div>
       </Reading>
+      <Questions surface="dark" items={page.faq} />
+      {documents.length > 0 && <Sources ids={documents} />}
       <NextRead {...next} />
     </>
   );

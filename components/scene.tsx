@@ -39,6 +39,10 @@ export function WideStill({
   );
 }
 
+/** Thirteen letters in a row leave the screen of a small phone at full size. */
+const isLong = (title: ReactNode) =>
+  typeof title === "string" && /\p{L}{13}/u.test(title);
+
 /** First screen of an inner page: words above, one stretch of rail below. */
 export function Scene({
   surface,
@@ -70,7 +74,7 @@ export function Scene({
           </nav>
         )}
         <div className="scene-head">
-          <h1>{title}</h1>
+          <h1 data-long={isLong(title)}>{title}</h1>
           <div className="scene-lead">
             <p className="lead">{lead}</p>
             {cta && <ContextLink cta={cta} />}
@@ -275,7 +279,7 @@ export function Ending({
     <section className="ending dark">
       <WideStill name="end" lazy />
       <div className="wrap">
-        <h2>{title}</h2>
+        <h2 data-long={isLong(title)}>{title}</h2>
         {text && <p className="lead">{text}</p>}
         <div className="ending-actions">
           <ContextLink cta={cta} />

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { RoutePage } from "@/components/pages";
 import { pageForPath, routes } from "@/lib/content";
 import { metadataFor } from "@/lib/page-metadata";
+import { structuredData } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -29,5 +30,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const route = pageForPath(await pathOf(params));
   if (!route || requestBound.includes(route.id)) notFound();
-  return <RoutePage id={route.id} />;
+  return (
+    <>
+      <RoutePage id={route.id} />
+      {/* For search engines. It stands last, because the header takes its
+          colours from the first element of the page. "<" is escaped so that no
+          text can end the tag. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData(route.path)).replace(
+            /</g,
+            "\\u003c",
+          ),
+        }}
+      />
+    </>
+  );
 }

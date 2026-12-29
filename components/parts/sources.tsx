@@ -1,4 +1,4 @@
-import { checkedOn, dateText, factSources } from "@/lib/market-facts";
+import { checkedText, dateText, factSources } from "@/lib/market-facts";
 import { Band } from "../scene";
 
 /** The small number behind a figure. It leads to the document. */
@@ -34,7 +34,7 @@ export function Sources({ ids }: { ids: string[] }) {
         <div>
           <h2>Check us.</h2>
           <p className="lead">
-            We opened every document on {dateText(checkedOn)}. Rules and limits
+            We opened every document {checkedText(ids)}. Rules and limits
             change, so look at the original before you rely on a figure.
           </p>
         </div>

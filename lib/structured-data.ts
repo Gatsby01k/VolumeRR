@@ -1,0 +1,69 @@
+import { pageForPath, pages } from "@/lib/content";
+import { siteUrl } from "@/lib/site-url";
+
+/**
+ * What a page is, in the vocabulary of schema.org, for search engines and
+ * assistants. Only what the page itself says: no licence, office, rating or
+ * price, because there is none to name yet.
+ */
+const organisation = {
+  "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
+  name: "VolumeRail",
+  url: siteUrl,
+  logo: `${siteUrl}/apple-icon.png`,
+  sameAs: ["https://www.youtube.com/@VolumeRail"],
+};
+const maker = { "@id": organisation["@id"] };
+const address = (path: string) => siteUrl + (path === "/" ? "" : path);
+
+/** Home, the section and the page, as far as each of them exists. */
+function trail(path: string) {
+  const parts = path.split("/").filter(Boolean);
+  return ["/", ...parts.map((_, i) => `/${parts.slice(0, i + 1).join("/")}`)]
+    .map((step) => pageForPath(step))
+    .filter((route) => route !== undefined);
+}
+
+export function structuredData(path: string) {
+  const route = pageForPath(path);
+  if (!route) return null;
+  const page = pages[route.id];
+  const graph: object[] = [];
+  if (route.id === "home")
+    graph.push(
+      { ...organisation, description: route.meta.description },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        name: "VolumeRail",
+        alternateName: "Volume Rail",
+        url: siteUrl,
+        inLanguage: "en",
+        publisher: maker,
+      },
+    );
+  else
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: trail(path).map((step, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: step.title,
+        item: address(step.path),
+      })),
+    });
+  if (page.updatedOn)
+    graph.push({
+      "@type": "Article",
+      headline: page.h1,
+      description: route.meta.description,
+      dateModified: page.updatedOn,
+      inLanguage: "en",
+      mainEntityOfPage: address(path),
+      image: `${siteUrl}/opengraph-image.png`,
+      author: { ...organisation },
+      publisher: { ...organisation },
+    });
+  return { "@context": "https://schema.org", "@graph": graph };
+}

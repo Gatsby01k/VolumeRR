@@ -16,6 +16,19 @@ const grounds: Record<MarketId, "paper" | "dark"> = {
   peru: "dark",
   tanzania: "paper",
 };
+/** Guides that say more about the rules of a market. */
+const further: Partial<Record<MarketId, { label: string; href: string }[]>> = {
+  ghana: [
+    {
+      label: "How to check a provider’s licence",
+      href: "/resources/licensed-payment-providers-ghana",
+    },
+    {
+      label: "Betting payments in Ghana",
+      href: "/resources/betting-payments-ghana",
+    },
+  ],
+};
 
 export function CountryPage({
   page,
@@ -149,6 +162,17 @@ export function CountryPage({
             ),
           }))}
         />
+        {further[id] && (
+          <ul className="band-links">
+            {further[id].map((guide) => (
+              <li key={guide.href}>
+                <Link className="link-line" href={guide.href}>
+                  {guide.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </Band>
       <Band surface="dark">
         <div className="band-split">
