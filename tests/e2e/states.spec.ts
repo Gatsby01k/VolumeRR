@@ -115,3 +115,31 @@ for (const { name, path, width = 1440, act } of states)
       })),
     ).toEqual([]);
   });
+
+test("The keyboard on its way back up never stands on a covered link", async ({
+  page,
+}) => {
+  // The sheets about methods slide over one another.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/payments/methods");
+  const links = page.locator(".method a");
+  const count = await links.count();
+  expect(count).toBeGreaterThan(10);
+  await links.last().focus();
+  for (let i = 1; i < count; i++) {
+    await page.keyboard.press("Shift+Tab");
+    await expect(links.nth(count - 1 - i)).toBeFocused();
+    expect(
+      await page.evaluate(() => {
+        const link = document.activeElement!;
+        const box = link.getBoundingClientRect();
+        const above = document.elementFromPoint(
+          box.x + box.width / 2,
+          box.y + box.height / 2,
+        );
+        return link.contains(above);
+      }),
+      `link ${count - i} of ${count}`,
+    ).toBe(true);
+  }
+});

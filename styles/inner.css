@@ -737,6 +737,11 @@
     row-gap: clamp(20px, min(2.8vw, 3.4svh), 56px);
     padding-block: clamp(24px, min(3.6vw, 4.4svh), 76px);
   }
+  /* The keyboard on its way back up reaches a sheet that lies under the later
+     ones: that sheet comes out, or the reader could not see where they are. */
+  .method:has(:focus-visible) {
+    z-index: 1;
+  }
 }
 
 /* Titles as links: the rail rolls in under the one you choose. */
