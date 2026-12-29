@@ -83,6 +83,8 @@
   );
   pointer-events: none;
   overflow: clip;
+  /* It drifts with the scroll, so it cannot mark the reader's place. */
+  overflow-anchor: none;
 }
 .scene-still img {
   width: 100%;
@@ -123,7 +125,7 @@
   padding-block: clamp(84px, 9.4vw, 180px);
 }
 .band.dark {
-  background: linear-gradient(#11181a, #1d2629 55%, #141b1d);
+  background: linear-gradient(#11181a, #1d2629 55%, #11181a);
 }
 .band h2 {
   font-size: clamp(min(33px, 9.2vw), 4.5vw, 94px);
@@ -247,6 +249,37 @@
   font-size: var(--text-small);
   font-weight: 650;
   color: var(--muted);
+}
+
+/* One message between two systems: names at the left, values at the right. */
+.sheet > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 0.52em;
+  line-height: 1.4;
+}
+.sheet > div + div {
+  border-top: 1px solid #ffffff17;
+}
+.sheet dt {
+  color: var(--muted-dark);
+}
+.sheet dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.sheet [data-strong="true"] dd span {
+  display: inline-block;
+  padding: 0.04em 0.62em;
+  margin-block: -0.04em;
+  border-radius: 99px;
+  background: var(--lime);
+  color: var(--ink);
 }
 
 /* What can come back */
@@ -405,7 +438,7 @@
   padding-block: clamp(96px, 11vw, 210px) clamp(84px, 8vw, 150px);
   background:
     radial-gradient(90vw 60vh at 40% 22%, #37434742, #0000),
-    linear-gradient(#141b1d, #0d1213);
+    linear-gradient(#11181a, #0d1213);
 }
 .ending .scene-still {
   position: absolute;
@@ -415,6 +448,14 @@
 .ending .scene-still img {
   height: clamp(240px, 30vw, 560px);
   object-position: 50% 50%;
+}
+/* She waits above the end of the rail and watches what the visitor does. */
+.ending-manta {
+  position: absolute;
+  z-index: 1;
+  right: clamp(8px, 12vw, 280px);
+  top: clamp(4px, 1.4vw, 32px);
+  width: clamp(170px, 21vw, 440px);
 }
 .ending .wrap {
   position: relative;
@@ -495,6 +536,10 @@
   .steps li {
     min-height: 92px;
     padding-left: 90px;
+  }
+  /* The end of the rail reaches past the list. */
+  .steps + .band-note {
+    margin-top: 74px;
   }
   .steps[data-pictures="true"] {
     padding-top: 0;

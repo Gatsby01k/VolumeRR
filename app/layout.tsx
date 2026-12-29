@@ -100,7 +100,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
       className={[body, bodyRest, display, displayRest]
         .map((face) => face.variable)
         .join(" ")}

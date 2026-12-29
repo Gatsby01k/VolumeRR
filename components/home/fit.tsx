@@ -3,8 +3,9 @@
 import { useState } from "react";
 import {
   assess,
+  gates,
   licences,
-  papers,
+  papersInShort,
   trades,
   type Licence,
   type Trade,
@@ -43,7 +44,8 @@ function Question<T extends string>({
   );
 }
 
-/** Three questions, one straight answer, before anybody writes an email. */
+/** Three questions, one straight answer, before anybody writes an email.
+    Every answer opens a gate on a rail, and the rail shows which one holds. */
 export function Fit({
   preset = null,
   title = "Can we work together?",
@@ -55,9 +57,14 @@ export function Fit({
   const [place, setPlace] = useState<string | null>(null);
   const [licence, setLicence] = useState<Licence | null>(null);
   const country = countries.find((item) => item.id === place) ?? null;
-  const ready = trade && place && licence;
-  const fit = ready ? assess(trade, country, licence) : null;
-  const open = [trade, place, licence].filter((answer) => !answer).length;
+  const answers = [trade, place, licence];
+  const fit =
+    trade && place && licence ? assess(trade, country, licence) : null;
+  // How many gates the business has passed.
+  const at = fit
+    ? { country: 1, licence: 2, none: 3 }[fit.held ?? "none"]
+    : answers.findIndex((answer) => !answer);
+  const words = fit ?? gates[at];
   return (
     <section className="fit paper" id="fit" data-rail="fit">
       <div className="wrap fit-grid">
@@ -94,24 +101,41 @@ export function Fit({
             onChoose={setLicence}
           />
         </div>
-        <div
-          className="fit-answer"
-          data-rail="fit-answer"
-          data-verdict={fit?.verdict ?? "open"}
-          aria-live="polite"
-        >
-          {fit ? (
-            <div key={fit.title}>
-              <h3>{fit.title}</h3>
-              <p>{fit.text}</p>
-              {fit.verdict !== "no" && (
+        <div className="fit-side" data-rail="fit-side">
+          <div
+            className="fit-answer"
+            data-verdict={fit?.verdict ?? "open"}
+            aria-live="polite"
+          >
+            <div
+              className="gates"
+              style={{ "--at": at } as React.CSSProperties}
+              aria-hidden="true"
+            >
+              {gates.map((gate, i) => (
+                <i
+                  key={gate.name}
+                  style={{ "--n": i } as React.CSSProperties}
+                  data-gate={
+                    fit && i === at
+                      ? fit.verdict === "no"
+                        ? "refused"
+                        : "held"
+                      : answers[i]
+                        ? "open"
+                        : "shut"
+                  }
+                >
+                  <span>{gate.name}</span>
+                </i>
+              ))}
+              <b>You</b>
+            </div>
+            <div className="fit-words" key={words.title}>
+              <h3>{words.title}</h3>
+              <p>{words.text}</p>
+              {fit && fit.verdict !== "no" && (
                 <>
-                  <h4>Have this ready</h4>
-                  <ul>
-                    {papers.map((paper) => (
-                      <li key={paper}>{paper}</li>
-                    ))}
-                  </ul>
                   <ContextLink
                     cta={{
                       label: "Discuss your flow",
@@ -119,23 +143,23 @@ export function Fit({
                       marketIds: country ? [country.id] : [],
                     }}
                   />
+                  <h4>Have this ready</h4>
+                  <ul>
+                    {papersInShort.map((paper) => (
+                      <li key={paper}>{paper}</li>
+                    ))}
+                  </ul>
                 </>
               )}
             </div>
-          ) : (
-            <div className="fit-wait">
-              <span aria-hidden="true">{open}</span>
-              <p>
-                {open === 3
-                  ? "Answer three questions."
-                  : preset && open === 2
-                    ? "Answer two questions."
-                    : open === 1
-                      ? "One more."
-                      : "Two more."}
-              </p>
-            </div>
-          )}
+          </div>
+          {/* She waits below the card as long as it leaves her the room. */}
+          <i
+            className="fit-perch"
+            data-perch="-0.35"
+            hidden={!!fit}
+            aria-hidden="true"
+          />
         </div>
       </div>
     </section>

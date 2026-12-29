@@ -22,14 +22,6 @@ export const reactionDuration: Record<CompanionState, number> = {
   reduced_static: 0,
   hidden: 0,
 };
-export const revealTimeline = [
-  { at: 0, phase: "peek" },
-  { at: 120, phase: "turn" },
-  { at: 300, phase: "lift" },
-  { at: 520, phase: "settle" },
-  { at: 800, phase: "ready" },
-] as const;
-export type RevealPhase = (typeof revealTimeline)[number]["phase"];
 export function reactManta(
   current: MantaReaction,
   event: MantaEvent,

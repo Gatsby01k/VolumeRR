@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { CtaContext } from "@/contracts/content-model";
 import { stillAir, type StillName } from "@/lib/stills";
 import { SelectionMark } from "./icons";
-import { ContextLink } from "./providers";
+import { ContextLink, Manta } from "./providers";
 import { Still } from "./still";
 
 /** A rendered picture of the rail, from edge to edge of the page. */
@@ -278,6 +278,7 @@ export function Ending({
   return (
     <section className="ending dark">
       <WideStill name="end" lazy />
+      <Manta className="ending-manta" slot="ending" showcase />
       <div className="wrap">
         <h2 data-long={isLong(title)}>{title}</h2>
         {text && <p className="lead">{text}</p>}

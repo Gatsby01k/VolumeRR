@@ -64,16 +64,16 @@ export function Header() {
           <img
             className="on-dark"
             src="/brand/wordmark.webp"
-            width="208"
-            height="71"
+            width="196"
+            height="31"
             alt=""
             fetchPriority="high"
           />
           <img
             className="on-light"
-            src="/brand/wordmark-paper.webp"
-            width="208"
-            height="34"
+            src="/brand/wordmark-paper.svg"
+            width="196"
+            height="31"
             alt=""
             loading="lazy"
           />

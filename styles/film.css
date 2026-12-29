@@ -46,6 +46,7 @@
 }
 /* One window high, but never so low that Manta or the woman is cut off. */
 .film-place {
+  cursor: pointer;
   height: min(
     calc((100vw - 2 * var(--gutter)) * 0.5625),
     max(100svh - 84px, 600px)
@@ -108,6 +109,13 @@
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1;
+}
+/* Between the words the picture behind them can still be pressed. */
+.film-words {
+  pointer-events: none;
+}
+.film-words a {
+  pointer-events: auto;
 }
 .film-words > div {
   display: flex;

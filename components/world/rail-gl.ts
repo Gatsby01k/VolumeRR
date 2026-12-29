@@ -64,6 +64,7 @@ uniform vec4 u_skin[${RING}];
 uniform int u_first;
 uniform float u_step,u_head,u_tail,u_last;
 uniform vec4 u_flat;
+uniform vec2 u_pages;
 out vec3 v_at,v_normal,v_side,v_up;
 out vec4 v_skin;
 out float v_tone,v_front;
@@ -94,7 +95,9 @@ void main(){
   v_normal=normalize(b*out_.x+n*out_.y-t*slope*round_);
   v_side=b;v_up=n;
   v_skin=vec4(q.x,ring.x,s,d-cap);
-  if(u_flat.w>0.)at=at-u_flat.xyz*((at.z-u_flat.w+1000.)/u_flat.z);
+  // Its shadow falls on a deeper wall where the rail runs behind the text. The
+  // depth follows the slope between the layers, so the shadow never breaks.
+  if(u_flat.w>0.)at=at-u_flat.xyz*((at.z-mix(u_pages.x,u_pages.y,v_front))/u_flat.z);
   v_at=at;
   gl_Position=project(at);
 }`;
@@ -158,10 +161,10 @@ void main(){
   inside+=room(reflect(-v,n),.02)*fresnel(dot(n,v),.035)*.7*mix(.2,1.,ao);
   // Light runs along the bed in the direction of travel.
   float beat=fract((u_run.x-v_skin.z)/(u_width*11.));
-  float wave=smoothstep(.0,.03,beat)*exp(-beat*9.);
+  float wave=smoothstep(.0,.16,beat)*exp(-beat*7.);
   float pulse=u_run.y-v_skin.z;
-  pulse=u_run.z*step(0.,pulse)*exp(-pulse/(u_width*3.2));
-  inside+=(vec3(.62,.8,.18)*wave*groove*1.1+LIME*wave*.07+vec3(.75,.9,.35)*pulse*(.55+.8*groove))*ao;
+  float flash=smoothstep(0.,u_width*.7,pulse)*exp(-max(pulse,0.)/(u_width*2.1))*smoothstep(0.,.3,u_run.z);
+  inside+=(vec3(.62,.8,.18)*wave*groove*1.1+LIME*wave*.07+vec3(1.25,1.2,.62)*flash*(1.+.8*groove))*mix(ao,1.,min(flash,1.)*.7);
   vec3 outside=satin(COAL,n,v,.4,1.,0.);
   vec3 tip=satin(RED,n,v,.22,1.,.06);
   vec3 c=mix(outside,inside,lime);
@@ -207,7 +210,13 @@ export type RailFrame = {
   /** The shadow gives way where the rail changes its layer. */
   fade?: boolean;
 };
-export type Flat = { light: [number, number, number]; page: number };
+export type Flat = {
+  light: [number, number, number];
+  /** Height of the wall the shadow falls on. */
+  page: number;
+  /** For the rail: that height behind the text, and in front of it. */
+  pages?: [number, number];
+};
 
 export const flatten = (flat?: Flat): [number, number, number, number] =>
   flat ? [...flat.light, flat.page + 1000] : [0, 0, 1, 0];
@@ -277,8 +286,11 @@ export function createRails(gl: GL) {
       p.set("u_head", frame.head);
       p.set("u_tail", frame.tail);
       p.set("u_flat", ...flatten(frame.flat));
-      if (frame.flat) p.set("u_fade", frame.fade ? 1 : 0);
-      else {
+      if (frame.flat) {
+        const { page, pages = [page, page] } = frame.flat;
+        p.set("u_pages", ...pages);
+        p.set("u_fade", frame.fade ? 1 : 0);
+      } else {
         p.set("u_width", path.normal[3]);
         p.set("u_over", frame.front ? 1 : 0);
         p.vec("u_load", 2, frame.loads ?? NO_LOADS);

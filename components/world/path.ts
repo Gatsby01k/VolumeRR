@@ -15,6 +15,8 @@ export type Knot = {
   tone?: number;
   /** Marks this knot; its distance is returned as `park`. */
   park?: boolean;
+  /** Its distance is added to `holds`. */
+  hold?: boolean;
 };
 
 export type RailPath = {
@@ -23,6 +25,8 @@ export type RailPath = {
   length: number;
   /** Distance of the marked knot from the start, or 0. */
   park: number;
+  /** Distances at which a payment waits in sight below the phone. */
+  holds: number[];
   /** Per sample: x, y, z (page space), brightness of the page below. */
   point: Float32Array;
   /** Per sample: normal of the bed, width. */
@@ -101,9 +105,11 @@ export function layRail(knots: Knot[], step = 9): RailPath {
     run("width"),
   ];
   const dense: number[][] = [];
+  const held: number[] = [];
   let marked = 0;
   for (let i = 0; i < knots.length - 1; i++) {
     if (knots[i].park) marked = dense.length;
+    if (knots[i].hold) held.push(dense.length);
     const a = knots[i],
       b = knots[i + 1];
     const pieces = Math.max(
@@ -181,7 +187,15 @@ export function layRail(knots: Knot[], step = 9): RailPath {
       i * 4,
     );
   }
-  return { count, length, park: along[marked], point, normal, tangent };
+  return {
+    count,
+    length,
+    park: along[marked],
+    holds: held.map((i) => along[i]),
+    point,
+    normal,
+    tangent,
+  };
 }
 
 /**
@@ -243,6 +257,28 @@ export function deepest(path: RailPath) {
     reach[i] = low;
   }
   return reach;
+}
+
+/** Distance along the rail at which it comes closest to a spot on the page. */
+export function closestTo(path: RailPath, x: number, y: number) {
+  let best = 0,
+    far = Infinity;
+  for (let i = 0; i < path.count; i++) {
+    const d = Math.hypot(path.point[i * 4] - x, path.point[i * 4 + 1] - y);
+    if (d < far) {
+      far = d;
+      best = i;
+    }
+  }
+  return (best / (path.count - 1)) * path.length;
+}
+
+/** Distance at which the rail first comes up in front of the text, or 0. */
+export function firstFront(path: RailPath) {
+  for (let i = 0; i < path.count; i++)
+    if (path.tangent[i * 4 + 3] > 0.5)
+      return (i / (path.count - 1)) * path.length;
+  return 0;
 }
 
 /** Distance along the rail at which it first gets down to `y`. */

@@ -15,7 +15,13 @@
   max-width: none;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.7s;
+  transition: opacity 0.3s;
+}
+/* What travels with the window is no landmark: a browser that remembered the
+   place by it brought the reader back to the top after a reload. */
+:is(.world-back, .world-front),
+.phone {
+  overflow-anchor: none;
 }
 .world-back {
   z-index: 1;
@@ -93,6 +99,36 @@
   line-height: 1.4;
   text-align: center;
   backface-visibility: hidden;
+}
+/* It comes up with the drawing. If that takes too long, it shows without. */
+@media (scripting: enabled) {
+  .world:not([data-world]) .phone {
+    visibility: hidden;
+    animation: phone-late 0.01s forwards;
+    /* A wait for the drawing, not a pause for show: it stays without motion. */
+    animation-delay: 5s !important;
+  }
+}
+@keyframes phone-late {
+  to {
+    visibility: visible;
+  }
+}
+/* The request lights up once the phone stands. */
+.world[data-world="live"] .phone > :not(.phone-bar) {
+  animation: phone-lit 0.55s var(--settle) 0.72s backwards;
+}
+.world[data-world="live"] .phone > .phone-body {
+  animation-delay: 0.82s;
+}
+.world[data-world="live"] .phone > .phone-keys {
+  animation-delay: 0.94s;
+}
+@keyframes phone-lit {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
 }
 .world:not([data-world="live"]) .phone {
   overflow: visible;
@@ -234,7 +270,7 @@
     transform: scale(0.4);
   }
 }
-.phone-keys button {
+.phone-keys :is(button, a) {
   min-height: 50px;
   width: 100%;
   border-radius: 99px;
@@ -243,7 +279,7 @@
   background: #ffffff14;
   transition: background-color 0.15s;
 }
-.phone-keys button:hover:not(:disabled) {
+.phone-keys :is(button, a):hover:not(:disabled) {
   background: #ffffff26;
 }
 .phone-keys .phone-go {
@@ -258,6 +294,43 @@
 }
 .phone-keys .phone-go:hover:not(:disabled) {
   background: var(--lime-hover);
+}
+.phone-follow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-decoration: none;
+}
+.phone-follow svg {
+  width: 21px;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: phone-down 0.75s ease-in-out infinite alternate;
+}
+@keyframes phone-down {
+  from {
+    translate: 0 -2.5px;
+  }
+  to {
+    translate: 0 2.5px;
+  }
+}
+.phone-keys .phone-again {
+  margin-top: 8px;
+}
+/* Beside the merchant's system there is nothing left to follow. */
+.phone[data-at="1"] .phone-follow {
+  display: none;
+}
+.phone[data-at="1"] .phone-again {
+  min-height: 58px;
+  margin-top: 0;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 800;
 }
 .phone-keys > div {
   display: grid;

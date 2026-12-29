@@ -72,6 +72,20 @@
     1
   );
 
+  /* Runs into something that does not give way. */
+  --bump: linear(
+    0,
+    0.02 4%,
+    0.2 14%,
+    0.62 28%,
+    1 40%,
+    0.945 49%,
+    0.985 60%,
+    1 70%,
+    0.992 80%,
+    1
+  );
+
   --text-small: clamp(14px, 0.94rem, 16px);
   --text-body: clamp(16.5px, 0.55vw + 12px, 20px);
   --text-lead: clamp(18.5px, 0.95vw + 11px, 29px);

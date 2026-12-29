@@ -25,16 +25,15 @@ import {
 import { countries, products } from "@/lib/registry";
 import Link from "next/link";
 import { Chevron, Close, SelectionMark } from "./icons";
-import { MantaSprite, BriefImpulse, type MantaSlot } from "./manta-sprite";
+import { BriefImpulse } from "./brief-impulse";
+import { LiveManta, type MantaSlot } from "./live-manta";
 import {
   effectiveMantaState,
   idleManta,
   reactManta,
   reactionDuration,
-  revealTimeline,
   type MantaEvent,
   type MantaReaction,
-  type RevealPhase,
 } from "@/lib/domain/companion";
 
 type Context = {
@@ -57,11 +56,6 @@ type Context = {
   signalCompanion: (event: MantaEvent) => void;
   confirmReceipt: (receipt: EnquiryReceipt) => void;
   reducedMotion: boolean;
-  revealPhase: RevealPhase;
-  revealStartedAt: number;
-  revealConsumed: boolean;
-  beginReveal: () => number | null;
-  endReveal: (skipFuture?: boolean) => void;
   openPreferences: (type: "cookies" | "motion") => void;
 };
 const Brief = createContext<Context | null>(null);
@@ -77,10 +71,6 @@ export function Providers({ children }: { children: ReactNode }) {
   const [notice, setNotice] = useState("");
   const [companionReaction, setCompanionReaction] =
     useState<MantaReaction>(idleManta);
-  const [reveal, setReveal] = useState<{
-    phase: RevealPhase;
-    startedAt: number;
-  }>({ phase: "ready", startedAt: 0 });
   const [systemReduced, setSystemReduced] = useState(false);
   const [mantaVisible, setManta] = useState(true);
   const [motion, setMotionState] = useState("system");
@@ -92,13 +82,10 @@ export function Providers({ children }: { children: ReactNode }) {
   const path = usePathname();
   const eventTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const revealed = useRef(false);
-  const [revealConsumed, setRevealConsumed] = useState(false);
   const previousBrief = useRef<BriefContext | null>(null);
   const observedBrief = useRef(false);
   const confirmedReceipt = useRef<string | null>(null);
   const reducedMotion = motion === "reduced" || systemReduced;
-  const revealing = reveal.phase !== "ready";
   const companionState = effectiveMantaState(
     companionReaction.state,
     mantaVisible,
@@ -106,13 +93,6 @@ export function Providers({ children }: { children: ReactNode }) {
   );
   const signalCompanion = useCallback((event: MantaEvent) => {
     if (document.visibilityState !== "visible") return;
-    if (event.type !== "reset") {
-      revealed.current = true;
-      setRevealConsumed(true);
-      setReveal((current) =>
-        current.phase === "ready" ? current : { ...current, phase: "ready" },
-      );
-    }
     setCompanionReaction((current) => reactManta(current, event));
   }, []);
   const confirmReceipt = useCallback(
@@ -128,24 +108,6 @@ export function Providers({ children }: { children: ReactNode }) {
     },
     [signalCompanion],
   );
-  const endReveal = useCallback((skipFuture = false) => {
-    if (skipFuture) {
-      revealed.current = true;
-      setRevealConsumed(true);
-    }
-    setReveal((current) =>
-      current.phase === "ready" ? current : { ...current, phase: "ready" },
-    );
-  }, []);
-  const beginReveal = useCallback(() => {
-    if (revealed.current || reducedMotion || !mantaVisible) return null;
-    revealed.current = true;
-    setRevealConsumed(true);
-    const startedAt = performance.now();
-    setReveal({ phase: "peek", startedAt });
-    return startedAt;
-  }, [reducedMotion, mantaVisible]);
-
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const change = () => setSystemReduced(media.matches);
@@ -153,32 +115,6 @@ export function Providers({ children }: { children: ReactNode }) {
     media.addEventListener("change", change);
     return () => media.removeEventListener("change", change);
   }, []);
-  useEffect(() => {
-    if (!revealing) return;
-    if (reducedMotion || !mantaVisible) {
-      endReveal();
-      return;
-    }
-    const elapsed = performance.now() - reveal.startedAt;
-    if (elapsed >= 800) {
-      endReveal();
-      return;
-    }
-    const timers = revealTimeline
-      .filter((mark) => mark.at > elapsed)
-      .map((mark) =>
-        setTimeout(
-          () =>
-            setReveal((current) =>
-              current.phase === "ready"
-                ? current
-                : { ...current, phase: mark.phase },
-            ),
-          mark.at - elapsed,
-        ),
-      );
-    return () => timers.forEach(clearTimeout);
-  }, [reveal.startedAt, revealing, reducedMotion, mantaVisible, endReveal]);
   useEffect(() => {
     const duration = reactionDuration[companionReaction.state];
     if (!duration) return;
@@ -210,22 +146,19 @@ export function Providers({ children }: { children: ReactNode }) {
       signalCompanion({ type: "brief_updated" });
   }, [brief, ready, signalCompanion]);
   useEffect(() => {
-    endReveal();
     if (path !== "/contact/confirmation")
       setCompanionReaction((current) =>
         current.state === "ready" ? current : { ...current, state: "ready" },
       );
-  }, [path, endReveal]);
+  }, [path]);
   useEffect(() => {
     const visibility = () => {
-      if (document.visibilityState !== "visible") {
-        endReveal();
+      if (document.visibilityState !== "visible")
         setCompanionReaction((current) => ({ ...current, state: "ready" }));
-      }
     };
     document.addEventListener("visibilitychange", visibility);
     return () => document.removeEventListener("visibilitychange", visibility);
-  }, [endReveal]);
+  }, []);
 
   const announce = useCallback(
     (text: string, state?: CompanionState) => {
@@ -364,11 +297,6 @@ export function Providers({ children }: { children: ReactNode }) {
         signalCompanion,
         confirmReceipt,
         reducedMotion,
-        revealPhase: reveal.phase,
-        revealStartedAt: reveal.startedAt,
-        revealConsumed,
-        beginReveal,
-        endReveal,
         openPreferences: setPreferences,
       }}
     >
@@ -542,7 +470,9 @@ function BriefRail() {
             </button>
           </div>
         )}
+        {/* On the home page she already lives in the world. */}
         {mantaVisible &&
+          path !== "/" &&
           !path.startsWith("/legal") &&
           !path.startsWith("/developers/") &&
           path !== "/support" && <Manta className="rail-manta" slot="rail" />}
@@ -562,16 +492,15 @@ function BriefRail() {
   );
 }
 
+/** Manta outside the home page. With `showcase` the brief's bar makes way. */
 export function Manta({
   className = "",
   showcase = false,
-  slot = "hero",
-  lazy = false,
+  slot,
 }: {
   className?: string;
   showcase?: boolean;
-  slot?: MantaSlot;
-  lazy?: boolean;
+  slot: MantaSlot;
 }) {
   const {
     mantaVisible,
@@ -579,27 +508,16 @@ export function Manta({
     companionReaction,
     setShowcase,
     reducedMotion,
-    revealPhase,
-    revealStartedAt,
-    revealConsumed,
-    beginReveal,
-    endReveal,
   } = useBrief();
   if (!mantaVisible) return null;
   return (
-    <MantaSprite
+    <LiveManta
       className={className}
       state={companionState}
       sequence={companionReaction.sequence}
       slot={slot}
-      lazy={lazy}
       reduced={reducedMotion}
-      phase={revealPhase}
-      revealStartedAt={revealStartedAt}
-      revealConsumed={revealConsumed}
       onPresence={showcase ? setShowcase : undefined}
-      onReveal={slot === "hero" ? beginReveal : undefined}
-      onUnavailable={endReveal}
       countryId={companionReaction.countryId}
     />
   );

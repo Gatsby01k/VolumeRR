@@ -37,10 +37,13 @@ export const REST: MantaPose = {
   smile: 1,
 };
 
-const SPAN = 76; // sections from tip to tip
-const RING = 46; // points around one section
-const TAIL = 34;
-const TAIL_RING = 14;
+const SPAN = 100; // sections from tip to tip
+const RING = 60; // points around one section
+const TAIL = 44;
+const TAIL_RING = 20;
+/** Where the red end of the tail begins; it takes the last sections. */
+const BULB = 0.84,
+  BULB_STEPS = 18;
 const HALF_SPAN = 1.62;
 /** Sections sit closer together towards the tips, where the outline turns. */
 const spread = (k: number) => 1 - Math.pow(1 - k, 1.75);
@@ -70,6 +73,15 @@ export function bodyIndices() {
   return new Uint16Array(out);
 }
 
+/** Length along the tail: round ends need their sections close together. */
+const along = (i: number) => {
+  const thin = TAIL - BULB_STEPS;
+  return i <= thin
+    ? (BULB * i) / thin
+    : 1 -
+        ((1 - BULB) / 2) * (1 + Math.cos((Math.PI * (i - thin)) / BULB_STEPS));
+};
+
 /** Outline of a section: x runs 0 (front edge) … 1 (back edge). */
 const wing = (x: number) => 1.92 * Math.sqrt(x) * Math.pow(1 - x, 0.92);
 
@@ -84,6 +96,8 @@ for (let j = 0; j < RING; j++) {
 }
 
 type Vec = [number, number, number];
+
+export type MantaBody = ReturnType<typeof createBody>;
 
 export function createBody() {
   const data = new Float32Array(BODY_VERTICES * STRIDE);
@@ -196,7 +210,8 @@ export function createBody() {
     let yaw = 180,
       pitch = -6;
     for (let i = 0; i <= TAIL; i++) {
-      const s = i / TAIL;
+      const s = along(i),
+        ds = along(Math.min(TAIL, i + 1)) - s;
       const cy = Math.cos(yaw * RAD),
         sy = Math.sin(yaw * RAD),
         cp = Math.cos(pitch * RAD),
@@ -205,7 +220,7 @@ export function createBody() {
       const a: Vec = [cy, 0, -sy];
       const b: Vec = [-sy * sp, cp, -cy * sp];
       const bulb =
-        s > 0.84
+        s > BULB
           ? Math.sqrt(Math.max(0, 1 - Math.pow((s - 0.92) / 0.08, 2)))
           : 0;
       const r = Math.max(
@@ -226,12 +241,12 @@ export function createBody() {
         data[at + 9] = 0;
         q++;
       }
-      const step = 1.34 / TAIL;
+      const step = 1.34 * ds;
       x += d[0] * step;
       y += d[1] * step;
       z += d[2] * step;
-      yaw += (pose.tailSide / TAIL) * (0.5 + s);
-      pitch -= (pose.tailDrop / TAIL) * (0.35 + 1.3 * s);
+      yaw += pose.tailSide * ds * (0.5 + s);
+      pitch -= pose.tailDrop * ds * (0.35 + 1.3 * s);
     }
   }
 

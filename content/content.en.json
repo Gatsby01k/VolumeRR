@@ -71,12 +71,18 @@
       "companyError": "Enter the name of your company or project.",
       "emailError": "Enter an email address we can write to.",
       "marketError": "Choose a country, name another one, or tick “Not sure yet”.",
+      "marketErrorClosed": "Choose a country, or tick “Not sure yet”.",
       "flowError": "Choose at least one, or tick “Not sure yet”.",
       "privacyError": "Read the Privacy Notice and tick the box.",
       "websiteError": "Start the address with https:// or http://.",
       "volumeError": "Enter an amount of zero or more.",
       "partnerTypeError": "Choose what kind of partnership it is.",
-      "unknownChoiceError": "Please choose this again."
+      "unknownChoiceError": "Please choose this again.",
+      "closedLead": "Put your payment brief together and take it with you. Nothing is sent yet: messages open when the legal texts of this site are approved.",
+      "closedReady": "Your brief is ready.",
+      "closedTitle": "Nothing has been sent.",
+      "closedBody": "Print the sheet or save it as a PDF, and bring it to our first conversation. Your choices stay here until you close this tab.",
+      "closedKept": "Your choices stay in this tab. Nothing is sent, and we ask for nothing about you."
     },
     "companion": {
       "hide": "Hide Manta",

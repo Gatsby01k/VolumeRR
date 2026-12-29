@@ -34,6 +34,11 @@
 .site-header[data-hidden="true"]:not(:focus-within) {
   transform: translateY(-101%);
 }
+/* Its shadow reaches further down than the bar itself. */
+.site-header[data-hidden="true"]:not(:focus-within)::before {
+  opacity: 0;
+  transition-delay: 0.2s;
+}
 .header-inner > * {
   pointer-events: auto;
 }
@@ -60,9 +65,10 @@ body:has(#main > :is(.paper, .lime):nth-child(1 of :not(template)))
 .wordmark {
   display: block;
   flex: none;
+  padding-block: 12px;
 }
 .wordmark img {
-  width: clamp(150px, 11.6vw, 208px);
+  width: clamp(142px, 10.8vw, 196px);
   height: auto;
 }
 body:has(#main > .lime:nth-child(1 of :not(template))) .on-light {
@@ -288,9 +294,13 @@ html:not([data-js]) .nav-toggle {
   --gloss: #46565b;
   width: 100%;
 }
-@media (max-width: 1099px) {
+/* Up to here the whole navigation does not fit on one line. */
+@media (max-width: 1179px) {
   :root {
     --header: 76px;
+  }
+  .site-header::before {
+    inset: 8px max(6px, calc(var(--gutter) - 22px));
   }
   .desktop-nav,
   .site-header .header-cta {
@@ -440,18 +450,26 @@ html:not([data-js]) .nav-toggle {
   position: relative;
   display: block;
   margin: clamp(20px, 2.4vw, 48px) auto 0;
-  padding-inline: clamp(8px, 0.9vw, 20px);
+  padding: 0 clamp(8px, 0.9vw, 20px) clamp(8px, 1vw, 22px);
   max-width: 2400px;
   overflow: clip;
 }
 .wide-wordmark img {
   width: 100%;
   height: auto;
-  margin-bottom: -2.6%;
 }
+/* The glint. Its mask is a picture too, and it is fetched only near the end of
+   the page, as the picture itself. */
 .wide-wordmark i {
   position: absolute;
   inset: 0 clamp(8px, 0.9vw, 20px);
+  content-visibility: auto;
+  mix-blend-mode: overlay;
+}
+.wide-wordmark i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
     100deg,
     #fff0 calc(var(--glint) - 16%),
@@ -459,7 +477,6 @@ html:not([data-js]) .nav-toggle {
     #ffffff66 calc(var(--glint) + 2%),
     #fff0 calc(var(--glint) + 15%)
   );
-  mix-blend-mode: overlay;
   -webkit-mask: url("/brand/wordmark-wide.webp") 0 0 / 100% auto no-repeat;
   mask: url("/brand/wordmark-wide.webp") 0 0 / 100% auto no-repeat;
 }
@@ -549,9 +566,9 @@ body.has-brief .site-footer {
 }
 .brief-rail .rail-manta {
   position: absolute;
-  top: -75px;
-  right: 70px;
-  width: 84px;
+  top: -76px;
+  right: 40px;
+  width: 150px;
 }
 .toast {
   position: fixed;
@@ -656,9 +673,9 @@ body.has-brief .site-footer {
     display: none;
   }
   .brief-rail .rail-manta {
-    right: 14px;
-    top: -60px;
-    width: 68px;
+    right: 0;
+    top: -64px;
+    width: 122px;
   }
   .rail-title {
     flex: 0 1 auto;

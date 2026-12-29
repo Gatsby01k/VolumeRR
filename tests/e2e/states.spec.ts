@@ -11,6 +11,9 @@ const filled = async (page: Page) => {
   await press("Continue")(page);
   await pick(page, "Payouts");
   await press("Continue")(page);
+  // Only an open form asks who we answer.
+  await expect(page.locator("#company, .review-details")).toBeVisible();
+  if (!(await page.locator("#company").isVisible())) return;
   await page.locator("#company").fill("Example Company");
   await page.locator("#email").fill("person@example.com");
   await press("Continue")(page);

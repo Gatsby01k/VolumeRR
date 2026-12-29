@@ -35,6 +35,24 @@ export function PageTurn({ children }: { children: ReactNode }) {
     // Named by hand, the picture of the whole screen is one React leaves alone.
     document.documentElement.style.viewTransitionName = "root";
   }, []);
+  // Only a link to a place on the same page glides there. If the page did so
+  // always, Back would run through everything above the reader's place.
+  useEffect(() => {
+    const { dataset } = document.documentElement;
+    let timer = 0;
+    const press = ({ target }: MouseEvent) => {
+      const link = target instanceof Element && target.closest("a");
+      if (!link || !link.hash || link.pathname !== location.pathname) return;
+      dataset.glide = "";
+      clearTimeout(timer);
+      timer = window.setTimeout(() => delete dataset.glide, 1000);
+    };
+    addEventListener("click", press, true);
+    return () => {
+      removeEventListener("click", press, true);
+      clearTimeout(timer);
+    };
+  }, []);
   // The browser takes a picture of the screen before and after the change. The
   // cue is only what React needs to see leaving to ask for them.
   return (

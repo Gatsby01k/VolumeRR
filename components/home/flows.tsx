@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Still } from "../still";
+import { OwnMessage } from "./own-message";
 
 const cards = [
   {
@@ -54,23 +55,9 @@ export function FlowCards({ code = true }: { code?: boolean }) {
           href="/developers"
           data-rail="flow-code"
         >
-          <pre aria-hidden="true">
-            <code>
-              {"{\n  "}
-              <b>&quot;reference&quot;</b>
-              {`: "order_4821",\n  `}
-              <b>&quot;status&quot;</b>
-              {": "}
-              <mark>&quot;unknown&quot;</mark>
-              {",\n  "}
-              <b>&quot;held&quot;</b>
-              {`: "150.00",\n  `}
-              <b>&quot;currency&quot;</b>
-              {`: "GHS",\n  `}
-              <b>&quot;send_again&quot;</b>
-              {": false\n}"}
-            </code>
-          </pre>
+          <div aria-hidden="true">
+            <OwnMessage />
+          </div>
           <h3 className="flow-title">For developers</h3>
           <p>
             One reference, honest statuses, signed notifications. The format

@@ -380,28 +380,35 @@ def country(name):
     return build
 
 # ---------- scenes ----------
+def box(size, at, turn_, corner=.62):
+    """Our own part of the way: rails run in through one side and out through the other."""
+    slab(size, at, METAL, corner, turn_, .26)
+    ring((at[0], at[1], at[2] + size[2] / 2 + .01), (0, 0, 1), .62, .1, LIME)
+
 def payins():
     camera((1.2, -14.5, 12.2), (.35, -.75, .6), 58, 1.36, 1.06)
-    main = Path([(-.9, 0, .72, 0, 3.7), (.25, .02, .6, 0, 3.2), (1.7, .06, .5, 0, 1.9), (3.4, .1, .5, 4, 1.62), (5.4, .5, .72, 8, 1.62), *([(*aim(1.0, .235, 1.2), 4, 1.62), (*aim(1.3, .15, 1.6), 4, 1.62)] if WIDE else [(8.6, 1.7, 1.3, 4, 1.62)])])
-    rail(main); parcel(main, 5.1); parcel(main, 8.6)
+    main = Path([(-.6, 0, .62, 0, 1.62), (1.7, .06, .62, 0, 1.62), (3.4, .1, .6, 4, 1.62), (5.4, .5, .72, 8, 1.62), *([(*aim(1.0, .235, 1.2), 4, 1.62), (*aim(1.3, .15, 1.6), 4, 1.62)] if WIDE else [(8.6, 1.7, 1.3, 4, 1.62)])])
+    rail(main); parcel(main, 4.1); parcel(main, 7.8); gates_ = (-1.98, -.66, .66, 1.98)
+    box((2.5, 5.7, 1.5), (0, 0, .78), 0)
     for i, (y, z, r, far) in enumerate([(-2.9, 1.0, -14, 1.0), (-1.05, 1.5, -5, 1.4), (1.15, 1.9, 6, 1.9), (3.3, 2.4, 16, 2.6)]):
         # In a wide picture every branch leaves by the left side, none by the top.
         off = [(*aim(-.3, .84 - i * .24, .9), 0, .86), (*aim(0, .79 - i * .205, .9), 0, .86), (*aim(.2, .70 - i * .165, 1.0), r * .5, .86)] if WIDE else [(-9.6, y * 1.7, z + far, r, .86), (-6.4, y * 1.35, z + far * .5, r, .86)]
-        q = Path([*off, (-3.6, y * (.72 if WIDE else .92), 1.3 if WIDE else z + .1, r * .7, .86), (-1.6, y * .43, 1.12, r * .3, .86), (-.1, y * .305, .86 + .04 * abs(y), 0, .86)])
-        rail(q); parcel(q, q.length - 3.6 - (i * 2.13) % 4.6)
+        q = Path([*off, (-3.6, y * (.86 if WIDE else .92), .9 if WIDE else z * .7 + .2, r * .7, .86), (-1.9, gates_[i], .64, 0, .86), (-.6, gates_[i], .62, 0, .86)])
+        rail(q); parcel(q, q.length - 3.4 - (i * 2.13) % 4.6)
     studio((0, 0, .6), 10)
 
 def payouts():
     camera((.6, -13.6, 12.6), (.1, -1.1, .4), 58, 1.0)
-    main = Path([*([(*aim(-.3, .2, 1.6), 0, 1.62), (*aim(0, .245, 1.6), 0, 1.62), (*aim(.26, .30, 1.6), 0, 1.62)] if WIDE else [(-7.4, 3.4, 3.1, 8, 1.62), (-4.6, 2.5, 2.2, 4, 1.62)]), (-2.5, 1.5, 1.55, 0, 1.7), (-1.0, .75, 1.2, 0, 2.7), (-.1, .3, 1.05, 0, 3.3)])
-    rail(main); parcel(main, main.length - 4.6)
-    ahead = np.array([.89, -.455, 0]); side = np.array([.455, .89, 0]); base = np.array([-.55, .52, .98])
-    for i, (off, turn_, r) in enumerate([(-1.02, -1.9, 12), (0, .35, 0), (1.02, 2.7, -12)]):
-        ks = []
-        for d, k in ((0, 1), (1.4, 1.1), (3.4, 1.7), *(() if WIDE else ((6.0, 2.7), (9.4, 4.2)))):
-            p = base + ahead * d + side * (off * min(k, 1.7) + turn_ * (k - 1) * .82); ks.append((p[0], p[1], max(.42, .98 - d * .07), r * min(1, d / 4), .9))
-        if WIDE: ks += [(*aim(x, (.80, .5, .22)[i] + (x - 1) * (.42, .09, -.24)[i], .45), 0, .9) for x in (.84, 1.0, 1.3)]
-        q = Path(ks); rail(q); parcel(q, 2.7 + (i * 1.57) % 3)
+    way = -.42 if WIDE else -.47; c, d = math.cos(way), math.sin(way); ahead = np.array([c, d, 0]); side = np.array([-d, c, 0]); base = np.array([-.55, .52, 0])
+    def at(x, y, z): return tuple(base + ahead * x + side * y + np.array([0, 0, z]))
+    main = Path([*([(*aim(-.3, .2, 1.6), 0, 1.62), (*aim(0, .245, 1.6), 0, 1.62), (*aim(.26, .30, 1.6), 0, 1.62)] if WIDE else [(-7.4, 3.4, 3.1, 8, 1.62), (-4.6, 2.5, 2.0, 4, 1.62)]), (*at(-2.5, 0, .8), 0, 1.62), (*at(0, 0, .62), 0, 1.62)])
+    rail(main); parcel(main, main.length - 4.2); gates_ = (-1.32, 0, 1.32)
+    box((2.5, 4.4, 1.5), at(0, 0, .78), way)
+    for i, (off, turn_, r) in enumerate([(-1.32, -1.9, 12), (0, .35, 0), (1.32, 2.7, -12)]):
+        ks = [(*at(.4, off, .62), 0, .9), (*at(1.5, off, .62), 0, .9)]
+        for x, k in ((3.6, 1.7), *(() if WIDE else ((6.2, 2.7), (9.6, 4.2)))): ks.append((*at(x, off * min(k, 1.7) + turn_ * (k - 1) * .82, .5), r, .9))
+        if WIDE: ks += [(*aim(x, (.80, .5, .22)[i] + (x - 1) * (.42, .09, -.24)[i], .45), 0, .9) for x in (.86, 1.0, 1.3)]
+        q = Path(ks); rail(q); parcel(q, 3.0 + (i * 1.57) % 3)
     studio((0, 0, .6), 10)
 
 def settlement():
@@ -520,11 +527,18 @@ def digital():
     studio((0, 0, .8), 10)
 
 def handset():
-    q = Path([(.1, .2, .42, 0, 1.15), (1.6, -.15, .62, 0, 1.15), (3.4, .4, 1.15, -8, 1.15), (5.4, .2, 1.3, 0, 1.15), (9, -1.6, 1.1, 0, 1.15), *([(16, -3.4, 1.0, 0, 1.15)] if WIDE else [])])
-    slab((3.5, 6.9, .42), (-1.3, 0, .24), METAL, .62, .16, .1); slab((3.22, 6.62, .04), (-1.3, 0, .46), INK, .5, .16, .015)
-    slab((2.3, .62, .06), (-1.3 + .42, -2.5, .49), LIME, .3, .16, .02); t = write("150", .82, PAPER, .01); t.location = (-1.36, 2.0, .5); t.rotation_euler = (0, 0, .16)
-    slab((1.9, 1.45, .05), (.0, .2, .475), LIME, .3, 0, .02); rail(q); parcel(q, 2.7); parcel(q, 6.0)
-    studio((0, 0, .5), 9); view((1.4, -11.0, 11.4), (.7, -.1, .4), 60, wide=.92)
+    # The phone hangs over the rail, as on the home page: the payment comes out from under it.
+    from mathutils import Matrix
+    q = Path([(-3.4, 1.6, .5, 0, 1.2), (-1.4, .75, .5, 0, 1.2), (1.2, .1, .55, 0, 1.2), (3.4, .3, .95, -6, 1.2), (5.6, .15, 1.15, 0, 1.2), (9, -1.6, 1.05, 0, 1.2), *([(16, -3.4, 1.0, 0, 1.2)] if WIDE else [])]); rail(q, start=1.2)
+    parts = [slab((3.5, 6.9, .42), (0, 0, 0), METAL, .62, 0, .1), slab((3.22, 6.62, .04), (0, 0, .22), INK, .5, 0, .015)]
+    t = write("150", .92, PAPER, .01); t.location = (0, .95, .26); parts.append(t)
+    parts += [slab((2.5, .7, .06), (0, -2.35, .25), LIME, .34, 0, .02), slab((1.18, .5, .05), (-.66, -1.45 - 1.62, .25), COAL, .24, 0, .015), slab((1.18, .5, .05), (.66, -1.45 - 1.62, .25), COAL, .24, 0, .015)]
+    parts[3].location.y = -2.05; parts[4].location.y = parts[5].location.y = -2.82
+    place = Matrix.Translation((-1.15, .1, 1.75)) @ Matrix.Rotation(.16, 4, "Z") @ Matrix.Rotation(-.1, 4, "Y") @ Matrix.Rotation(.06, 4, "X")
+    bpy.context.view_layer.update()
+    for o in parts: o.matrix_world = place @ o.matrix_world
+    parcel(q, 6.1); parcel(q, 9.4)
+    studio((0, 0, .5), 9); view((1.4, -11.0, 11.4), (.7, -.1, .9), 60, wide=.92)
 
 def end():
     """The rail comes in from the left and ends in its red tip."""

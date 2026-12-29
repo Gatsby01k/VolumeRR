@@ -74,6 +74,35 @@ test("the film is fetched only when somebody opens it, plays, and gives the page
   expect((await time(page)).paused).toBe(true);
 });
 
+test("a press on the picture opens the film as well, and the button gets the keyboard back", async ({
+  page,
+}) => {
+  await needsFilm(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const picture = page.locator(".film-place");
+  await picture.scrollIntoViewIfNeeded();
+  const box = (await picture.boundingBox())!;
+  const at = { x: box.x + box.width * 0.75, y: box.y + box.height * 0.3 };
+  await page.mouse.click(at.x, at.y);
+  await expect(player(page)).toBeVisible();
+  // It grows out of the spot that was pressed.
+  const from = await page.locator(".cinema").evaluate((sheet: HTMLElement) =>
+    sheet.style
+      .getPropertyValue("--from")
+      .match(/\d+(?=px)/g)!
+      .map(Number),
+  );
+  expect(Math.abs(from[3] - at.x)).toBeLessThan(2);
+  expect(Math.abs(from[0] - at.y)).toBeLessThan(2);
+  await expect
+    .poll(async () => (await time(page)).at, { timeout: 20000 })
+    .toBeGreaterThan(0.2);
+  await page.keyboard.press("Escape");
+  await expect(player(page)).toBeHidden();
+  await expect(start(page)).toBeFocused();
+});
+
 test("the end offers a way on, and the film starts again from there", async ({
   page,
 }) => {

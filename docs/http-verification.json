@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:3019",
-  "checkedAt": "2026-12-29T00:23:09.139Z",
+  "base": "http://127.0.0.1:3042",
+  "checkedAt": "2026-12-29T06:05:40.676Z",
   "results": [
     {
       "path": "/",
@@ -321,13 +321,13 @@
       "ok": true
     },
     {
-      "path": "/brand/manta-ready-v3.webp",
+      "path": "/brand/manta-live.webp",
       "status": 200,
       "h1": 0,
       "ok": true
     },
     {
-      "path": "/brand/wordmark-paper.webp",
+      "path": "/brand/wordmark-paper.svg",
       "status": 200,
       "h1": 0,
       "ok": true

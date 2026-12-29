@@ -1,7 +1,12 @@
 // Draws Manta: the body, the eyes, the brows and the smile, in the light of
 // the same studio as the rail.
 import { createProgram, type GL } from "../gl/core";
-import { bodyIndices, createBody, STRIDE, type MantaPose } from "./manta-body";
+import {
+  bodyIndices,
+  STRIDE,
+  type MantaBody,
+  type MantaPose,
+} from "./manta-body";
 import { flatten, type Flat } from "./rail-gl";
 import { CAMERA, NOISE, STUDIO } from "./studio";
 
@@ -18,8 +23,8 @@ export type MantaPlace = {
 };
 
 const EYES = [
-  { k: -0.202, j: 0.402, w: 0.186, h: 0.214 },
-  { k: 0.202, j: 0.402, w: 0.186, h: 0.214 },
+  { k: -0.196, j: 0.43, w: 0.186, h: 0.208 },
+  { k: 0.196, j: 0.43, w: 0.186, h: 0.208 },
 ];
 
 const BODY = `
@@ -99,20 +104,23 @@ void main(){
   vec3 at=u_turn*own*u_place.w+u_place.xyz;
   v_normal=u_turn*(u_socket*normalize(a_at/u_size));
   v_eye=a_at;v_at=at;gl_Position=project(at);
+  // The skin around an eye never cuts into it: for the depth test alone the
+  // ball stands a little nearer, so its outline stays a clean oval.
+  vec4 near=project(at+vec3(0.,0.,.05*u_place.w));
+  gl_Position.z=near.z/near.w*gl_Position.w;
 }`;
 
 const EYE = `
 ${CAMERA}
 ${STUDIO}
 uniform vec2 u_look;
-uniform vec4 u_lid; // height, slope, shell, side
+uniform vec3 u_lid; // height, slope, side
 uniform float u_tone;
 in vec3 v_at,v_normal,v_eye;
 out vec4 color;
 void main(){
   ground=groundAt(u_tone);
   vec3 v=toEye(v_at),n=normalize(v_normal),e=normalize(v_eye);
-  if(u_lid.z>.5){color=vec4(develop(COAL*.35+room(reflect(-v,n),.5)*.012),1.);return;}
   vec3 gaze=normalize(vec3(u_look.x*.62,u_look.y*.56,1.));
   float a=acos(clamp(dot(e,gaze),-1.,1.));
   float w=fwidth(a);
@@ -129,13 +137,16 @@ void main(){
   c+=room(reflect(-v,n),.05)*fresnel(dot(n,v),.03)*mix(.6,.3,pupil);
   c=mix(c,vec3(1.),glint);
   // The lid is skin: it comes down over the eye.
-  float line=u_lid.x+u_lid.y*e.x*u_lid.w;
+  float line=u_lid.x+u_lid.y*e.x*u_lid.z;
   float lw=fwidth(e.y)*1.2;
   float lid=smoothstep(line-lw,line+lw,e.y);
   float crease=1.-smoothstep(0.,.10,abs(e.y-line));
   vec3 skin=vec3(.030,.0288,.0305)*ambient(n,.3)+room(reflect(-v,n),.6)*fresnel(dot(n,v),.03)*.7+pow(1.-clamp(dot(n,v),0.,1.),2.6)*.09;
   c*=1.-.4*(1.-lid)*smoothstep(.26,.0,line-e.y);
   c=mix(c,skin*(1.-.25*crease),lid);
+  // A thin dark line where the ball meets the skin.
+  float rw=fwidth(e.z);
+  c=mix(COAL*.35,c,smoothstep(.30-rw,.30+rw,e.z));
   color=vec4(develop(c),1.);
 }`;
 
@@ -162,13 +173,15 @@ void main(){
 const LINE_STEPS = 16,
   LINE_RING = 8;
 
-/** `outline` leaves out everything but the shape, for a shadow. */
-export function createManta(gl: GL, outline = false) {
+/**
+ * Draws a body that its owner bends: `body.shape(pose)`, then `pose(pose)` of
+ * every drawing of it. `outline` leaves out all but the shape, for a shadow.
+ */
+export function createManta(gl: GL, body: MantaBody, outline = false) {
   const mask = createProgram(gl, BODY, MASK),
     skin = outline ? mask : createProgram(gl, BODY, SKIN),
     eye = outline ? mask : createProgram(gl, EYE_VERTEX, EYE),
     line = outline ? mask : createProgram(gl, LINE_VERTEX, LINE);
-  const body = createBody();
 
   const bodyArray = gl.createVertexArray(),
     bodyBuffer = gl.createBuffer(),
@@ -195,7 +208,7 @@ export function createManta(gl: GL, outline = false) {
   const ball: number[] = [],
     ballOrder: number[] = [];
   const LAT = 22,
-    LON = 32;
+    LON = 48;
   for (let i = 0; i <= LAT; i++)
     for (let j = 0; j <= LON; j++) {
       const a = (i / LAT) * Math.PI,
@@ -285,10 +298,12 @@ export function createManta(gl: GL, outline = false) {
   }
 
   return {
-    /** Bends the body. Call once per frame, before drawing. */
+    /** Takes over the body as it is bent now and lays the face on it. */
     pose(pose: MantaPose) {
       current = pose;
-      body.shape(pose);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bodyBuffer);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, body.data);
+      if (outline) return;
       sockets.length = 0;
       EYES.forEach((spec, i) => {
         const { at, normal } = body.spot(spec.k, spec.j, -0.05);
@@ -305,24 +320,22 @@ export function createManta(gl: GL, outline = false) {
       const lift = pose.brow * 0.012;
       [-1, 1].forEach((side, n) =>
         layLine(n, (t) => ({
-          k: side * (0.115 + 0.155 * t),
+          k: side * (0.128 + 0.122 * t),
           j:
-            0.288 -
-            0.032 * Math.sin(Math.PI * (0.14 + t * 0.78)) +
-            0.03 * t -
+            0.358 -
+            0.036 * Math.sin(Math.PI * (0.1 + t * 0.72)) +
+            0.004 * t -
             lift,
           r:
-            0.031 *
-            Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + t * 0.92)), 0.7),
+            0.029 *
+            Math.pow(Math.sin(Math.PI * Math.min(1, 0.05 + t * 0.92)), 0.8),
         })),
       );
       layLine(2, (t) => ({
         k: (t - 0.5) * 0.152,
-        j: 0.494 + 0.026 * pose.smile * Math.sin(Math.PI * t),
+        j: 0.51 + 0.026 * pose.smile * Math.sin(Math.PI * t),
         r: 0.0155 * Math.pow(Math.sin(Math.PI * (0.04 + t * 0.92)), 0.4),
       }));
-      gl.bindBuffer(gl.ARRAY_BUFFER, bodyBuffer);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, body.data);
       gl.bindBuffer(gl.ARRAY_BUFFER, lineBuffer);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, lines);
     },
@@ -370,28 +383,14 @@ export function createManta(gl: GL, outline = false) {
             socket.centre[2],
           );
           eye.set("u_look", current!.lookX, current!.lookY);
-          for (const shell of [1, 0]) {
-            const grow = shell ? 1.045 : 1;
-            eye.set(
-              "u_size",
-              spec.w * grow,
-              spec.h * grow,
-              shell ? 0.07 : 0.088,
-            );
-            eye.set(
-              "u_lid",
-              1.12 - current!.lid * 2.2,
-              0.34 - current!.brow * 0.2,
-              shell,
-              i ? 1 : -1,
-            );
-            gl.drawElements(
-              gl.TRIANGLES,
-              ballOrder.length,
-              gl.UNSIGNED_SHORT,
-              0,
-            );
-          }
+          eye.set("u_size", spec.w, spec.h, 0.088);
+          eye.set(
+            "u_lid",
+            1.12 - current!.lid * 2.2,
+            0.34 - current!.brow * 0.2,
+            i ? 1 : -1,
+          );
+          gl.drawElements(gl.TRIANGLES, ballOrder.length, gl.UNSIGNED_SHORT, 0);
         });
         common(line);
         gl.bindVertexArray(lineArray);

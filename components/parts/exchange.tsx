@@ -2,31 +2,7 @@
 
 import { useState } from "react";
 import { exchange, situations, type Situation } from "@/lib/exchange";
-
-/** Colours the words that decide what the other side may do. */
-function Json({ text }: { text: string }) {
-  return (
-    <pre tabIndex={0}>
-      <code>
-        {text.split("\n").map((line, i) => {
-          const pair = /^(\s*)"([^"]+)": (.*)$/.exec(line);
-          if (!pair) return <span key={i}>{line + "\n"}</span>;
-          const [, indent, name, value] = pair;
-          const strong = ["status", "send_again", "release_goods"].includes(
-            name,
-          );
-          return (
-            <span key={i} data-strong={strong}>
-              {indent}
-              <b>&quot;{name}&quot;</b>: <em>{value}</em>
-              {"\n"}
-            </span>
-          );
-        })}
-      </code>
-    </pre>
-  );
-}
+import { Sheet } from "./sheet";
 
 /** One call to the service, and what follows on five different days. */
 export function Exchange() {
@@ -64,7 +40,7 @@ export function Exchange() {
             </header>
             <h3>{message.title}</h3>
             <p>{message.note}</p>
-            <Json text={message.body} />
+            <Sheet body={JSON.parse(message.body)} />
           </li>
         ))}
       </ol>

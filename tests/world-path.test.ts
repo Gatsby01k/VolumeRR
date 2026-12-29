@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  closestTo,
   deepest,
+  firstFront,
   layRail,
   railAt,
   reachOf,
@@ -128,4 +130,35 @@ test("A stop without its element is left out instead of breaking the rail", () =
   assert.deepEqual([knots[0].x, knots[0].y, knots[0].z], [500, 250, 80]);
   // Height carries on from the stop before, also from the missing one.
   assert.deepEqual([knots[1].x, knots[1].z, knots[1].front], [1020, 180, true]);
+});
+
+test("The rail is found again where it passes a spot on the page", () => {
+  const path = layRail(bends);
+  for (const { x, y } of bends) {
+    const near = railAt(path, closestTo(path, x, y));
+    assert.ok(Math.hypot(near.x - x, near.y - y) < 6);
+  }
+  assert.ok(closestTo(path, 900, 100) < closestTo(path, 800, 1800));
+});
+
+test("The rail leaves the phone where it first comes up to the front", () => {
+  const path = layRail(bends),
+    out = firstFront(path);
+  assert.ok(out > 0 && out < path.length);
+  assert.equal(railAt(path, out + 40).front, true);
+  assert.equal(railAt(path, Math.max(0, out - 200)).front, false);
+  assert.equal(firstFront(layRail([knot(0, 0), knot(0, 900)])), 0);
+});
+
+test("A payment can wait where the route says so, in the order of the way", () => {
+  const path = layRail(
+    bends.map((bend, i) => ({ ...bend, hold: i === 1 || i === 3 })),
+  );
+  assert.equal(path.holds.length, 2);
+  assert.ok(path.holds[0] < path.holds[1]);
+  for (const [n, i] of [1, 3].entries()) {
+    const at = railAt(path, path.holds[n]);
+    assert.ok(Math.hypot(at.x - bends[i].x, at.y - bends[i].y) < 6);
+  }
+  assert.deepEqual(layRail(bends).holds, []);
 });
