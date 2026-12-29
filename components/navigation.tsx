@@ -61,6 +61,8 @@ export function Header() {
     >
       <div className="header-inner wrap">
         <Link className="wordmark" href="/" aria-label="VolumeRail home">
+          {/* Both are asked for at once: the styles choose one, and by then a
+              light page would show an empty place. */}
           <img
             className="on-dark"
             src="/brand/wordmark.webp"
@@ -75,7 +77,6 @@ export function Header() {
             width="196"
             height="31"
             alt=""
-            loading="lazy"
           />
         </Link>
         <nav

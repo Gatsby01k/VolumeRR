@@ -4,7 +4,7 @@ import { compiled, openContext, release } from "../gl/core";
 import { createMood, live } from "./life";
 import { createBody, REST, type MantaPose } from "./manta-body";
 import { createManta } from "./manta-gl";
-import { clamp, ease, follow } from "./motion";
+import { clamp, createSteps, ease, follow } from "./motion";
 
 export type Feeling = "calm" | "worried" | "lost";
 
@@ -52,6 +52,7 @@ export async function createCompanion(
     /** Turns with her gaze, but later and less. */
     turn = 0,
     nod = 0;
+  const stepOf = createSteps();
   let clock = 0,
     previous = 0,
     frame = 0,
@@ -124,11 +125,11 @@ export async function createCompanion(
   function tick(now: number) {
     frame = 0;
     if (gone) return;
-    const delta = previous ? Math.min(0.05, (now - previous) / 1000) : 0.016;
+    const delta = stepOf(previous ? (now - previous) / 1000 : 0.016);
     if (previous && !still) {
       seen++;
       if (now - previous > 25) late++;
-      if (seen === 60) {
+      if (seen === 60 || late > 24) {
         if (late > 24) ratio = Math.max(1, ratio - 0.5);
         seen = late = 0;
       }
