@@ -6,6 +6,7 @@ import ui from "../content/ui.en.json";
 import copy from "../content/content.en.json";
 import sourceRoutes from "../content/route-paths.json";
 import marketScope from "../content/market-scope.json";
+import { localeOf, words } from "../lib/language";
 import {
   checkedDay,
   checkedOn,
@@ -15,7 +16,7 @@ import {
   type MarketId,
 } from "../lib/market-facts";
 
-assert.equal(routes.length, 49);
+assert.equal(routes.length, 50);
 assert.equal(
   new Set(routes.map((r) => r.path)).size,
   routes.length,
@@ -140,6 +141,13 @@ for (const [id, page] of Object.entries(pages)) {
     ...(section.rows ?? []).flatMap((row) => row[2] ?? []),
   ]);
   if (names.length) cite(`Guide ${id}`, ...names);
+  // A page in another language has the words around it and the names of its
+  // documents in that language too.
+  const locale = localeOf(page.path);
+  assert(words[locale], `${id}: lib/language.ts has no words for ${locale}`);
+  if (locale === "es")
+    for (const name of names)
+      assert(factSources[name].es, `${id}: ${name} has no name in Spanish`);
   if (page.updatedOn) {
     assert(/^\d{4}-\d{2}-\d{2}$/.test(page.updatedOn));
     for (const name of names)
@@ -173,7 +181,11 @@ for (const id of Object.keys(factSources))
 for (const [id, source] of Object.entries(factSources)) {
   assert(cited.has(id), `No fact uses the source ${id}`);
   assert.equal(new URL(source.url).protocol, "https:", `${id} needs https`);
-  assert(source.publisher && source.title && source.where && source.language);
+  assert(source.publisher && source.title && source.where);
+  assert(
+    source.language in words.en.foreign,
+    `${id}: lib/language.ts does not know ${source.language}`,
+  );
   assert(
     source.published === null ||
       (/^\d{4}(-\d{2}){0,2}$/.test(source.published) &&

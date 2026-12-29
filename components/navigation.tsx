@@ -56,6 +56,7 @@ export function Header() {
   return (
     <header
       className="site-header"
+      lang="en"
       data-solid={solid || !!open}
       data-hidden={hidden && !open}
     >

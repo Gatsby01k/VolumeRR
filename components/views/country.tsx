@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CountryRecord } from "@/contracts/content-model";
 import { papers } from "@/lib/domain/fit";
 import { countryMethods, marketStageLabel, type PageCopy } from "@/lib/content";
+import { foreign } from "@/lib/language";
 import { marketFacts, sourcesOf, type MarketId } from "@/lib/market-facts";
 import { cityOf } from "../footer";
 import { LocalTime } from "../local-time";
@@ -26,6 +27,12 @@ const further: Partial<Record<MarketId, { label: string; href: string }[]>> = {
     {
       label: "Betting payments in Ghana",
       href: "/resources/betting-payments-ghana",
+    },
+  ],
+  peru: [
+    {
+      label: "Payments for betting operators in Peru, in Spanish",
+      href: "/resources/medios-de-pago-apuestas-peru",
     },
   ],
 };
@@ -166,7 +173,11 @@ export function CountryPage({
           <ul className="band-links">
             {further[id].map((guide) => (
               <li key={guide.href}>
-                <Link className="link-line" href={guide.href}>
+                <Link
+                  className="link-line"
+                  href={guide.href}
+                  hrefLang={foreign(guide.href)}
+                >
                   {guide.label}
                 </Link>
               </li>

@@ -48,6 +48,7 @@ export function Scene({
   surface,
   still,
   crumbs = [],
+  crumbsName = "Breadcrumb",
   title,
   lead,
   cta,
@@ -56,6 +57,7 @@ export function Scene({
   surface: "paper" | "dark" | "lime";
   still?: StillName;
   crumbs?: { label: string; href: string }[];
+  crumbsName?: string;
   title: ReactNode;
   lead: ReactNode;
   cta?: CtaContext;
@@ -65,7 +67,7 @@ export function Scene({
     <section className={`scene ${surface}`} data-has-still={Boolean(still)}>
       <div className="wrap">
         {crumbs.length > 0 && (
-          <nav className="breadcrumbs" aria-label="Breadcrumb">
+          <nav className="breadcrumbs" aria-label={crumbsName}>
             {crumbs.map((crumb) => (
               <Link href={crumb.href} key={crumb.href}>
                 {crumb.label}

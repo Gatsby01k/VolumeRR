@@ -1,4 +1,5 @@
 import { pageForPath, pages } from "@/lib/content";
+import { localeOf, words } from "@/lib/language";
 import { siteUrl } from "@/lib/site-url";
 
 /**
@@ -29,6 +30,8 @@ export function structuredData(path: string) {
   const route = pageForPath(path);
   if (!route) return null;
   const page = pages[route.id];
+  const { tag, home, guides } = words[localeOf(path)];
+  const names: Record<string, string> = { home, resources: guides };
   const graph: object[] = [];
   if (route.id === "home")
     graph.push(
@@ -39,7 +42,7 @@ export function structuredData(path: string) {
         name: "VolumeRail",
         alternateName: "Volume Rail",
         url: siteUrl,
-        inLanguage: "en",
+        inLanguage: tag,
         publisher: maker,
       },
     );
@@ -49,7 +52,7 @@ export function structuredData(path: string) {
       itemListElement: trail(path).map((step, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        name: step.title,
+        name: names[step.id] ?? step.title,
         item: address(step.path),
       })),
     });
@@ -59,7 +62,7 @@ export function structuredData(path: string) {
       headline: page.h1,
       description: route.meta.description,
       dateModified: page.updatedOn,
-      inLanguage: "en",
+      inLanguage: tag,
       mainEntityOfPage: address(path),
       image: `${siteUrl}/opengraph-image.png`,
       author: { ...organisation },

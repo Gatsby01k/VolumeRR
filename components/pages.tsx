@@ -58,6 +58,7 @@ const views: Record<string, View> = {
   guide_settlement: ArticlePage,
   guide_licence: ArticlePage,
   guide_betting: ArticlePage,
+  guide_betting_peru: ArticlePage,
   guide_match: ArticlePage,
   partners: PartnersPage,
   company: CompanyPage,

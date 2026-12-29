@@ -842,6 +842,29 @@
     "ownerGates": []
   },
   {
+    "id": "guide_betting_peru",
+    "path": "/resources/medios-de-pago-apuestas-peru",
+    "template": "T16",
+    "title": "Pagos para apuestas en el Perú",
+    "readiness": "review",
+    "indexing": "index",
+    "h1": "Pagos para apuestas en el Perú.",
+    "primary_cta": "Cuéntenos su caso",
+    "locale": "es",
+    "navigation": true,
+    "publication": "blocked_until_content_and_claims_review",
+    "publicationState": "published",
+    "requiredEvidenceIds": [],
+    "requiredConnections": [],
+    "meta": {
+      "title": "Medios de pago para apuestas en el Perú: Yape, Plin, límites",
+      "description": "Para operadores autorizados: qué medios de pago admite la ley, límites de Yape y Plin, impuestos, reglas del BCRP y qué preguntar a la pasarela.",
+      "canonicalPath": "/resources/medios-de-pago-apuestas-peru",
+      "ogAssetId": "og-guide_betting_peru"
+    },
+    "ownerGates": []
+  },
+  {
     "id": "guide_match",
     "path": "/resources/mobile-money-reconciliation",
     "template": "T16",

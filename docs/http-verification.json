@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:3042",
-  "checkedAt": "2026-12-29T11:25:04.814Z",
+  "base": "http://127.0.0.1:3018",
+  "checkedAt": "2026-12-29T12:44:18.977Z",
   "results": [
     {
       "path": "/",
@@ -214,6 +214,12 @@
     },
     {
       "path": "/resources/betting-payments-ghana",
+      "status": 200,
+      "h1": 1,
+      "ok": true
+    },
+    {
+      "path": "/resources/medios-de-pago-apuestas-peru",
       "status": 200,
       "h1": 1,
       "ok": true

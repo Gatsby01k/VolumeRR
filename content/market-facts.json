@@ -176,7 +176,12 @@
       "where": "Whole page",
       "published": null,
       "language": "Spanish",
-      "company": true
+      "company": true,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Yape",
+        "title": "Ayuda: cómo apruebo una compra por internet con Yape"
+      }
     },
     "yape_code": {
       "publisher": "Yape",
@@ -185,7 +190,12 @@
       "where": "Whole page",
       "published": null,
       "language": "Spanish",
-      "company": true
+      "company": true,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Yape",
+        "title": "Ayuda: qué hago si no aparece o no funciona mi código de aprobación"
+      }
     },
     "yape_block": {
       "publisher": "Yape",
@@ -205,6 +215,34 @@
       "language": "Spanish",
       "company": true
     },
+    "yape_refund": {
+      "publisher": "Yape",
+      "title": "Help: charged, but the purchase did not go through",
+      "url": "https://www.yape.com.pe/preguntas-frecuentes/compras-por-internet/me-descontaron-dinero-pero-mi-pago-no-se-registro-o-no-se-completo-en-yape-que-ha",
+      "where": "Whole page",
+      "published": null,
+      "language": "Spanish",
+      "company": true,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Yape",
+        "title": "Ayuda: me descontaron dinero, pero mi pago no se registró"
+      }
+    },
+    "yape_terms": {
+      "publisher": "Yape",
+      "title": "Terms of Yape Empresa",
+      "url": "https://www.yape.com.pe/terminos-y-condiciones/yape-empresa",
+      "where": "Whole page",
+      "published": null,
+      "language": "Spanish",
+      "company": true,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Yape",
+        "title": "Términos y condiciones de Yape Empresa"
+      }
+    },
     "plin_limits": {
       "publisher": "Plin",
       "title": "Legal text of the home page",
@@ -212,7 +250,28 @@
       "where": "Foot of the page",
       "published": null,
       "language": "Spanish",
-      "company": true
+      "company": true,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Plin",
+        "title": "Página de inicio de Plin",
+        "where": "«Cobra y paga con Plin» y pie de la página"
+      }
+    },
+    "pagoefectivo_terms": {
+      "publisher": "PagoEfectivo",
+      "title": "Terms and conditions",
+      "url": "https://paysafegroup.zendesk.com/hc/es-419/articles/15842206000403-T%C3%A9rminos-y-Condiciones-de-PagoEfectivo",
+      "where": "General conditions",
+      "published": "2026-05-11",
+      "language": "Spanish",
+      "company": true,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "PagoEfectivo",
+        "title": "Términos y condiciones de PagoEfectivo",
+        "where": "condiciones generales"
+      }
     },
     "pe_instant": {
       "publisher": "Central Reserve Bank of Peru",
@@ -221,7 +280,13 @@
       "where": "Section II, point d",
       "published": "2026-07-15",
       "language": "Spanish",
-      "company": false
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "BCRP",
+        "title": "Circular 0017-2026-BCRP, pagos inmediatos con alias",
+        "where": "artículo 3"
+      }
     },
     "pe_together": {
       "publisher": "Central Reserve Bank of Peru",
@@ -239,7 +304,13 @@
       "where": "Articles 32 to 35",
       "published": "2025-12-06",
       "language": "Spanish",
-      "company": false
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "BCRP",
+        "title": "Circular 0022-2025-BCRP, reglamento general de los sistemas de pagos",
+        "where": "artículos 2, 32 y 35"
+      }
     },
     "pe_hours": {
       "publisher": "Central Reserve Bank of Peru",
@@ -248,7 +319,13 @@
       "where": "Article 12",
       "published": "2026-10-03",
       "language": "Spanish",
-      "company": false
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "BCRP",
+        "title": "Circular 0026-2026-BCRP, reglamento del servicio de aceptación de pagos",
+        "where": "artículos 9 a 14"
+      }
     },
     "pe_register": {
       "publisher": "MINCETUR, ministry of foreign trade and tourism",
@@ -257,7 +334,12 @@
       "where": "Whole register",
       "published": null,
       "language": "Spanish",
-      "company": false
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Mincetur",
+        "title": "Registro de titulares de autorización de explotación"
+      }
     },
     "pe_answers": {
       "publisher": "MINCETUR, ministry of foreign trade and tourism",
@@ -266,7 +348,115 @@
       "where": "Questions 34 and 39",
       "published": "2024",
       "language": "Spanish",
-      "company": false
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Mincetur",
+        "title": "Preguntas frecuentes sobre la Ley 31557",
+        "where": "preguntas 34 y 39"
+      }
+    },
+    "pe_law": {
+      "publisher": "Congress of Peru",
+      "title": "Law 31557 on online games and sports bets",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/2095517-1",
+      "where": "Articles 7, 15 and 26",
+      "published": "2022-08-13",
+      "language": "Spanish",
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Congreso de la República",
+        "title": "Ley 31557, juegos y apuestas deportivas a distancia",
+        "where": "artículos 7, 15 y 26"
+      }
+    },
+    "pe_law_change": {
+      "publisher": "Congress of Peru",
+      "title": "Law 31806, which amends Law 31557",
+      "url": "https://busquedas.elperuano.pe/api/archivo/file/1b-Lh0XY44Z80sW6epUvdz/*/2191763-3.pdf",
+      "where": "Articles 15.1 and 15.5 in their new text",
+      "published": "2023-06-28",
+      "language": "Spanish",
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Congreso de la República",
+        "title": "Ley 31806, que modifica la Ley 31557",
+        "where": "nuevo texto de los artículos 15.1 y 15.5"
+      }
+    },
+    "pe_rules": {
+      "publisher": "MINCETUR, ministry of foreign trade and tourism",
+      "title": "Supreme Decree 005-2023-MINCETUR, regulation of Law 31557",
+      "url": "https://busquedas.elperuano.pe/dispositivo/SE/2224342-1",
+      "where": "Articles 37 to 40 and the table of infractions",
+      "published": "2023-10-13",
+      "language": "Spanish",
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Mincetur",
+        "title": "Decreto Supremo 005-2023-MINCETUR, reglamento de la Ley 31557",
+        "where": "artículos 37 a 40 y tabla de infracciones"
+      }
+    },
+    "pe_draft": {
+      "publisher": "MINCETUR, ministry of foreign trade and tourism",
+      "title": "Ministerial Resolution 382-2026-MINCETUR on the draft that changes the regulation",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/2566682-1",
+      "where": "Whole text",
+      "published": "2026-10-21",
+      "language": "Spanish",
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Mincetur",
+        "title": "Resolución Ministerial 382-2026-MINCETUR, proyecto que modifica el reglamento"
+      }
+    },
+    "pe_directive": {
+      "publisher": "MINCETUR, ministry of foreign trade and tourism",
+      "title": "Resolution 8855-2026-MINCETUR/VMT/DGJCMT on the excise tax inside the platforms",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/2577121-1",
+      "where": "Whole text",
+      "published": "2026-11-23",
+      "language": "Spanish",
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Mincetur",
+        "title": "Resolución Directoral 8855-2026-MINCETUR/VMT/DGJCMT, directiva sobre el ISC en las plataformas"
+      }
+    },
+    "pe_linked": {
+      "publisher": "MINCETUR, ministry of foreign trade and tourism",
+      "title": "Register of linked service providers",
+      "url": "https://consultasenlinea.mincetur.gob.pe/webCasinos/Index.aspx?po=frmRegistros_AD.aspx?opr=1",
+      "where": "Whole register",
+      "published": null,
+      "language": "Spanish",
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Mincetur",
+        "title": "Registro de proveedores de servicios vinculados"
+      }
+    },
+    "pe_laundering": {
+      "publisher": "SBS, banking supervisor of Peru",
+      "title": "Resolution 03622-2025 against money laundering in online betting",
+      "url": "https://busquedas.elperuano.pe/dispositivo/SE/2447308-1",
+      "where": "Articles 22 and 23",
+      "published": "2025-10-14",
+      "language": "Spanish",
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "SBS",
+        "title": "Resolución 03622-2025, prevención del lavado de activos en apuestas y juegos a distancia",
+        "where": "artículos 22 y 23"
+      }
     },
     "pe_bets": {
       "publisher": "SUNAT, tax authority of Peru",
@@ -275,7 +465,28 @@
       "where": "Rate",
       "published": null,
       "language": "Spanish",
-      "company": false
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Sunat",
+        "title": "ISC a los juegos a distancia y apuestas deportivas a distancia",
+        "where": "contribuyentes, base imponible y tasa"
+      }
+    },
+    "pe_games_tax": {
+      "publisher": "SUNAT, tax authority of Peru",
+      "title": "Tax on online games and sports bets",
+      "url": "https://orientacion.sunat.gob.pe/impuesto-a-los-juegos",
+      "where": "Base and rate",
+      "published": null,
+      "language": "Spanish",
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Sunat",
+        "title": "Impuesto a los juegos a distancia y apuestas deportivas a distancia",
+        "where": "base imponible y tasa"
+      }
     },
     "pe_itf": {
       "publisher": "SUNAT, tax authority of Peru",
@@ -285,6 +496,34 @@
       "published": "2021-09-06",
       "language": "Spanish",
       "company": false
+    },
+    "pe_itf_scope": {
+      "publisher": "SUNAT, tax authority of Peru",
+      "title": "Tax on financial transactions: what is taxed",
+      "url": "https://orientacion.sunat.gob.pe/06-operaciones-gravadas-itf-empresas",
+      "where": "Whole page",
+      "published": null,
+      "language": "Spanish",
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Sunat",
+        "title": "Operaciones gravadas con el ITF"
+      }
+    },
+    "pe_itf_rate": {
+      "publisher": "SUNAT, tax authority of Peru",
+      "title": "Tax on financial transactions: the rate",
+      "url": "https://orientacion.sunat.gob.pe/07-la-tasa-del-impuesto-itf-empresas",
+      "where": "Whole page",
+      "published": null,
+      "language": "Spanish",
+      "company": false,
+      "checkedOn": "2026-12-29",
+      "es": {
+        "publisher": "Sunat",
+        "title": "La tasa del ITF"
+      }
     },
     "tz_accounts": {
       "publisher": "Tanzania Communications Regulatory Authority",

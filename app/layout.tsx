@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Document } from "@/components/document";
 import { Providers } from "@/components/providers";
 import { InlineScript } from "@/components/inline-script";
 import { Header } from "@/components/navigation";
 import { PageTurn } from "@/components/page-turn";
 import { Footer } from "@/components/footer";
+import { languages, words } from "@/lib/language";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 import "@/styles/manta.css";
@@ -78,7 +80,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "VolumeRail",
     type: "website",
-    locale: "en_US",
+    locale: words.en.card,
     images: ["/opengraph-image.png"],
   },
   twitter: { card: "summary_large_image" },
@@ -98,8 +100,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
+    <Document
+      languages={languages}
       className={[body, bodyRest, display, displayRest]
         .map((face) => face.variable)
         .join(" ")}
@@ -110,7 +112,7 @@ export default function RootLayout({
       </head>
       <body>
         <Providers>
-          <a className="skip-link" href="#main">
+          <a className="skip-link" href="#main" lang="en">
             Skip to content
           </a>
           <Header />
@@ -122,6 +124,6 @@ export default function RootLayout({
           </PageTurn>
         </Providers>
       </body>
-    </html>
+    </Document>
   );
 }

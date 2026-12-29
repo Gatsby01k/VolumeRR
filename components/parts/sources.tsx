@@ -1,3 +1,4 @@
+import { words, type Spoken } from "@/lib/language";
 import { checkedText, dateText, factSources } from "@/lib/market-facts";
 import { Band } from "../scene";
 
@@ -5,9 +6,11 @@ import { Band } from "../scene";
 export function Cite({
   of,
   among,
+  locale = "en",
 }: {
   of: string | string[];
   among: string[];
+  locale?: Spoken;
 }) {
   const ids = Array.isArray(of) ? of : [of];
   return (
@@ -17,7 +20,11 @@ export function Cite({
       {ids.map((id) => {
         const n = among.indexOf(id) + 1;
         return (
-          <a href={`#source-${n}`} key={id} aria-label={`Source ${n}`}>
+          <a
+            href={`#source-${n}`}
+            key={id}
+            aria-label={`${words[locale].source} ${n}`}
+          >
             {n}
           </a>
         );
@@ -27,34 +34,40 @@ export function Cite({
 }
 
 /** Where the figures of a page come from, and when we looked. */
-export function Sources({ ids }: { ids: string[] }) {
+export function Sources({
+  ids,
+  locale = "en",
+}: {
+  ids: string[];
+  locale?: Spoken;
+}) {
+  const say = words[locale];
   return (
     <Band surface="paper" className="sources" id="sources">
       <div className="band-split" data-many={ids.length > 14}>
         <div>
-          <h2>Check us.</h2>
-          <p className="lead">
-            We opened every document {checkedText(ids)}. Rules and limits
-            change, so look at the original before you rely on a figure.
-          </p>
+          <h2>{say.check}</h2>
+          <p className="lead">{say.opened(checkedText(ids, locale))}</p>
         </div>
         <ol>
           {ids.map((id, i) => {
             const source = factSources[id];
+            const { publisher, title, where } =
+              (locale === "es" && source.es) || source;
             return (
               <li key={id} id={`source-${i + 1}`}>
                 <a href={source.url} rel="noopener external" target="_blank">
-                  {source.title}
+                  {title}
                 </a>
                 <span>
                   {[
-                    source.publisher,
-                    !source.where.startsWith("Whole") && source.where,
+                    publisher,
+                    !where?.startsWith("Whole") && where,
                     source.published
-                      ? dateText(source.published)
-                      : "no date on the page",
-                    source.language !== "English" && `in ${source.language}`,
-                    source.company && "a company about itself",
+                      ? dateText(source.published, locale)
+                      : say.undated,
+                    say.foreign[source.language],
+                    source.company && say.itself,
                   ]
                     .filter(Boolean)
                     .join(", ")}

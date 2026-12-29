@@ -1,6 +1,6 @@
 # VolumeRail
 
-Implementation of the VolumeRail Website Blueprint v1 and the supplied Brand Assets v1. English UI, original Unbounded / Manrope fonts, the approved wordmark and Manta assets.
+Implementation of the VolumeRail Website Blueprint v1 and the supplied Brand Assets v1. English UI with one guide in Spanish, original Unbounded / Manrope fonts, the approved wordmark and Manta assets.
 
 The design, its rules, where each part lives and what has been verified: `docs/DESIGN.md`.
 
@@ -17,7 +17,7 @@ Open http://127.0.0.1:3000. For a production build, run `npm run build` and `npm
 
 ## Included
 
-- 36 implemented routes and an additional accessible, JavaScript-free enquiry form at `/contact/basic`.
+- 40 implemented routes and an additional accessible, JavaScript-free enquiry form at `/contact/basic`.
 - Ten reserved route contracts. `/markets/africa` and `/markets/latam` lead to `/markets`, which shows all three countries; the other eight (Asia, India, Kenya, API reference, status, customer stories and one of them, pricing) return 404 until approved content exists.
 - Markets follow the foundation: Ghana (first corridor in diligence), Peru (expansion candidate) and Tanzania (research candidate). See `docs/FOUNDATION-ALIGNMENT.md`.
 - A home page on one 3D rail: the visitor answers a payment on a phone, and that payment travels down the page to its receipt.

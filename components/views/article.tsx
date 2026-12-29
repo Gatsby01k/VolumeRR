@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { pages, type PageCopy, type PageSection } from "@/lib/content";
+import { foreign, localeOf, words, type Spoken } from "@/lib/language";
 import { dateText, sourcesOfSections } from "@/lib/market-facts";
 import type { StillName } from "@/lib/stills";
 import { CopyCode } from "../copy-code";
@@ -21,6 +22,7 @@ const stills: Record<string, StillName> = {
   "/resources/settlement-readiness": "settlement",
   "/resources/licensed-payment-providers-ghana": "gates",
   "/resources/betting-payments-ghana": "payins",
+  "/resources/medios-de-pago-apuestas-peru": "cross",
   "/resources/mobile-money-reconciliation": "pair",
 };
 const grounds: Record<string, "paper" | "dark" | "lime"> = {
@@ -75,18 +77,22 @@ export function ArticleSection({
   section,
   id,
   among = [],
+  locale = "en",
 }: {
   section: PageSection;
   id: string;
   /** All documents of the page: a citation shows its number among them. */
   among?: string[];
+  locale?: Spoken;
 }) {
   return (
     <section id={id}>
       <h2>{section.heading}</h2>
       <p>
         {section.body}
-        {section.sources && <Cite of={section.sources} among={among} />}
+        {section.sources && (
+          <Cite of={section.sources} among={among} locale={locale} />
+        )}
       </p>
       {section.table && <Grid {...section.table} />}
       {section.steps && (
@@ -110,7 +116,7 @@ export function ArticleSection({
               <dt>{name}</dt>
               <dd>
                 {value}
-                {source && <Cite of={source} among={among} />}
+                {source && <Cite of={source} among={among} locale={locale} />}
               </dd>
             </div>
           ))}
@@ -119,7 +125,11 @@ export function ArticleSection({
       {section.code && <CopyCode code={section.code} />}
       {section.more && (
         <p className="reading-more">
-          <Link className="link-line" href={section.more.href}>
+          <Link
+            className="link-line"
+            href={section.more.href}
+            hrefLang={foreign(section.more.href, locale)}
+          >
             {section.more.label}
           </Link>
         </p>
@@ -139,9 +149,11 @@ export function Reading({
   children?: ReactNode;
 }) {
   const documents = sourcesOfSections(page.sections);
+  const locale = localeOf(page.path);
+  const say = words[locale];
   return (
     <Band surface="paper" className="reading">
-      <nav className="reading-nav" aria-label="On this page">
+      <nav className="reading-nav" aria-label={say.contents}>
         <ol>
           {page.sections.map((section, i) => (
             <li key={section.heading}>
@@ -151,8 +163,10 @@ export function Reading({
         </ol>
         {page.updatedOn && (
           <p className="reading-date">
-            Updated on{" "}
-            <time dateTime={page.updatedOn}>{dateText(page.updatedOn)}</time>
+            {say.updated}{" "}
+            <time dateTime={page.updatedOn}>
+              {dateText(page.updatedOn, locale)}
+            </time>
           </p>
         )}
       </nav>
@@ -163,6 +177,7 @@ export function Reading({
             section={section}
             id={slug(i)}
             among={documents}
+            locale={locale}
             key={section.heading}
           />
         ))}
@@ -172,12 +187,26 @@ export function Reading({
   );
 }
 
-export function NextRead({ href, name }: { href: string; name: string }) {
+export function NextRead({
+  href,
+  name,
+  locale = "en",
+}: {
+  href: string;
+  name: string;
+  /** The language of the page that is ending. */
+  locale?: Spoken;
+}) {
+  const say = words[locale];
+  const other = foreign(href, locale);
   return (
-    <Link className="next-read lime" href={href}>
+    <Link className="next-read lime" href={href} hrefLang={other}>
       <span className="wrap">
-        <span>Read next</span>
-        <strong>{name}</strong>
+        <span>
+          {say.next}
+          {other && `, ${say.foreign[words[localeOf(href)].name]}`}
+        </span>
+        <strong lang={other}>{name}</strong>
       </span>
     </Link>
   );
@@ -186,13 +215,15 @@ export function NextRead({ href, name }: { href: string; name: string }) {
 export function ArticlePage({ page }: { page: PageCopy }) {
   const technical = page.path.startsWith("/developers");
   const documents = sourcesOfSections(page.sections);
+  const locale = localeOf(page.path);
+  const say = words[locale];
   const shelf = technical
     ? docs.map((doc) => ({ href: doc.path, name: doc.name }))
     : guides.map((guide) => ({ href: guide.href, name: guide.title }));
-  const next =
-    shelf[
-      (shelf.findIndex((item) => item.href === page.path) + 1) % shelf.length
-    ];
+  // The next one that the reader of this page can read, or simply the next one.
+  const at = shelf.findIndex((item) => item.href === page.path);
+  const rest = [...shelf.slice(at + 1), ...shelf.slice(0, at)];
+  const next = rest.find((item) => localeOf(item.href) === locale) ?? rest[0];
   return (
     <>
       <Scene
@@ -201,8 +232,9 @@ export function ArticlePage({ page }: { page: PageCopy }) {
         crumbs={[
           technical
             ? { label: "Developers", href: "/developers" }
-            : { label: "Guides", href: "/resources" },
+            : { label: say.guides, href: "/resources" },
         ]}
+        crumbsName={say.crumbs}
         title={page.h1}
         lead={page.summary}
       />
@@ -220,7 +252,7 @@ export function ArticlePage({ page }: { page: PageCopy }) {
           technical
             ? "A design preview. The API is not published yet, so names and fields may still change."
             : documents.length
-              ? "In plain words. This is not legal or tax advice."
+              ? say.plain
               : undefined
         }
       >
@@ -228,9 +260,9 @@ export function ArticlePage({ page }: { page: PageCopy }) {
           <ContextLink cta={page.primaryCta} />
         </div>
       </Reading>
-      <Questions surface="dark" items={page.faq} />
-      {documents.length > 0 && <Sources ids={documents} />}
-      <NextRead {...next} />
+      <Questions surface="dark" title={say.questions} items={page.faq} />
+      {documents.length > 0 && <Sources ids={documents} locale={locale} />}
+      <NextRead {...next} locale={locale} />
     </>
   );
 }

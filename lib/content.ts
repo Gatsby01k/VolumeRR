@@ -1,4 +1,5 @@
 import copy from "@/content/content.en.json";
+import spanish from "@/content/content.es.json";
 import routeData from "@/content/route-manifest.json";
 import type { DesignRouteRecord, CtaContext } from "@/contracts/content-model";
 export {
@@ -40,7 +41,10 @@ export interface PageCopy {
   publicationMode: string;
   ownerGates: string[];
 }
-export const pages = copy.pages as unknown as Record<string, PageCopy>;
+export const pages = {
+  ...copy.pages,
+  ...spanish.pages,
+} as unknown as Record<string, PageCopy>;
 export const routes = routeData as DesignRouteRecord[];
 export const isPublicRelease =
   process.env.NEXT_PUBLIC_RELEASE_MODE === "published";
