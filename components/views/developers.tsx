@@ -105,9 +105,9 @@ export function DevelopersPage({ page }: { page: PageCopy }) {
         title="Bring your hardest case."
         text="Tell us about the payment your present setup cannot explain."
         cta={{
-          label: "Discuss an integration",
+          label: "Ask about the integration",
           href: "/contact",
-          purpose: "technical",
+          about: "integration",
         }}
       />
     </>

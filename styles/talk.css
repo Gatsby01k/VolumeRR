@@ -1,0 +1,418 @@
+/* Contact. One screen: the headline on both sides of the phone, one line of
+   rail through it all, and a first message that is already written. */
+.talk {
+  background:
+    radial-gradient(70vw 80svh at 50% 42%, #fbfaf6, #efeee600 72%),
+    linear-gradient(#f3f2eb, #e4e3d9);
+}
+.talk-inner {
+  --high: clamp(640px, 100svh, max(900px, 78vw));
+  /* The two giant words; the rest of the headline is a share of them. */
+  --word: min(13.1vw, var(--high) * 0.225);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: clamp(26px, 3vw, 84px);
+  height: var(--high);
+  padding-top: calc(var(--header) + var(--high) * 0.024);
+  padding-bottom: calc(var(--high) * 0.05);
+}
+.talk h1 {
+  grid-area: 1 / 1 / 2 / 4;
+  display: grid;
+  grid-template-columns: subgrid;
+  font-size: var(--word);
+  font-weight: 800;
+  line-height: 0.93;
+  letter-spacing: -0.062em;
+  text-wrap: initial;
+}
+.talk h1 span {
+  width: fit-content;
+  margin-left: -0.035em;
+}
+.talk h1 span:nth-child(2) {
+  grid-column: 3;
+}
+.talk h1 span:nth-child(3) {
+  grid-column: 3;
+  margin-left: 0;
+  font-size: 0.4em;
+  line-height: 1.1;
+  letter-spacing: -0.052em;
+  white-space: nowrap;
+}
+.talk-stand {
+  grid-area: 1 / 2 / 4 / 3;
+  align-self: start;
+}
+.talk-lead {
+  grid-area: 3 / 1;
+  align-self: end;
+  max-width: 16em;
+}
+/* The band the rail runs through. */
+.talk-pass {
+  --manta: clamp(112px, min(19svh, 12vw), 236px);
+  position: absolute;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  top: 43%;
+  height: 34%;
+  pointer-events: none;
+}
+.talk-pass i {
+  position: absolute;
+  /* Wide windows push her outwards: the second length keeps her wing inside. */
+  left: max(var(--manta) * 1.72, 18.6vw);
+  top: 13%;
+  width: 1px;
+  height: var(--manta);
+  translate: 0 -50%;
+}
+/* In the middle of the window, so that it wins as soon as it is wanted. */
+.talk-pass i[data-when] {
+  left: calc(100% - var(--manta) * 1.4);
+  top: calc(50svh - var(--high) * 0.43);
+}
+/* Where the rail cannot be drawn, a picture of it stands in. */
+.talk-flat {
+  display: none;
+  position: absolute;
+  left: 0;
+  /* As large as the whole section. */
+  top: calc(-43% / 0.34);
+  width: 100%;
+  height: calc(100% / 0.34);
+  object-fit: fill;
+}
+.world[data-world="flat"] .talk-flat {
+  display: block;
+}
+@media (scripting: none) {
+  .talk-flat {
+    display: block;
+  }
+}
+
+/* The same line for the phone in the visitor's hand, and the addresses. */
+.talk-direct {
+  grid-area: 3 / 3;
+  align-self: end;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(16px, 1.6vw, 32px);
+}
+.talk-code {
+  width: clamp(120px, 18svh, 220px);
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--metal);
+  color: var(--ink);
+  box-shadow: var(--slab-light);
+}
+.talk-hint {
+  max-width: 21em;
+  font-size: clamp(15px, 1.12vw, 20px);
+  line-height: 1.4;
+}
+.talk-hint b {
+  display: block;
+  font-weight: 750;
+}
+.talk-direct ul {
+  margin-top: 10px;
+}
+.talk-direct li {
+  display: flex;
+  align-items: center;
+  gap: 0 12px;
+  min-height: 30px;
+  font-size: clamp(14px, 1vw, 18px);
+}
+.talk-direct li > span:first-child {
+  width: 5em;
+  color: var(--muted);
+}
+.talk-direct li > a {
+  min-width: 0;
+  /* As high as its row, so that a finger or a mouse finds it. */
+  padding-block: 4px;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  text-decoration: none;
+}
+.talk-direct li > a:hover {
+  text-decoration: underline;
+}
+.talk-direct li > button {
+  min-height: 30px;
+  margin-left: auto;
+  font-size: inherit;
+}
+@media (scripting: none) {
+  .talk-direct button {
+    display: none;
+  }
+}
+
+/* What the phone says. */
+.talk-phone .phone-body {
+  align-items: stretch;
+  gap: 12px;
+  padding-inline: 0;
+}
+.talk-phone .phone-mark {
+  align-self: center;
+  margin-bottom: 10px;
+}
+.talk-phone .phone-title:focus {
+  outline: 0;
+}
+.say {
+  display: grid;
+  max-height: 248px;
+  border-radius: 24px 24px 8px;
+  background: var(--metal);
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.36;
+  letter-spacing: -0.015em;
+  text-align: left;
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    0 18px 30px -16px #000d;
+}
+.say:focus-within {
+  outline: 2.5px solid var(--lime);
+  outline-offset: 3px;
+}
+:is(.say-size, .say textarea) {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 18px 18px 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* It gives the field its height, and a blinking mark until somebody types. */
+.say-size {
+  overflow: hidden;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+.say textarea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  resize: none;
+  font-weight: inherit;
+  line-height: inherit;
+}
+.say-size i {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.12em;
+  margin: 0 -2.5px 0 2px;
+  vertical-align: -0.2em;
+  background: var(--ink);
+  animation: say-caret 1.1s steps(1) infinite;
+}
+.say:focus-within .say-size i {
+  visibility: hidden;
+}
+@keyframes say-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.talk-phone .phone-keys :is(a, button) {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+.talk-phone .phone-keys > div {
+  grid-template-columns: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+@media (min-width: 1000px) {
+  .talk-stand {
+    --k: 0.84;
+  }
+}
+@media (min-width: 1000px) and (min-height: 700px) {
+  .talk-stand {
+    --k: 0.92;
+  }
+}
+@media (min-width: 1200px) and (min-height: 780px) {
+  .talk-stand {
+    --k: 1;
+  }
+}
+@media (min-width: 1360px) and (min-height: 860px) {
+  .talk-stand {
+    --k: 1.12;
+  }
+}
+@media (min-width: 1700px) and (min-height: 1000px) {
+  .talk-stand {
+    --k: 1.32;
+    margin-top: 14px;
+  }
+}
+@media (min-width: 2200px) and (min-height: 1240px) {
+  .talk-stand {
+    --k: 1.66;
+  }
+}
+
+/* Whoever holds a phone needs no picture of one: the message lies on the page. */
+@media (max-width: 999px) {
+  .talk-inner {
+    display: block;
+    height: auto;
+    min-height: 100svh;
+    padding-top: calc(var(--header) - 6px);
+    padding-bottom: 40px;
+  }
+  /* The plain menu stands lower than the usual header. */
+  @media (scripting: none) {
+    .talk-inner {
+      padding-top: calc(var(--header) + 12px);
+    }
+  }
+  .talk h1 {
+    display: block;
+    --word: min(19.3vw, 15svh, 150px);
+    line-height: 0.98;
+  }
+  .talk h1 span:nth-child(3) {
+    display: block;
+    font-size: 0.77em;
+  }
+  .talk-pass {
+    --manta: clamp(84px, 25vw, 190px);
+    position: relative;
+    top: auto;
+    left: calc(-1 * var(--gutter));
+    height: clamp(92px, 27vw, 190px);
+  }
+  .talk-pass i,
+  .talk-pass i[data-when] {
+    left: 76%;
+    top: 50%;
+  }
+  .talk-flat {
+    top: -50%;
+    height: 200%;
+    mask-image: linear-gradient(#000 64%, #0000 88%);
+  }
+  .talk-lead {
+    max-width: none;
+  }
+  .talk-stand {
+    display: contents;
+  }
+  .world .talk-phone.phone {
+    position: static;
+    visibility: visible;
+    width: auto;
+    max-width: 560px;
+    height: auto;
+    transform: none !important;
+    padding: 16px 0 0;
+    border-radius: 0;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    --focus: var(--focus-light);
+    animation: none;
+  }
+  /* It has been read since the page came: nothing lights up a second time. */
+  .world[data-world] .talk-phone.phone > :not(.phone-bar) {
+    animation: none;
+  }
+  .talk-phone :is(.phone-bar, .phone-tag, .phone-kind),
+  .talk-phone[data-view="line"] .phone-note {
+    display: none;
+  }
+  .talk-phone :is(.phone-note, .phone-small) {
+    color: var(--muted);
+  }
+  .say {
+    max-height: none;
+  }
+  .talk-phone .phone-keys :is(a, button):not(.phone-go) {
+    background: #10171912;
+  }
+  .talk-phone .phone-keys {
+    margin-top: 12px;
+  }
+  .talk-direct {
+    display: block;
+    max-width: 560px;
+    margin-top: 20px;
+  }
+  .talk-direct li > a {
+    padding-block: 11px;
+  }
+  .talk-direct li > button {
+    min-height: 44px;
+  }
+}
+/* A tablet held upright has room for everything, and larger. */
+@media (min-width: 600px) and (max-width: 999px) {
+  .talk-lead {
+    font-size: clamp(20px, 2.9vw, 28px);
+  }
+  .world .talk-phone.phone {
+    max-width: none;
+    padding-top: 22px;
+  }
+  .say {
+    font-size: clamp(21px, 3.3vw, 32px);
+  }
+  .talk-phone .phone-go {
+    min-height: 72px;
+    font-size: 21px;
+  }
+  .talk-phone .phone-keys > div > a {
+    min-height: 62px;
+    font-size: 18px;
+  }
+  .talk-direct {
+    max-width: none;
+  }
+}
+@media (min-width: 600px) and (max-width: 999px) and (min-height: 800px) {
+  .talk-direct {
+    display: grid;
+    gap: 28px;
+  }
+  .talk-code {
+    width: 180px;
+  }
+  .talk-direct li {
+    font-size: 17px;
+  }
+}
+/* On a phone the picture has no use, and beside one there is no room for it. */
+@media (max-width: 599px),
+  (max-width: 999px) and (max-height: 799px),
+  (min-width: 1000px) and (max-width: 1359px) {
+  .talk-direct {
+    display: block;
+  }
+  :is(.talk-code, .talk-hint) {
+    display: none;
+  }
+}

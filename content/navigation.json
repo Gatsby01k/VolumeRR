@@ -120,9 +120,8 @@
     }
   ],
   "primaryCta": {
-    "label": "Discuss your flow",
-    "href": "/contact",
-    "purpose": "merchant"
+    "label": "Say hello",
+    "href": "/contact"
   },
   "footerGroups": [
     {

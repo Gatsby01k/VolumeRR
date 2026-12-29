@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-/** The time of day in a market. Filled in on the visitor's side. */
-export function LocalTime({ zone }: { zone: string }) {
+/** The time of day in a market, or where the visitor is. Filled in there. */
+export function LocalTime({ zone }: { zone?: string }) {
   const [time, setTime] = useState("");
   useEffect(() => {
     const format = new Intl.DateTimeFormat("en-GB", {

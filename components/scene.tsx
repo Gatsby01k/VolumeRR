@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import type { CtaContext } from "@/contracts/content-model";
 import { stillAir, type StillName } from "@/lib/stills";
 import { SelectionMark } from "./icons";
-import { ContextLink, Manta } from "./providers";
+import { Manta } from "./live-manta";
+import { TalkLink } from "./talk/link";
 import { Still } from "./still";
 
 /** A rendered picture of the rail, from edge to edge of the page. */
@@ -79,7 +80,7 @@ export function Scene({
           <h1 data-long={isLong(title)}>{title}</h1>
           <div className="scene-lead">
             <p className="lead">{lead}</p>
-            {cta && <ContextLink cta={cta} />}
+            {cta && <TalkLink cta={cta} />}
             {children}
           </div>
         </div>
@@ -269,7 +270,7 @@ export function Questions({
 export function Ending({
   title,
   text,
-  cta = { label: "Discuss your flow", href: "/contact" },
+  cta = { label: "Say hello", href: "/contact" },
   more,
 }: {
   title: string;
@@ -280,12 +281,12 @@ export function Ending({
   return (
     <section className="ending dark">
       <WideStill name="end" lazy />
-      <Manta className="ending-manta" slot="ending" showcase />
+      <Manta className="ending-manta" slot="ending" />
       <div className="wrap">
         <h2 data-long={isLong(title)}>{title}</h2>
         {text && <p className="lead">{text}</p>}
         <div className="ending-actions">
-          <ContextLink cta={cta} />
+          <TalkLink cta={cta} />
           {more && (
             <Link className="link-line" href={more.href}>
               {more.label}

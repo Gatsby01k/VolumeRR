@@ -10,10 +10,9 @@
       "primaryCta": {
         "label": "Cuéntenos su caso",
         "href": "/contact",
-        "marketIds": [
-          "peru"
-        ],
-        "industryId": "igaming"
+        "about": "betting",
+        "in": "peru",
+        "lang": "es"
       },
       "sections": [
         {

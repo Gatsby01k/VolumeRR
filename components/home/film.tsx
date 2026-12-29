@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { FILM_SECONDS } from "@/lib/film";
 import { PlayMark } from "../icons";
-import { useBrief } from "../providers";
+import { usePreferences } from "../preferences";
 import { Still } from "../still";
 import { FilmLink, useCinema } from "./cinema";
 
@@ -14,7 +14,7 @@ import { FilmLink, useCinema } from "./cinema";
  */
 function useBreach() {
   const clip = useRef<HTMLVideoElement>(null);
-  const { initialized, reducedMotion } = useBrief();
+  const { initialized, reducedMotion } = usePreferences();
   useEffect(() => {
     const film = clip.current!,
       section = film.closest<HTMLElement>(".film")!;

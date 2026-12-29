@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { countries, marketStageLabel, type PageCopy } from "@/lib/content";
 import { CustodyMap } from "../parts/custody-map";
-import { ContextLink } from "../providers";
+import { TalkLink } from "../talk/link";
 import { Band, BandHead, Ending, Questions, Scene, Tiles } from "../scene";
 
 type Part = "does" | "helps" | null;
@@ -116,7 +116,7 @@ export function TrustPage({ page }: { page: PageCopy }) {
             </li>
             <li>
               <strong>The legal texts of this site.</strong> They are not
-              approved yet, so the contact form is not open to everybody.
+              approved yet, and each of them says so.
             </li>
           </ul>
         </div>
@@ -339,19 +339,19 @@ export function PartnersPage({ page }: { page: PageCopy }) {
           ]}
         />
         <p className="band-note">
-          <ContextLink
+          <TalkLink
             className="link-line"
             cta={{
               label: "Tell us about it",
               href: "/contact",
-              purpose: "partner",
+              about: "partner",
             }}
           />
         </p>
       </Band>
       <Ending
         title="Start with your licence and your countries."
-        text="Two lines are enough for the first message."
+        text="One line is enough for a start."
         cta={page.primaryCta}
         more={{ label: "See who does what", href: "/trust" }}
       />

@@ -4,12 +4,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   turbopack: { root: process.cwd() },
-  serverExternalPackages: ["node:sqlite"],
   async redirects() {
-    // The region pages became one page with all three markets on it.
-    return ["africa", "latam"].map((region) => ({
-      source: `/markets/${region}`,
-      destination: "/markets",
+    const moved = {
+      // The region pages became one page with all three markets on it.
+      "/markets/africa": "/markets",
+      "/markets/latam": "/markets",
+      // A questionnaire stood here. Now one line is enough.
+      "/contact/basic": "/contact",
+      "/contact/confirmation": "/contact",
+      "/brief/sheet": "/contact",
+    };
+    return Object.entries(moved).map(([source, destination]) => ({
+      source,
+      destination,
       permanent: false,
     }));
   },

@@ -1,6 +1,12 @@
-import type { CompanionState } from "@/contracts/content-model";
-
-export type MantaAction = CompanionState | "reveal";
+export type MantaAction =
+  | "reveal"
+  | "ready"
+  | "explore"
+  | "brief_added"
+  | "attention"
+  | "enquiry_received"
+  | "reduced_static"
+  | "hidden";
 export type MantaPose = {
   left: number;
   right: number;

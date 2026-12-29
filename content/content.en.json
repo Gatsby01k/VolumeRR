@@ -9,21 +9,6 @@
       "unavailable": "Not available for this scope",
       "stale": "Details being reviewed"
     },
-    "actions": {
-      "addMarket": "Add country",
-      "addFlow": "Add to brief",
-      "remove": "Remove",
-      "review": "Review your message",
-      "send": "Send",
-      "sending": "Sending…",
-      "retry": "Retry safely",
-      "back": "Back",
-      "next": "Continue",
-      "edit": "Edit",
-      "clear": "Clear filters",
-      "compare": "Compare markets",
-      "hideManta": "Hide Manta"
-    },
     "filters": {
       "search": "Search country or currency",
       "regions": "All regions",
@@ -31,58 +16,6 @@
       "noResults": "No markets match these filters.",
       "noResultsBody": "Clear a filter or tell us about another market.",
       "compareLimit": "You can compare up to three markets. Remove one to add another."
-    },
-    "brief": {
-      "title": "Your brief",
-      "empty": "Start with a country or with what you need.",
-      "marketExploring": "Not sure yet",
-      "otherMarket": "Other market",
-      "flowExploring": "Not sure yet",
-      "added": "Added to your brief.",
-      "removed": "Removed from your brief.",
-      "invalidSaved": "Some of your saved choices are gone. Please look at your brief again."
-    },
-    "form": {
-      "steps": [
-        "Country",
-        "Payments",
-        "You",
-        "Check"
-      ],
-      "company": "Company or project",
-      "email": "Email for our answer",
-      "name": "Your name (optional)",
-      "website": "Website (optional)",
-      "volume": "Expected monthly volume (optional)",
-      "currency": "Currency",
-      "requirements": "Anything else? (optional)",
-      "safeInput": "Please leave out bank details, passwords and identity documents.",
-      "privacy": "I have read the Privacy Notice.",
-      "marketing": "Send me news about the product (optional).",
-      "errorTitle": "Something is missing.",
-      "uncertainTitle": "We do not know yet whether it arrived.",
-      "uncertainBody": "The answer got lost on its way back. Checking again is safe: your message cannot arrive twice.",
-      "unavailable": "We could not take your message just now. Everything you typed is still here, so please try again.",
-      "rateLimited": "Please wait a moment before trying again.",
-      "acceptedTitle": "We have your message.",
-      "missingReceipt": "There is no message to show yet.",
-      "receiptLabel": "Your reference",
-      "purpose": "What is it about?",
-      "companyError": "Enter the name of your company or project.",
-      "emailError": "Enter an email address we can write to.",
-      "marketError": "Choose a country, name another one, or tick “Not sure yet”.",
-      "marketErrorClosed": "Choose a country, or tick “Not sure yet”.",
-      "flowError": "Choose at least one, or tick “Not sure yet”.",
-      "privacyError": "Read the Privacy Notice and tick the box.",
-      "websiteError": "Start the address with https:// or http://.",
-      "volumeError": "Enter an amount of zero or more.",
-      "partnerTypeError": "Choose what kind of partnership it is.",
-      "unknownChoiceError": "Please choose this again.",
-      "closedLead": "Put your payment brief together and take it with you. Nothing is sent yet: messages open when the legal texts of this site are approved.",
-      "closedReady": "Your brief is ready.",
-      "closedTitle": "Nothing has been sent.",
-      "closedBody": "Print the sheet or save it as a PDF, and bring it to our first conversation. Your choices stay here until you close this tab.",
-      "closedKept": "Your choices stay in this tab. Nothing is sent, and we ask for nothing about you."
     },
     "companion": {
       "hide": "Hide Manta",
@@ -128,7 +61,7 @@
         },
         {
           "heading": "Your next market. Start with the details.",
-          "body": "Choose your markets and payment needs. Carry the same brief from exploration to the first conversation."
+          "body": "Say which market it is and what you need. One line is enough for a start."
         },
         {
           "heading": "Clarity before the first flow.",
@@ -149,7 +82,7 @@
       "h1": "Collect, pay out, settle.",
       "summary": "Take mobile money and wallet payments in a local market, pay people back the same way and bring the rest home to your bank. A licensed processor moves the money. We run everything around it.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact"
       },
       "sections": [],
@@ -163,11 +96,9 @@
       "h1": "Get paid the way they already pay.",
       "summary": "A customer approves your request in the wallet on their own phone. You get one clear answer, under your own reference.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact",
-        "flowIds": [
-          "pay_in"
-        ]
+        "about": "pay-ins"
       },
       "sections": [],
       "faq": [],
@@ -180,11 +111,9 @@
       "h1": "Money out, sent once.",
       "summary": "Winnings, refunds, sellers and staff, paid from your own confirmed money. When a reply gets lost, nothing is sent again until the first payout is explained.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact",
-        "flowIds": [
-          "payout"
-        ]
+        "about": "payouts"
       },
       "sections": [],
       "faq": [],
@@ -197,11 +126,9 @@
       "h1": "Your money, home at your bank.",
       "summary": "The processor sends what it holds for you to your company’s account, with a statement that explains every line.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact",
-        "flowIds": [
-          "settlement"
-        ]
+        "about": "settlement"
       },
       "sections": [],
       "faq": [],
@@ -214,8 +141,9 @@
       "h1": "When a payment goes wrong.",
       "summary": "It is easy to show a payment that works. Here are seven that do not, and what happens to the money in each.",
       "primaryCta": {
-        "label": "Discuss your flow",
-        "href": "/contact"
+        "label": "Say hello",
+        "href": "/contact",
+        "about": "trouble"
       },
       "sections": [],
       "faq": [],
@@ -228,8 +156,9 @@
       "h1": "How people pay there.",
       "summary": "The local ways to pay in our three markets, what each one asks of the customer and what is still open on our side.",
       "primaryCta": {
-        "label": "Discuss your flow",
-        "href": "/contact"
+        "label": "Say hello",
+        "href": "/contact",
+        "about": "pay-ins"
       },
       "sections": [],
       "faq": [],
@@ -242,7 +171,7 @@
       "h1": "Three markets. Ghana first.",
       "summary": "No route is live yet. See how people pay in each country, what the rules ask for and what is still open.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact"
       },
       "sections": [],
@@ -287,7 +216,7 @@
         },
         {
           "heading": "Define the operating requirement",
-          "body": "Bring collection, payout, currency and reporting questions into one brief."
+          "body": "Bring collection, payout, currency and reporting questions into one conversation."
         },
         {
           "heading": "Beyond the initial focus",
@@ -331,11 +260,8 @@
       "h1": "India. Build around the local flow.",
       "summary": "Start with the collection or payout scenario, local fields and INR reporting. Confirm the method, merchant scope and operating responsibilities before launch.",
       "primaryCta": {
-        "label": "Add India to your brief",
-        "href": "/contact",
-        "marketIds": [
-          "india"
-        ]
+        "label": "Say hello",
+        "href": "/contact"
       },
       "sections": [
         {
@@ -344,7 +270,7 @@
         },
         {
           "heading": "Choose the flow",
-          "body": "Add pay-ins, payouts or settlement to your brief. If you are still exploring, you can say so."
+          "body": "Pay-ins, payouts or settlement. If you are still exploring, you can say so."
         },
         {
           "heading": "Questions for the setup",
@@ -352,7 +278,7 @@
         },
         {
           "heading": "Build around the local detail",
-          "body": "Add this country to your brief and continue with the same context."
+          "body": "Say which country it is, and the conversation starts there."
         }
       ],
       "faq": [],
@@ -367,11 +293,9 @@
       "h1": "Peru",
       "summary": "Soles, Yape and Plin. Peru is our next candidate, and three questions have to be answered before a route can open.",
       "primaryCta": {
-        "label": "Discuss Peru",
+        "label": "Talk about Peru",
         "href": "/contact",
-        "marketIds": [
-          "peru"
-        ]
+        "in": "peru"
       },
       "sections": [],
       "faq": [],
@@ -384,11 +308,9 @@
       "h1": "Ghana",
       "summary": "Deposits and payouts over MTN Mobile Money, in cedis, for businesses licensed in Ghana. This is the first route we are preparing.",
       "primaryCta": {
-        "label": "Discuss Ghana",
+        "label": "Talk about Ghana",
         "href": "/contact",
-        "marketIds": [
-          "ghana"
-        ]
+        "in": "ghana"
       },
       "sections": [],
       "faq": [],
@@ -401,11 +323,9 @@
       "h1": "Tanzania",
       "summary": "Shillings, and several mobile money networks that work with each other. We are still studying the rules and have no date to offer.",
       "primaryCta": {
-        "label": "Discuss Tanzania",
+        "label": "Talk about Tanzania",
         "href": "/contact",
-        "marketIds": [
-          "tanzania"
-        ]
+        "in": "tanzania"
       },
       "sections": [],
       "faq": [],
@@ -418,11 +338,8 @@
       "h1": "Kenya. Build around the local flow.",
       "summary": "Define the KES flow and the role of mobile money or bank transfers. Confirm recipient data, event meanings and reconciliation requirements.",
       "primaryCta": {
-        "label": "Add Kenya to your brief",
-        "href": "/contact",
-        "marketIds": [
-          "kenya"
-        ]
+        "label": "Say hello",
+        "href": "/contact"
       },
       "sections": [
         {
@@ -431,7 +348,7 @@
         },
         {
           "heading": "Choose the flow",
-          "body": "Add pay-ins, payouts or settlement to your brief. If you are still exploring, you can say so."
+          "body": "Pay-ins, payouts or settlement. If you are still exploring, you can say so."
         },
         {
           "heading": "Questions for the setup",
@@ -439,7 +356,7 @@
         },
         {
           "heading": "Build around the local detail",
-          "body": "Add this country to your brief and continue with the same context."
+          "body": "Say which country it is, and the conversation starts there."
         }
       ],
       "faq": [],
@@ -454,7 +371,7 @@
       "h1": "Side by side.",
       "summary": "The same questions for all three countries, each answer with its source and the day it was checked.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact"
       },
       "sections": [],
@@ -468,7 +385,7 @@
       "h1": "Who we are building for.",
       "summary": "Businesses that take many small payments and pay people back. Licensed betting comes first, because it needs both directions every day.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact"
       },
       "sections": [],
@@ -482,9 +399,9 @@
       "h1": "Deposits and withdrawals for licensed betting.",
       "summary": "For operators licensed in the country where their players are. Ghana is the first one we are preparing.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact",
-        "industryId": "igaming"
+        "about": "betting"
       },
       "sections": [],
       "faq": [],
@@ -499,9 +416,9 @@
       "h1": "Sell to people who pay by phone.",
       "summary": "Games, apps, courses, services and marketplaces. Customers pay from the wallet they use every day, and you can pay sellers back the same way.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact",
-        "industryId": "digital-businesses"
+        "about": "digital"
       },
       "sections": [],
       "faq": [],
@@ -515,8 +432,7 @@
       "summary": "Few calls, honest statuses and signed notifications. The API is not published yet, so what you see here is the design we are building to.",
       "primaryCta": {
         "label": "Read the integration guide",
-        "href": "/developers/integration-guide",
-        "purpose": "technical"
+        "href": "/developers/integration-guide"
       },
       "sections": [],
       "faq": [],
@@ -529,9 +445,9 @@
       "h1": "What you will build.",
       "summary": "Six pieces, in the order you will need them. The field names are examples until the API is published.",
       "primaryCta": {
-        "label": "Discuss an integration",
+        "label": "Ask about the integration",
         "href": "/contact",
-        "purpose": "technical"
+        "about": "integration"
       },
       "sections": [
         {
@@ -600,9 +516,9 @@
       "h1": "The life of a payment.",
       "summary": "Every state a payment can be in, what may follow it and what your system may do meanwhile.",
       "primaryCta": {
-        "label": "Discuss an integration",
+        "label": "Ask about the integration",
         "href": "/contact",
-        "purpose": "technical"
+        "about": "integration"
       },
       "sections": [
         {
@@ -632,9 +548,9 @@
       "h1": "Notifications that may repeat.",
       "summary": "They come signed, sometimes twice and not always in order. Write your code for that from the first day.",
       "primaryCta": {
-        "label": "Discuss an integration",
+        "label": "Ask about the integration",
         "href": "/contact",
-        "purpose": "technical"
+        "about": "integration"
       },
       "sections": [
         {
@@ -675,9 +591,9 @@
       "h1": "Three records, one payment.",
       "summary": "Yours, the processor’s and the bank’s. A month can be closed when they agree, or when every difference has a name.",
       "primaryCta": {
-        "label": "Discuss an integration",
+        "label": "Ask about the integration",
         "href": "/contact",
-        "purpose": "technical"
+        "about": "integration"
       },
       "sections": [
         {
@@ -735,9 +651,9 @@
       "h1": "Looking for licensed processors.",
       "summary": "You hold the licence and the money. We bring merchants, controls and clean records. The contract says who does what.",
       "primaryCta": {
-        "label": "Describe your company",
+        "label": "Work with us",
         "href": "/contact",
-        "purpose": "partner"
+        "about": "partner"
       },
       "sections": [],
       "faq": [],
@@ -750,7 +666,7 @@
       "h1": "We build what surrounds a payment.",
       "summary": "VolumeRail is a merchant payment service in the making. We open one country at a time, starting with Ghana.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact"
       },
       "sections": [],
@@ -767,7 +683,8 @@
       "summary": "A licensed processor in the country, under a contract you can read. Never us. Here is who does what, and what is not finished yet.",
       "primaryCta": {
         "label": "Ask for due diligence",
-        "href": "/contact"
+        "href": "/contact",
+        "about": "papers"
       },
       "sections": [],
       "faq": [],
@@ -796,8 +713,9 @@
       "h1": "What a payment really costs.",
       "summary": "Put two quotes side by side, then ask about the parts that quotes tend to leave out.",
       "primaryCta": {
-        "label": "Discuss your flow",
-        "href": "/contact"
+        "label": "Say hello",
+        "href": "/contact",
+        "about": "cost"
       },
       "sections": [
         {
@@ -839,7 +757,7 @@
       "h1": "Before the first payment.",
       "summary": "What a processor is likely to ask you for. Tick off what you have, then print the rest.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact"
       },
       "sections": [],
@@ -853,8 +771,9 @@
       "h1": "A local method is more than a logo.",
       "summary": "Six questions to answer before a wallet’s logo goes on your checkout.",
       "primaryCta": {
-        "label": "Discuss your flow",
-        "href": "/contact"
+        "label": "Say hello",
+        "href": "/contact",
+        "about": "pay-ins"
       },
       "sections": [
         {
@@ -892,7 +811,7 @@
       "h1": "Pay-in or payout: what is the difference?",
       "summary": "A pay-in is money from a customer to you. A payout is money from you to somebody else. The two share an API and little else.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact"
       },
       "sections": [
@@ -1026,8 +945,9 @@
       "h1": "Before your first settlement.",
       "summary": "Seven things to agree on while everything still works.",
       "primaryCta": {
-        "label": "Discuss your flow",
-        "href": "/contact"
+        "label": "Say hello",
+        "href": "/contact",
+        "about": "settlement"
       },
       "sections": [
         {
@@ -1069,8 +989,9 @@
       "h1": "Is your payment provider licensed in Ghana?",
       "summary": "The Bank of Ghana publishes the list. Here is how to read it, which licence covers merchants’ money and what a provider may never do with it.",
       "primaryCta": {
-        "label": "Discuss your flow",
-        "href": "/contact"
+        "label": "Say hello",
+        "href": "/contact",
+        "in": "ghana"
       },
       "sections": [
         {
@@ -1217,9 +1138,10 @@
       "h1": "Betting payments in Ghana.",
       "summary": "What a licensed operator should know before the first deposit: licences, taxes, wallet limits and the questions for a processor.",
       "primaryCta": {
-        "label": "Discuss your flow",
+        "label": "Say hello",
         "href": "/contact",
-        "industryId": "igaming"
+        "about": "betting",
+        "in": "ghana"
       },
       "sections": [
         {
@@ -1409,8 +1331,9 @@
       "h1": "Mobile money reconciliation, step by step.",
       "summary": "Three lists have to agree: your orders, the provider’s statement and your bank’s. This is how to match them every day, with an example to check.",
       "primaryCta": {
-        "label": "Discuss your flow",
-        "href": "/contact"
+        "label": "Say hello",
+        "href": "/contact",
+        "about": "matching"
       },
       "sections": [
         {
@@ -1574,35 +1497,17 @@
     },
     "contact": {
       "path": "/contact",
-      "eyebrow": "DISCUSS YOUR FLOW",
-      "h1": "Tell us how your money moves.",
-      "summary": "Four short steps, and nothing you need to look up.",
+      "eyebrow": "SAY HELLO",
+      "h1": "One line is enough.",
+      "summary": "Yours is ready. Send it as it is, or say it your way.",
       "primaryCta": {
-        "label": "Send enquiry",
+        "label": "Say hello",
         "href": "/contact"
       },
       "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
-      "ownerGates": [
-        "Durable enquiry handler, owner, privacy notice and delivery destination"
-      ]
-    },
-    "confirmation": {
-      "path": "/contact/confirmation",
-      "eyebrow": "ENQUIRY RECEIVED",
-      "h1": "We have your message.",
-      "summary": "Keep the reference below in case you write to us again.",
-      "primaryCta": {
-        "label": "Return to your brief",
-        "href": "/contact"
-      },
-      "sections": [],
-      "faq": [],
-      "publicationMode": "editorial_review",
-      "ownerGates": [
-        "Show only after server-accepted receipt; no public personal data"
-      ]
+      "ownerGates": []
     },
     "support": {
       "path": "/support",
@@ -1610,21 +1515,21 @@
       "h1": "Where can we help?",
       "summary": "Pick the closest one. You can explain the rest in your own words.",
       "primaryCta": {
-        "label": "Contact support",
+        "label": "Say hello",
         "href": "/contact"
       },
       "sections": [],
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": [
-        "Verified support destination or shared enquiry handler"
+        "A public address in content/channels.json"
       ]
     },
     "privacy": {
       "path": "/legal/privacy",
       "eyebrow": "PRIVACY",
       "h1": "Privacy notice.",
-      "summary": "Read how the responsible entity handles information submitted through this website.",
+      "summary": "What this website knows about you, and what happens when you write to us.",
       "primaryCta": {
         "label": "Contact the data controller",
         "href": "/contact"
@@ -1837,7 +1742,7 @@
         },
         {
           "heading": "Discuss your requirements",
-          "body": "Use a brief to establish the relevant commercial scope."
+          "body": "The scope decides the price. Start with one line."
         }
       ],
       "faq": [],

@@ -8,14 +8,14 @@ const open = routes.filter(
     route.id !== "not_found" &&
     !route.path.includes("["),
 );
-for (const { path } of [...open, { path: "/contact/basic" }])
+for (const { path } of open)
   test(`Accessible and free of sideways scrolling: ${path}`, async ({
     page,
   }) => {
     const wrong: string[] = [];
     page.on("pageerror", (error) => wrong.push(error.message));
     page.on("response", (answer) => {
-      if (answer.status() >= 400 && !answer.url().includes("/api/"))
+      if (answer.status() >= 400)
         wrong.push(`${answer.status()} ${answer.url()}`);
     });
     await page.goto(path);

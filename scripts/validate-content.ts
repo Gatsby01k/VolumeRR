@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { channels, fault } from "../lib/channels";
 import { countries, methods, products, routes, pages } from "../lib/content";
+import { topics } from "../lib/domain/first-line";
 import navigation from "../content/navigation.json";
 import ui from "../content/ui.en.json";
 import copy from "../content/content.en.json";
@@ -16,7 +18,7 @@ import {
   type MarketId,
 } from "../lib/market-facts";
 
-assert.equal(routes.length, 50);
+assert.equal(routes.length, 49);
 assert.equal(
   new Set(routes.map((r) => r.path)).size,
   routes.length,
@@ -38,7 +40,24 @@ for (const route of routes) {
   assert(route.meta.title && route.meta.description);
   if (route.readiness === "reserved")
     assert(!route.navigation && route.indexing === "noindex");
+  // A button to us names a first line that exists, and no other button does.
+  const { label, href, about, in: country, lang } = pages[route.id].primaryCta;
+  assert.equal(
+    route.primary_cta,
+    label,
+    `${route.path}: two names, one button`,
+  );
+  if (href !== "/contact") assert(!about && !country && !lang, route.path);
+  assert(!about || topics.includes(about), `${route.path}: ${about}?`);
+  assert(!country || countries.some((c) => c.id === country), route.path);
 }
+// A wrong digit in an address sends every visitor to a stranger.
+for (const channel of channels) assert.equal(fault(channel), null);
+assert.equal(
+  new Set(channels.map((channel) => channel.kind)).size,
+  channels.length,
+  "content/channels.json names an app twice",
+);
 // What a search engine shows of a page: whole, in the page's own words and
 // never the same twice.
 const open = routes.filter((r) => r.readiness !== "reserved");

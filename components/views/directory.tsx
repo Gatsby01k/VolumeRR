@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PageCopy } from "@/lib/content";
+import { talkHref } from "@/lib/domain/talk";
 import { foreign } from "@/lib/language";
 import { Checklist } from "../parts/checklist";
 import { Quotes } from "../parts/quotes";
@@ -111,6 +112,7 @@ export function ResourcesPage({ page }: { page: PageCopy }) {
       <Ending
         title="Missing a question?"
         text="Send it to us. If we know the answer, it becomes the next guide."
+        cta={{ label: "Say hello", href: "/contact", about: "question" }}
         more={{ label: "Compare three markets", href: "/markets/compare" }}
       />
     </>
@@ -125,19 +127,19 @@ export function SupportPage({ page }: { page: PageCopy }) {
         <Shelf
           items={[
             {
-              href: "/contact?purpose=merchant",
+              href: talkHref({ href: "/contact" }),
               title: "I want to accept or send money",
-              text: "Your business, your country and what you need.",
+              text: "Your business, your country, your question.",
             },
             {
-              href: "/contact?purpose=technical",
+              href: talkHref({ href: "/contact", about: "integration" }),
               title: "I am building the integration",
               text: "Questions about the documents, the statuses or your own case.",
             },
             {
-              href: "/contact?purpose=support",
-              title: "I already wrote to you",
-              text: "Give us the reference you received and we continue from there.",
+              href: talkHref({ href: "/contact", about: "papers" }),
+              title: "I have to check you first",
+              text: "Who holds the money, what is signed and what is not finished yet.",
             },
           ]}
         />

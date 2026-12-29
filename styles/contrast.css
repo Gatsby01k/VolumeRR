@@ -6,8 +6,7 @@
   .switch button,
   .cases-list button,
   .life-map button,
-  .purpose-options button,
-  .phone-keys button {
+  .phone-keys :is(a, button) {
     border: 1px solid;
   }
   .button::before,
@@ -23,8 +22,7 @@
     .switch button,
     .cases-list button,
     .life-map button,
-    .statement-sheet button,
-    .purpose-options button
+    .statement-sheet button
   )[aria-pressed="true"] {
     forced-color-adjust: none;
     border-color: Highlight;
@@ -39,10 +37,6 @@
   input:is([type="checkbox"], [type="radio"]):checked::before {
     forced-color-adjust: none;
     background: HighlightText;
-  }
-  .form-progress [aria-current] button {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
   }
   .bars li i,
   .desk-bar,
@@ -70,14 +64,12 @@
     .flow-card,
     .who-card,
     .method,
-    .pick,
     .tiles li,
     .bars,
     .desk > section,
     .statement-sheet,
     .cases-sheet,
     .exchange-line > li,
-    .contact-side > div,
     .checklist-side,
     .quotes fieldset,
     .nav-dropdown,
@@ -93,7 +85,6 @@
   /* These drawings keep their own colours; their words follow the theme. */
   .gates,
   .wire,
-  .brief-track,
   .printer::before,
   .printer::after {
     forced-color-adjust: none;
@@ -108,8 +99,13 @@
   .cinema-keys input {
     forced-color-adjust: none;
   }
-  .film-screen {
+  .film-screen,
+  .say {
     border: 1px solid;
+  }
+  .say-size i {
+    forced-color-adjust: none;
+    background: CanvasText;
   }
   /* The payout goes in and out of sight behind the hood. */
   .lane-track,

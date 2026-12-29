@@ -6,7 +6,6 @@ import {
   solvePaperGrip,
 } from "../lib/manta/renderer";
 import { clipDuration, restPose, sampleManta } from "../lib/manta/motion";
-import { reactionDuration } from "../lib/domain/companion";
 import rig from "../lib/manta/rig.json";
 
 test("Manta has a finite volume below 8k triangles, with real eyelids and a face independent of fin deformation", () => {
@@ -39,14 +38,13 @@ test("Manta has a finite volume below 8k triangles, with real eyelids and a face
   }
   assert(cream > 100 && lids > 100 && volume > 100);
 });
-test("Every gesture ends at the same rig pose and shares the semantic controller's duration", () => {
+test("Every gesture ends at the same rig pose", () => {
   for (const action of [
     "explore",
     "brief_added",
     "attention",
     "enquiry_received",
   ] as const) {
-    assert.equal(clipDuration[action], reactionDuration[action]);
     assert.deepEqual(sampleManta(action, clipDuration[action]), restPose);
     assert.deepEqual(
       sampleManta(action, clipDuration[action] + 1000),

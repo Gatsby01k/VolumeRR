@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { countries, countryMethods, marketStageLabel } from "@/lib/content";
 import { LocalTime } from "../local-time";
-import { ContextLink } from "../providers";
 import { Still } from "../still";
 
 /** What decides whether a route can open, per market: shown as it stands. */
@@ -57,13 +57,9 @@ export function PlaceCards({
             </div>
           </dl>
           <p className="place-open">{open[country.id]}</p>
-          <ContextLink
-            className="link-line"
-            cta={{
-              label: `See ${country.name}`,
-              href: `/markets/${country.id}`,
-            }}
-          />
+          <Link className="link-line" href={`/markets/${country.id}`}>
+            See {country.name}
+          </Link>
         </article>
       ))}
     </div>

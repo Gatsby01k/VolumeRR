@@ -4,19 +4,25 @@ import AxeBuilder from "@axe-core/playwright";
 // What only appears after a click has to be as readable as the page itself.
 const press = (name: string) => (page: Page) =>
   page.getByRole("button", { name, exact: true }).first().click();
-const pick = (page: Page, name: string) =>
-  page.locator(".pick", { hasText: name }).click();
-const filled = async (page: Page) => {
-  await pick(page, "Ghana");
-  await press("Continue")(page);
-  await pick(page, "Payouts");
-  await press("Continue")(page);
-  // Only an open form asks who we answer.
-  await expect(page.locator("#company, .review-details")).toBeVisible();
-  if (!(await page.locator("#company").isVisible())) return;
-  await page.locator("#company").fill("Example Company");
-  await page.locator("#email").fill("person@example.com");
-  await press("Continue")(page);
+/** Words of one's own in the first message, and then on the way with them. */
+const say = async (page: Page) => {
+  await expect(page.locator(".phone-go")).toBeVisible({ timeout: 20000 });
+  const phone = page.locator(".talk-phone");
+  test.skip(
+    (await phone.getAttribute("data-view")) === "soon",
+    "There is no address yet",
+  );
+  const line = page.getByRole("textbox", { name: "Your line" });
+  await line.fill("Good morning. What do you need from us first?");
+};
+const go = async (page: Page) => {
+  await say(page);
+  // The app of another service is not a part of this test.
+  await page.evaluate(() =>
+    addEventListener("click", (event) => event.preventDefault()),
+  );
+  await page.locator(".phone-go").click();
+  await expect(page.locator(".phone-title")).toBeFocused();
 };
 
 const states: {
@@ -47,26 +53,10 @@ const states: {
     width: 390,
     act: press("Cookie preferences"),
   },
-  { name: "mistakes in the form", path: "/contact", act: press("Continue") },
-  {
-    name: "second step on a phone",
-    path: "/contact",
-    width: 390,
-    act: async (page) => {
-      await pick(page, "Ghana");
-      await press("Continue")(page);
-    },
-  },
-  { name: "check before sending", path: "/contact", act: filled },
-  {
-    name: "the brief on the bottom edge",
-    path: "/contact",
-    act: async (page) => {
-      await filled(page);
-      await page.goto("/trust");
-      await expect(page.locator(".brief-rail")).toBeVisible();
-    },
-  },
+  { name: "words of one's own", path: "/contact", act: say },
+  { name: "words on a phone", path: "/contact", width: 390, act: say },
+  { name: "a line on its way", path: "/contact", act: go },
+  { name: "a line gone from a phone", path: "/contact", width: 390, act: go },
   {
     name: "a declined payment and a refused payout",
     path: "/",
@@ -90,11 +80,6 @@ const states: {
       for (const row of await page.locator("details > summary").all())
         await row.click();
     },
-  },
-  {
-    name: "a printed brief",
-    path: "/brief/sheet?markets=ghana%2Cperu&flows=pay-ins",
-    act: async () => {},
   },
 ];
 

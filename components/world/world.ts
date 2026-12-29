@@ -42,6 +42,8 @@ export type WorldSetup = {
   /** The live screen of the phone, laid on the drawn glass. */
   screen: HTMLElement | null;
   route: (width: number) => Stop[];
+  /** How much larger than on the home page the rail and the payment are. */
+  zoom?: number;
   still: boolean;
   manta: boolean;
   label: Label;
@@ -187,8 +189,9 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
   let bands: { top: number; tone: number }[] = [];
   const watched = new WeakSet<Element>();
   const home = { left: 0, top: 0 };
-  /** Where Manta comes into view with the end of the rail and lets go of it. */
-  const doors = { enter: 0, leave: 0 };
+  /** Where Manta comes into view with the end of the rail and lets go of it,
+      and where the first payment sets out. */
+  const doors = { enter: 0, leave: 0, start: 0 };
 
   function measure() {
     const outer = root.getBoundingClientRect();
@@ -202,9 +205,10 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
     );
     // A low window gets a thinner rail; the headline leaves it that much room.
     scale =
-      width < NARROW
+      (width < NARROW
         ? clamp(width / 780, 0.56, 1)
-        : clamp(Math.min(width / 1440, window.innerHeight / 780), 0.68, 1.5);
+        : clamp(Math.min(width / 1440, window.innerHeight / 780), 0.68, 1.5)) *
+      (setup.zoom ?? 1);
     const boxes = new Map<string, Box>();
     const tones: typeof bands = [];
     const toneOf = (element: Element) => {
@@ -274,7 +278,10 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
       path = layRail(knots, 9);
       reach = deepest(path);
       doors.enter = firstFront(path);
-      doors.leave = path.park + 150 * scale;
+      doors.leave = path.part || path.park + 150 * scale;
+      doors.start = stands.length
+        ? closestTo(path, stands[0].x, stands[0].y)
+        : 0;
       for (const layer of layers) layer.curve.lay(path);
     }
   }
@@ -329,6 +336,8 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
   /** The opening plays for a reader who starts at the top, and only once. */
   const entrance = !still && window.scrollY < window.innerHeight * 0.3;
   let opening = entrance,
+    /** Manta still swims ahead of the end of the rail. */
+    led = entrance,
     age = 0;
   let head = 0,
     pace = 0,
@@ -586,7 +595,7 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
     const [bestX, bestY] = placeOf(best);
     const beside = best.x < 0 || best.x > width,
       edge = best.x < width / 2 ? -best.size * 1.5 : width + best.size * 1.3;
-    if (opening && path) {
+    if (led && path) {
       // She is hidden until the end of the rail comes round into view, swims
       // ahead of it and turns off past the mark of the payment.
       if (head < doors.enter) return null;
@@ -604,7 +613,8 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
       });
       if (head > doors.leave) {
         // She brakes and turns up towards her place.
-        opening = false;
+        led = false;
+        if (!path.part) opening = false;
         manta.vx *= 0.42;
         manta.vy -= 1000 * scale;
       }
@@ -631,7 +641,7 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
       drag = 7.4;
     const far = Math.hypot(best.x - manta.x, best.y - manta.y);
     const lost = manta.waits || far > room * (narrow ? 0.8 : 1.6);
-    if (lost && !opening && !still) {
+    if (lost && !led && !still) {
       // Nobody sees her go. She waits beyond the edge over which her place will
       // come in, tail and shadow too, and flies up to it when it does.
       const way = best.y < middle ? -1 : 1,
@@ -647,7 +657,7 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
       manta.waits = hidden;
     }
     const steps = Math.max(1, Math.ceil(delta / 0.017));
-    for (let i = 0; i < steps && !opening; i++) {
+    for (let i = 0; i < steps && !led; i++) {
       const dt = delta / steps;
       manta.vx += ((goal - manta.x) * pull - manta.vx * drag) * dt;
       manta.vy += ((bestY - manta.y) * pull - manta.vy * drag) * dt;
@@ -725,7 +735,7 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
   function movePayment(delta: number) {
     if (!path) return;
     const at = scrolled();
-    if (at > room * 0.3) opening = false;
+    if (at > room * 0.3) opening = led = false;
     // The end of the rail stays a step ahead of the reader.
     const ahead = at + room * 1.02;
     const goal =
@@ -777,9 +787,10 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
         ease(clamp(Math.abs(at - sentFrom) / (room * 0.6))),
       );
     place = Math.min(place, path.length - 150 * scale);
-    if (parcel < 0 || still) parcel = still ? place : 0;
+    const early = opening && age < SEND;
+    if (parcel < 0 || early || still) parcel = still ? place : doors.start;
     const fast = 3400 * scale;
-    if (still || (opening && age < SEND)) parcelPace = 0;
+    if (still || early) parcelPace = 0;
     else if (Math.abs(place - parcel) > 7000) {
       parcel = place;
       parcelPace = 0;
@@ -792,7 +803,7 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
     const inside =
       (back && Math.abs(parcel - origin) < 130 * scale) ||
       head < 420 * scale ||
-      (opening && age < SEND);
+      early;
     parcelShown = still
       ? back
         ? 0

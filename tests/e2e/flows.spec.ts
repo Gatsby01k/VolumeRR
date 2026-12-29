@@ -70,7 +70,7 @@ test("A payout without an answer is not sent twice", async ({ page }) => {
   await expect(retry.locator("dd").first()).toHaveText(/800\.00/);
 });
 
-test("The eligibility check says no, and carries a yes to the form", async ({
+test("The eligibility check says no, and carries a yes into the first line", async ({
   page,
 }) => {
   await page.goto("/");
@@ -88,92 +88,11 @@ test("The eligibility check says no, and carries a yes to the form", async ({
   await expect(fit.getByRole("heading", { level: 3 })).toHaveText(
     "Yes. Let’s talk.",
   );
-  await fit.getByRole("link", { name: "Discuss your flow" }).click();
-  await expect(page).toHaveURL(/\/contact$/);
-  await expect(page.locator(".contact-side .brief-summary")).toContainText(
-    "Ghana",
+  await fit.getByRole("link", { name: "Say hello" }).click();
+  await expect(page).toHaveURL(/\/contact\?about=betting&in=ghana$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "One line is enough.",
   );
-});
-
-const closed = (page: Page) =>
-  page.locator(".contact-main header").getByText("Nothing is sent yet");
-/** Leaves out a country first, then goes through the choices. */
-async function choose(page: Page) {
-  const next = page.getByRole("button", { name: "Continue", exact: true });
-  await next.click();
-  await expect(page.locator(".error-summary")).toBeFocused();
-  for (const name of ["Ghana", "Peru"])
-    await page.locator("#marketIds .pick", { hasText: name }).click();
-  await next.click();
-  await page.locator(".pick", { hasText: "Payouts" }).click();
-  await next.click();
-}
-
-test("The open form keeps private details out of the browser’s memory", async ({
-  page,
-}) => {
-  await page.goto("/contact");
-  test.skip(await closed(page).isVisible(), "The form is closed");
-  await choose(page);
-  await page.getByLabel("Company or project", { exact: true }).fill("Test Ltd");
-  await page
-    .getByLabel("Email for our answer", { exact: true })
-    .fill("a@example.com");
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  const review = page.locator(".review-details");
-  for (const text of ["Ghana", "Peru", "Payouts", "Test Ltd", "a@example.com"])
-    await expect(review).toContainText(text);
-  const kept = await page.evaluate(() =>
-    JSON.stringify({ ...sessionStorage, ...localStorage }),
-  );
-  expect(kept).toContain("ghana");
-  expect(kept).not.toContain("a@example.com");
-  expect(kept).not.toContain("Test Ltd");
-});
-
-test("The closed form asks for nothing personal and ends in a brief to keep", async ({
-  page,
-  context,
-}) => {
-  // Nobody can have sent a message while the form was closed.
-  await page.goto("/contact?purpose=support");
-  test.skip(!(await closed(page).isVisible()), "The form is open");
-  await expect(
-    page.getByRole("button", { name: "A message I sent before" }),
-  ).toHaveCount(0);
-  await choose(page);
-  await expect(
-    page.getByRole("heading", { name: "Your brief is ready." }),
-  ).toBeFocused();
-  const review = page.locator(".review-details");
-  for (const text of ["Taking or sending payments", "Ghana, Peru", "Payouts"])
-    await expect(review).toContainText(text);
-  await expect(review).not.toContainText(/company|email/i);
-  await expect(page.locator(".contact-main")).toContainText(
-    "Nothing has been sent.",
-  );
-  await expect(
-    page.getByRole("button", { name: "Send", exact: true }),
-  ).toHaveCount(0);
-  const opened = context.waitForEvent("page");
-  await page.getByRole("link", { name: /^Open the sheet/ }).click();
-  const sheet = (await opened).locator(".scope-sheet");
-  for (const text of ["What we need.", "Ghana", "Peru", "Payouts"])
-    await expect(sheet).toContainText(text);
-});
-
-test("The choices follow to other pages until they are cleared", async ({
-  page,
-}) => {
-  await page.goto("/contact");
-  await choose(page);
-  await page.goto("/payments/payouts");
-  const slip = page.getByRole("complementary", { name: "Your payment brief" });
-  await expect(slip).toContainText("2 markets / 1 product");
-  await slip.getByRole("button", { name: "Remove Peru from brief" }).click();
-  await expect(slip).toContainText("1 market / 1 product");
-  await slip.getByRole("button", { name: "Clear brief" }).click();
-  await expect(slip).toHaveCount(0);
 });
 
 test("Two quotes are compared on the visitor’s own figures", async ({
@@ -309,11 +228,4 @@ test("The guide for Peru is in Spanish, and the page says so", async ({
   await expect(page.locator(".next-read strong")).toHaveAttribute("lang", "en");
   await page.locator(".next-read").click();
   await expect(html).toHaveAttribute("lang", "en");
-});
-
-test("Unaccepted confirmation never reports success", async ({ page }) => {
-  await page.goto("/contact/confirmation");
-  await expect(
-    page.getByRole("heading", { name: "There is no message to show." }),
-  ).toBeVisible();
 });

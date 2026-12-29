@@ -6,12 +6,13 @@ import {
   gates,
   licences,
   papersInShort,
+  topicOf,
   trades,
   type Licence,
   type Trade,
 } from "@/lib/domain/fit";
 import { countries } from "@/lib/registry";
-import { ContextLink } from "../providers";
+import { TalkLink } from "../talk/link";
 
 function Question<T extends string>({
   title,
@@ -136,14 +137,14 @@ export function Fit({
               <p>{words.text}</p>
               {fit && fit.verdict !== "no" && (
                 <>
-                  <ContextLink
+                  <TalkLink
                     cta={{
-                      label: "Discuss your flow",
+                      label: "Say hello",
                       href: "/contact",
-                      marketIds: country ? [country.id] : [],
+                      ...topicOf(trade!, country?.id, licence!),
                     }}
                   />
-                  <h4>Have this ready</h4>
+                  <h4>Asked for later</h4>
                   <ul>
                     {papersInShort.map((paper) => (
                       <li key={paper}>{paper}</li>

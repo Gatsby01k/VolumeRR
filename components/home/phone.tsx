@@ -3,7 +3,7 @@
 import type { MouseEvent } from "react";
 import { amountText } from "@/lib/simulation";
 import { LocalTime } from "../local-time";
-import { useBrief } from "../providers";
+import { usePreferences } from "../preferences";
 import { rideTo } from "./ride";
 import { useVisit } from "./visit";
 
@@ -37,7 +37,7 @@ const endings = {
 /** The customer's side. The engine lays this screen on the drawn phone. */
 export function Phone() {
   const { market, till, payment, phone, choose, again } = useVisit();
-  const { reducedMotion } = useBrief();
+  const { reducedMotion } = usePreferences();
   const ending = phone === "request" || phone === "pin" ? null : endings[phone];
   // The payment is already on its way down: the page goes after it.
   const follow = (event: MouseEvent) => {

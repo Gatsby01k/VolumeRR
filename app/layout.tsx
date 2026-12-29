@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Document } from "@/components/document";
-import { Providers } from "@/components/providers";
+import { PreferencesProvider } from "@/components/preferences";
 import { InlineScript } from "@/components/inline-script";
 import { Header } from "@/components/navigation";
 import { PageTurn } from "@/components/page-turn";
@@ -111,7 +111,7 @@ export default function RootLayout({
         <InlineScript html={early} />
       </head>
       <body>
-        <Providers>
+        <PreferencesProvider>
           <a className="skip-link" href="#main" lang="en">
             Skip to content
           </a>
@@ -122,7 +122,7 @@ export default function RootLayout({
             </main>
             <Footer />
           </PageTurn>
-        </Providers>
+        </PreferencesProvider>
       </body>
     </Document>
   );

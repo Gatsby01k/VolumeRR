@@ -8,7 +8,7 @@ import { cityOf } from "../footer";
 import { LocalTime } from "../local-time";
 import { Bars } from "../parts/bars";
 import { Cite, Sources } from "../parts/sources";
-import { ContextLink } from "../providers";
+import { TalkLink } from "../talk/link";
 import { Band, BandHead, Ending, Tiles } from "../scene";
 import { Still } from "../still";
 
@@ -82,7 +82,7 @@ export function CountryPage({
               {marketStageLabel(country.stage)}
             </p>
             <p className="lead">{page.summary}</p>
-            <ContextLink cta={page.primaryCta} />
+            <TalkLink cta={page.primaryCta} />
           </div>
           <dl className="country-line">
             <div>

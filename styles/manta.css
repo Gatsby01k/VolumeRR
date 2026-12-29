@@ -32,19 +32,3 @@ html[data-manta="off"] .manta {
     visibility: hidden;
   }
 }
-
-.manta-brief-impulse {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 80;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--lime);
-  pointer-events: none;
-  opacity: 0;
-}
-html[data-motion="reduced"] .manta-brief-impulse {
-  display: none;
-}

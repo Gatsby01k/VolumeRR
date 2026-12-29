@@ -1,4 +1,4 @@
-import { ContextLink } from "../providers";
+import { TalkLink } from "../talk/link";
 import { Still } from "../still";
 import { FilmLink } from "./cinema";
 import { Phone } from "./phone";
@@ -33,7 +33,7 @@ export function Hero() {
             Answer the payment on the phone and follow it, or{" "}
             <FilmLink className="hero-film">watch the film</FilmLink>.
           </p>
-          <ContextLink cta={{ label: "Discuss your flow", href: "/contact" }} />
+          <TalkLink cta={{ label: "Say hello", href: "/contact" }} />
           {/* Where she looks after a payment that has just left. */}
           <i
             className="hero-exit"

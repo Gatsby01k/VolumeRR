@@ -7,7 +7,7 @@ import type { StillName } from "@/lib/stills";
 import { CopyCode } from "../copy-code";
 import { LifeMap } from "../parts/life-map";
 import { Cite, Sources } from "../parts/sources";
-import { ContextLink } from "../providers";
+import { TalkLink } from "../talk/link";
 import { Band, BandHead, Questions, Scene } from "../scene";
 import { docs } from "./developers";
 import { guides } from "./directory";
@@ -257,7 +257,7 @@ export function ArticlePage({ page }: { page: PageCopy }) {
         }
       >
         <div className="reading-end">
-          <ContextLink cta={page.primaryCta} />
+          <TalkLink cta={page.primaryCta} />
         </div>
       </Reading>
       <Questions surface="dark" title={say.questions} items={page.faq} />
@@ -289,37 +289,30 @@ export function LegalPage({ page, kind }: { page: PageCopy; kind: string }) {
         <article className="reading-body">
           <p className="reading-note">
             This text is not final. The company responsible for this site has
-            not approved a public legal notice yet, and the contact form stays
-            closed to the public until it has.
+            not approved a public legal notice yet.
           </p>
+          {kind === "privacy" && (
+            <section>
+              <h2>What you write to us</h2>
+              <p>
+                This site has no form and no account. The line on the contact
+                page stays in your browser until you press the button. Then it
+                opens in the app you choose, WhatsApp, Telegram or your email,
+                and travels under the terms of that app.
+              </p>
+            </section>
+          )}
           {kind === "cookies" ? (
             <>
               <section>
                 <h2>What the site stores</h2>
                 <dl className="pairs">
                   <div>
-                    <dt>volumerail.brief.v1</dt>
-                    <dd>
-                      Session storage. The markets and products you chose, the
-                      reason for your message and the page you came from. It is
-                      removed after 24 hours or when the session ends. No
-                      contact details and no free text.
-                    </dd>
-                  </div>
-                  <div>
                     <dt>volumerail.preferences.v1</dt>
                     <dd>
                       Local storage. Whether Manta is shown, how much moves and
                       your choice about analytics. It stays until you change or
                       clear it.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>vr_receipt</dt>
-                    <dd>
-                      An essential cookie, set after your message was received.
-                      It holds a random token, never contact details, and ends
-                      after one hour. Scripts cannot read it.
                     </dd>
                   </div>
                 </dl>
@@ -339,7 +332,7 @@ export function LegalPage({ page, kind }: { page: PageCopy; kind: string }) {
                 <h2>{section.heading}</h2>
                 <p>
                   {section.body.startsWith("Owner-required")
-                    ? "The responsible company has to supply and approve this part before the form opens to the public."
+                    ? "The responsible company still has to supply and approve this part."
                     : section.body}
                 </p>
               </section>

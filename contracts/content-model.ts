@@ -7,7 +7,6 @@ export type MarketStage = 'first_corridor' | 'expansion_candidate' | 'research_c
 export type OperatingModel = 'unverified' | 'infrastructure_with_partners' | 'direct_licensed_processing' | 'orchestration_only';
 export type PublicationState = 'draft' | 'editorial_review' | 'approved' | 'published' | 'archived';
 export type RegionId = 'asia' | 'latam' | 'africa';
-export type EnquiryPurpose = 'merchant' | 'partner' | 'technical' | 'support';
 export type CountryId = string;
 export type EvidenceId = string;
 export type ISODateTime = string;
@@ -65,30 +64,6 @@ export interface IndustryRecord {
   id: string; title: string; summary: string; operatingQuestions: string[];
   relatedFlowIds: FlowId[]; policyId?: string; publicationState: PublicationState;
 }
-export interface BriefContext {
-  version: '1.0'; marketIds: CountryId[]; flowIds: FlowId[]; otherMarkets: string[];
-  marketExploring: boolean; flowExploring: boolean; industryId?: string;
-  /** Local-currency bank settlement only at launch (foundation v1.2); stablecoin is not offered. */
-  purpose: EnquiryPurpose; settlementPreference?: 'not_sure' | 'bank' | 'other';
-  sourceRoute: string; updatedAt: ISODateTime;
-}
-export interface EnquiryDraft extends BriefContext {
-  requestIdempotencyKey: string; company: string; name?: string; email: string; website?: string;
-  partnerType?: 'payment_provider' | 'commercial' | 'technical' | 'other';
-  expectedMonthlyAmount?: number; expectedMonthlyCurrency?: string;
-  requirements?: string; supportReference?: string;
-  privacyAcknowledged: boolean; privacyNoticeVersion: string; marketingConsent: boolean; locale: Locale;
-}
-export interface EnquiryReceipt {
-  kind: 'accepted'; receiptId: string; acceptedAt: ISODateTime; duplicate: boolean;
-}
-export interface FieldError { field: string; code: string; message: string; }
-export type EnquiryResponse =
-  | EnquiryReceipt
-  | { kind: 'validation_error'; fieldErrors: FieldError[]; }
-  | { kind: 'conflict'; code: 'idempotency_payload_mismatch'; }
-  | { kind: 'rate_limited'; retryAfterSeconds: number; }
-  | { kind: 'unavailable'; retryable: true; };
 export interface RouteRecord {
   id: string; path: string; template: string; title: string; locale: Locale;
   indexing: 'index' | 'noindex'; publicationState: PublicationState;
@@ -103,8 +78,12 @@ export interface NavigationConfig { items: NavigationItem[]; primaryCta: CtaCont
 export interface NavigationGroup { label: string; items: NavigationItem[]; }
 export interface HeroContent { eyebrow: string; lines: string[]; summary: string; primary: CtaContext; signature: boolean; }
 export interface HeadingContent { eyebrow?: string; lines: string[]; level: 1 | 2 | 3; }
+/** What the ready first line on the contact page is about (lib/domain/first-line.ts). */
+export type TalkTopic = 'payments' | 'pay-ins' | 'payouts' | 'settlement' | 'betting' | 'betting-applied' | 'digital' | 'elsewhere' | 'partner' | 'integration' | 'papers' | 'cost' | 'trouble' | 'matching' | 'question';
 export interface CtaContext {
-  label: string; href: string; purpose?: EnquiryPurpose; marketIds?: CountryId[]; flowIds?: FlowId[]; industryId?: string;
+  label: string; href: string;
+  /** Only for buttons that lead to the contact page. */
+  about?: TalkTopic; in?: CountryId; lang?: 'es';
 }
 export interface MarketFilterState { q: string; region?: RegionId; flow?: FlowId; methodCategory?: MethodRecord['category']; }
 export interface ComparisonModel { countryIds: CountryId[]; criteria: string[]; maxCountries: 3; }
@@ -138,18 +117,6 @@ export interface CookiePolicy {
   optional: { category: 'analytics' | 'marketing'; enabledByDefault: false; vendors: string[]; }[];
 }
 
-
-/** Transport shape: do not send local storage metadata to the server. */
-export interface WebsiteEnquiryPayload extends Omit<EnquiryDraft, 'version' | 'updatedAt' | 'privacyAcknowledged' | 'locale'> {
-  schemaVersion: '1.0'; privacyAcknowledged: true; locale: 'en';
-}
-
-export type CompanionState = 'ready' | 'explore' | 'brief_added' | 'attention' | 'enquiry_received' | 'reduced_static' | 'hidden';
-export interface CompanionEvent {
-  type: 'market_selected' | 'brief_updated' | 'validation_failed' | 'enquiry_accepted' | 'motion_changed' | 'visibility_changed';
-  countryId?: CountryId; receiptAccepted?: true;
-}
-export interface CompanionPreferences { visible: boolean; motion: 'system' | 'reduced'; }
 
 export interface DesignRouteRecord extends RouteRecord {
   readiness: 'core' | 'review' | 'requires_connection' | 'legal_review' | 'reserved';

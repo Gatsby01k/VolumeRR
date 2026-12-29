@@ -15,7 +15,7 @@ import {
   type MantaPose,
 } from "@/lib/manta/motion";
 import { paperSurface, paperContact } from "@/lib/manta/paper";
-import { useBrief } from "./providers";
+import { usePreferences } from "./preferences";
 
 type Renderer = Awaited<
   ReturnType<(typeof import("@/lib/manta/renderer"))["createMantaRenderer"]>
@@ -28,7 +28,7 @@ const actions: [MantaAction, string][] = [
   ["enquiry_received", "Квитанция"],
 ];
 export function MantaMotionStudy({ paper }: { paper: ReactNode }) {
-  const { reducedMotion, mantaVisible } = useBrief();
+  const { reducedMotion, mantaVisible } = usePreferences();
   const root = useRef<HTMLDivElement>(null),
     canvas = useRef<HTMLCanvasElement>(null);
   const slider = useRef<HTMLInputElement>(null),

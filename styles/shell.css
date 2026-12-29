@@ -329,6 +329,8 @@ html:not([data-js]) .nav-toggle {
       display: flex;
       align-items: center;
       min-height: 48px;
+      /* The header around it lets every press through. */
+      pointer-events: auto;
       font-size: clamp(14px, 4.2vw, 18px);
       font-weight: 650;
       color: inherit;
@@ -445,6 +447,12 @@ html:not([data-js]) .nav-toggle {
 .footer-settings button:hover {
   text-decoration-color: var(--lime);
 }
+/* Without a script they would do nothing. */
+@media (scripting: none) {
+  .footer-settings {
+    display: none;
+  }
+}
 .wide-wordmark {
   --glint: 30%;
   position: relative;
@@ -483,9 +491,6 @@ html:not([data-js]) .nav-toggle {
 .wide-wordmark:focus-visible {
   outline-offset: -6px;
 }
-body.has-brief .site-footer {
-  padding-bottom: 104px;
-}
 @media (max-width: 999px) {
   .footer-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -509,102 +514,7 @@ body.has-brief .site-footer {
   }
 }
 
-/* The brief travels with you: a paper slip on the bottom edge. */
-.brief-rail {
-  position: fixed;
-  z-index: 50;
-  left: 50%;
-  bottom: 18px;
-  translate: -50% 0;
-  width: min(100% - 2 * var(--gutter), 1080px);
-  filter: drop-shadow(0 14px 30px #00000059);
-  animation: slip-in 0.7s var(--ease);
-}
-@keyframes slip-in {
-  from {
-    transform: translateY(150%);
-  }
-}
-.rail-inner {
-  --bg: var(--paper-raised);
-  --fg: var(--ink);
-  --muted: var(--muted-light);
-  --rule: var(--line-light);
-  --focus: var(--focus-light);
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  min-height: 80px;
-  padding: 10px 14px 10px 30px;
-  border-radius: 99px;
-  background: var(--paper-raised);
-  box-shadow: inset 0 2px 0 #fff;
-  color: var(--ink);
-}
-.rail-title {
-  display: grid;
-  flex: none;
-  line-height: 1.3;
-}
-.rail-title > :last-child {
-  font-weight: 700;
-}
-.rail-choices {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  min-width: 0;
-}
-.rail-choices .chip {
-  min-height: 44px;
-}
-.brief-rail .button {
-  margin-left: auto;
-  flex: none;
-}
-.brief-rail .rail-manta {
-  position: absolute;
-  top: -76px;
-  right: 40px;
-  width: 150px;
-}
-.toast {
-  position: fixed;
-  z-index: 90;
-  left: 50%;
-  top: calc(var(--header) + 12px);
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: max-content;
-  max-width: calc(100% - 2 * var(--gutter));
-  padding: 6px 6px 6px 24px;
-  border-radius: 99px;
-  background: var(--lime);
-  box-shadow:
-    inset 0 2px 0 #f3ffb8,
-    0 0 0 4px #1b2325,
-    0 20px 40px -14px #000a;
-  color: var(--ink);
-  font-weight: 700;
-  --focus: var(--ink);
-  animation: toast-in 0.5s var(--ease);
-}
-.toast button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-@keyframes toast-in {
-  from {
-    transform: translateY(-140%);
-  }
-}
+/* The choices of a visitor about the site itself. */
 .preferences-dialog {
   width: min(560px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
@@ -641,44 +551,18 @@ body.has-brief .site-footer {
   display: flex;
   margin-top: 22px;
 }
-@media (max-width: 719px) {
-  .brief-rail {
-    bottom: max(10px, env(safe-area-inset-bottom));
-    width: calc(100% - 20px);
+@media print {
+  @page {
+    margin: 14mm;
   }
-  .rail-inner {
-    gap: 10px;
-    min-height: 68px;
-    padding-left: 18px;
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
   }
-  .rail-choices {
-    display: none;
-  }
-  .rail-title .eyebrow,
-  .rail-count .muted {
-    display: none;
-  }
-  .rail-count span {
-    display: block;
-    white-space: nowrap;
-  }
-  .brief-rail .button {
-    --h: 50px;
-    padding: 6px 22px 6px calc(var(--w) + 18px);
-  }
-  .brief-rail .button:is(:hover, :focus-visible) {
-    padding: 6px calc(var(--w) + 18px) 6px 22px;
-  }
-  .brief-rail .icon-button {
-    display: none;
-  }
-  .brief-rail .rail-manta {
-    right: 0;
-    top: -64px;
-    width: 122px;
-  }
-  .rail-title {
-    flex: 0 1 auto;
-    min-width: 0;
+  .site-header,
+  .site-footer,
+  .skip-link {
+    display: none !important;
   }
 }
