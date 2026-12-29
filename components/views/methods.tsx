@@ -19,7 +19,7 @@ const methods: Method[] = [
     market: { label: "Ghana", href: "/markets/ghana" },
     ground: "lime",
     about:
-      "A wallet that belongs to a phone number. It is run by MTN’s own licensed company, one of five wallet issuers in Ghana.",
+      "A wallet that belongs to a phone number. It is run by MTN’s own company, one of five wallet issuers on the central bank’s list.",
     steps: [
       "A request appears on the customer’s phone.",
       "They approve or reject it, in the app or through the phone’s menu.",

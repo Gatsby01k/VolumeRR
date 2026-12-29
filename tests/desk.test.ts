@@ -9,6 +9,8 @@ import {
   statementLines,
   stillOpen,
 } from "../lib/desk";
+import { pages } from "../lib/content";
+import { amountText } from "../lib/simulation";
 
 test("the preview of the position adds up", () => {
   const part = Object.fromEntries(deskPosition.map((p) => [p.id, p.amount]));
@@ -38,4 +40,18 @@ test("the settlement equals its lines, and a partial receipt stays open", () => 
   assert.equal(settled, 3766760);
   assert.equal(stillOpen(3000000), 766760);
   assert.equal(stillOpen(settled), 0);
+});
+
+test("the guide to reconciliation shows the same settlement to the last pesewa", () => {
+  const table = pages.guide_match.sections.find((part) => part.table)!.table!;
+  const received = 3000000;
+  assert.deepEqual(
+    table.rows.map((row) => row[1]),
+    [
+      ...statementLines.map((line) => amountText(line.amount)),
+      amountText(settled),
+      amountText(received),
+      amountText(stillOpen(received)),
+    ],
+  );
 });

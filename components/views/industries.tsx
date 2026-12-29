@@ -254,7 +254,10 @@ export function GamingPage({ page }: { page: PageCopy }) {
         title="Which licence do you hold?"
         text="Start with that. The rest is easier once we know it."
         cta={page.primaryCta}
-        more={{ label: "Read about Ghana", href: "/markets/ghana" }}
+        more={{
+          label: "Licences, taxes and limits in Ghana",
+          href: "/resources/betting-payments-ghana",
+        }}
       />
     </>
   );

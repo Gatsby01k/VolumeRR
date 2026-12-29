@@ -428,6 +428,9 @@
   line-height: 0.95;
   letter-spacing: -0.052em;
 }
+.ending h2[data-long="true"] {
+  font-size: clamp(min(38px, 9.4vw), 6.4vw, 136px);
+}
 .ending .lead {
   margin-top: 24px;
 }
@@ -447,6 +450,9 @@
   }
   .scene h1 {
     font-size: clamp(38px, 11.2vw, 92px);
+  }
+  .scene h1[data-long="true"] {
+    font-size: clamp(32px, 9.8vw, 92px);
   }
   .band h2 {
     font-size: clamp(33px, 9vw, 72px);

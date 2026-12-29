@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:3018",
-  "checkedAt": "2026-12-27T03:20:07.971Z",
+  "base": "http://127.0.0.1:3019",
+  "checkedAt": "2026-12-29T00:23:09.139Z",
   "results": [
     {
       "path": "/",
@@ -202,6 +202,24 @@
     },
     {
       "path": "/resources/settlement-readiness",
+      "status": 200,
+      "h1": 1,
+      "ok": true
+    },
+    {
+      "path": "/resources/licensed-payment-providers-ghana",
+      "status": 200,
+      "h1": 1,
+      "ok": true
+    },
+    {
+      "path": "/resources/betting-payments-ghana",
+      "status": 200,
+      "h1": 1,
+      "ok": true
+    },
+    {
+      "path": "/resources/mobile-money-reconciliation",
       "status": 200,
       "h1": 1,
       "ok": true

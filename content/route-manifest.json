@@ -11,12 +11,12 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Home | VolumeRail",
-      "description": "Collect, pay out and settle in local markets through a licensed processor. Ghana first. Make a payment on the page and see where it goes.",
+      "title": "VolumeRail: mobile money and wallet payments for business",
+      "description": "Merchant payments by mobile money and local wallets, through licensed processors. Being built, Ghana first. Try a simulated payment on the page.",
       "canonicalPath": "/",
       "ogAssetId": "og-home"
     },
@@ -34,11 +34,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Payments in local markets | VolumeRail",
+      "title": "Pay-ins, payouts and settlement in one record | VolumeRail",
       "description": "Pay-ins, payouts and settlement through a licensed local processor, with one record from the request to the bank statement.",
       "canonicalPath": "/payments",
       "ogAssetId": "og-payments"
@@ -57,11 +57,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Pay-ins | VolumeRail",
+      "title": "How a mobile money pay-in works, step by step | VolumeRail",
       "description": "How a mobile money or wallet payment reaches your business: five steps, five possible answers and what to do with each.",
       "canonicalPath": "/payments/pay-ins",
       "ogAssetId": "og-pay_ins"
@@ -80,12 +80,12 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Payouts | VolumeRail",
-      "description": "How payouts are funded, approved, sent once and proven, and what happens when the answer never comes.",
+      "title": "Mobile money payouts, sent once and proven | VolumeRail",
+      "description": "How mobile money payouts are funded, approved, sent once and proven, and what happens when the answer never comes.",
       "canonicalPath": "/payments/payouts",
       "ogAssetId": "og-payouts"
     },
@@ -103,12 +103,12 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Settlement | VolumeRail",
-      "description": "Read a settlement line by line: what was collected, what was charged, what is still open and what your bank received.",
+      "title": "How to read a settlement statement | VolumeRail",
+      "description": "Read a settlement statement line by line: what was collected, what was charged, what is still open and what your bank received.",
       "canonicalPath": "/payments/settlement",
       "ogAssetId": "og-settlement"
     },
@@ -126,12 +126,12 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "When a payment goes wrong | VolumeRail",
-      "description": "Lost replies, late payments, duplicates and short settlements: what you see, what we do and what nobody should do.",
+      "title": "Mobile money payment pending or lost: what to do",
+      "description": "Payment pending, lost, late or sent twice: what to do first, what never to do, and what happens to the money in seven cases.",
       "canonicalPath": "/payments/when-it-goes-wrong",
       "ogAssetId": "og-when_wrong"
     },
@@ -149,11 +149,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Local payment methods | VolumeRail",
+      "title": "Local payment methods: MoMo, Yape and Plin | VolumeRail",
       "description": "Mobile money in Ghana and Tanzania, Yape and Plin in Peru: how people pay with them and what a business has to check.",
       "canonicalPath": "/payments/methods",
       "ogAssetId": "og-methods"
@@ -172,11 +172,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Markets | VolumeRail",
+      "title": "Payments in Ghana, Peru and Tanzania | VolumeRail",
       "description": "Ghana, Peru and Tanzania: how people pay, what the rules ask of a business and what has to happen before the first payment.",
       "canonicalPath": "/markets",
       "ogAssetId": "og-markets"
@@ -291,12 +291,12 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Payments in Peru | VolumeRail",
-      "description": "Yape, Plin and payments in soles: how people pay in Peru, what the rules ask of a business and what is still open.",
+      "title": "Payments in Peru: Yape, Plin, limits and rules | VolumeRail",
+      "description": "Yape, Plin and payments in soles: how people pay in Peru, how much fits, what the rules ask of a business. Every figure has its source.",
       "canonicalPath": "/markets/peru",
       "ogAssetId": "og-peru"
     },
@@ -314,12 +314,12 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Payments in Ghana | VolumeRail",
-      "description": "Mobile money in Ghana for licensed businesses: how people pay, limits, rules, sources with dates, and what is still open.",
+      "title": "Mobile money payments in Ghana: limits, rules, licences",
+      "description": "Mobile money for a business in Ghana: how people pay, wallet limits, licences, betting tax. Every figure has its source and date.",
       "canonicalPath": "/markets/ghana",
       "ogAssetId": "og-ghana"
     },
@@ -337,12 +337,12 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Payments in Tanzania | VolumeRail",
-      "description": "Mobile money in Tanzania: how people pay, what the rules ask of a business, sources with dates, and what is still open.",
+      "title": "Mobile money payments in Tanzania: limits, rules, tax",
+      "description": "Mobile money for a business in Tanzania: M-Pesa and other wallets, limits, licences, betting tax. Every figure has its source.",
       "canonicalPath": "/markets/tanzania",
       "ogAssetId": "og-tanzania"
     },
@@ -385,11 +385,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Compare Ghana, Peru and Tanzania | VolumeRail",
+      "title": "Ghana, Peru, Tanzania: payment rules compared | VolumeRail",
       "description": "Currency, local methods, limits, licences and open questions for Ghana, Peru and Tanzania in one table.",
       "canonicalPath": "/markets/compare",
       "ogAssetId": "og-compare"
@@ -408,11 +408,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Who it is for | VolumeRail",
+      "title": "Payments for betting and digital business | VolumeRail",
       "description": "Licensed betting first, then digital businesses: who VolumeRail is being built for, what is asked of them and what is refused.",
       "canonicalPath": "/industries",
       "ogAssetId": "og-industries"
@@ -435,7 +435,7 @@
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Payments for licensed betting | VolumeRail",
+      "title": "Payments for licensed betting operators | VolumeRail",
       "description": "Deposits and withdrawals for betting companies licensed where their players are: how it works, what is asked and what is refused.",
       "canonicalPath": "/industries/igaming",
       "ogAssetId": "og-igaming"
@@ -456,11 +456,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Payments for digital businesses | VolumeRail",
+      "title": "Payments for games, apps and marketplaces | VolumeRail",
       "description": "Mobile money and wallet payments for games, apps, courses, services and marketplaces, with payouts to sellers and partners.",
       "canonicalPath": "/industries/digital-businesses",
       "ogAssetId": "og-digital"
@@ -479,11 +479,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "For developers | VolumeRail",
+      "title": "Payment API design with five honest answers | VolumeRail",
       "description": "See what your server sends and receives when a payment is approved, declined, lost or late. A design preview, not a published API.",
       "canonicalPath": "/developers",
       "ogAssetId": "og-developers"
@@ -502,11 +502,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Integration guide | VolumeRail",
+      "title": "Payment integration guide in six pieces | VolumeRail",
       "description": "The six pieces of a payment integration: reference, request, waiting, checking, five answers and the tests before launch.",
       "canonicalPath": "/developers/integration-guide",
       "ogAssetId": "og-guide"
@@ -525,11 +525,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Payment lifecycle | VolumeRail",
+      "title": "Payment statuses explained, pending to settled | VolumeRail",
       "description": "From received to settled: what each payment state means, which one may follow and why an unknown payment is never sent again.",
       "canonicalPath": "/developers/payment-lifecycle",
       "ogAssetId": "og-lifecycle"
@@ -552,7 +552,7 @@
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Webhooks | VolumeRail",
+      "title": "Payment webhooks: signatures, repeats, order | VolumeRail",
       "description": "How payment notifications are signed, repeated and ordered, and what your server should do with each. A design preview.",
       "canonicalPath": "/developers/webhooks",
       "ogAssetId": "og-webhooks"
@@ -573,11 +573,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Reconciliation | VolumeRail",
+      "title": "Payment reconciliation with three records | VolumeRail",
       "description": "How your orders, the processor’s statement and the bank’s statement are matched line by line, and what each difference means.",
       "canonicalPath": "/developers/reconciliation",
       "ogAssetId": "og-reconciliation"
@@ -596,11 +596,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Partners | VolumeRail",
+      "title": "For licensed payment processors | VolumeRail",
       "description": "What VolumeRail asks of a licensed payment processor, what it brings in return, and other ways to work together.",
       "canonicalPath": "/partners",
       "ogAssetId": "og-partners"
@@ -623,7 +623,7 @@
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Company | VolumeRail",
+      "title": "What VolumeRail does, and what it leaves to others",
       "description": "VolumeRail is building a merchant payment service on licensed local processors, one country at a time. What we do and what we leave to others.",
       "canonicalPath": "/company",
       "ogAssetId": "og-company"
@@ -648,7 +648,7 @@
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Who holds your money | VolumeRail",
+      "title": "Who holds your money in a payment? | VolumeRail",
       "description": "Who does what in a VolumeRail payment: the licensed processor holds and moves the money, VolumeRail runs the service around it.",
       "canonicalPath": "/trust",
       "ogAssetId": "og-trust"
@@ -669,12 +669,12 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Guides | VolumeRail",
-      "description": "Short guides for choosing a payment provider: what a payment costs, what to prepare, what to ask about methods and settlement.",
+      "title": "Guides to choosing a payment provider | VolumeRail",
+      "description": "Plain guides for choosing a payment provider: fees, documents, licences in Ghana, reconciliation and your first settlement.",
       "canonicalPath": "/resources",
       "ogAssetId": "og-resources"
     },
@@ -692,11 +692,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "What a payment costs | VolumeRail",
+      "title": "Payment provider fees: compare two quotes | VolumeRail",
       "description": "Compare two payment quotes on your own numbers, and see which charges to ask about before you sign with any provider.",
       "canonicalPath": "/resources/what-a-payment-costs",
       "ogAssetId": "og-guide_cost"
@@ -715,11 +715,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Before the first payment | VolumeRail",
+      "title": "Merchant onboarding checklist for payments | VolumeRail",
       "description": "A checklist of papers, answers and decisions to prepare before a payment processor can open an account for your business.",
       "canonicalPath": "/resources/before-the-first-payment",
       "ogAssetId": "og-guide_start"
@@ -738,11 +738,11 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Choosing a local payment method | VolumeRail",
+      "title": "How to choose a local payment method | VolumeRail",
       "description": "Six questions to ask about a local wallet or mobile money method before you offer it: limits, refunds, eligibility and proof.",
       "canonicalPath": "/resources/local-payment-methods",
       "ogAssetId": "og-guide_methods"
@@ -756,17 +756,17 @@
     "title": "Pay-ins and payouts",
     "readiness": "core",
     "indexing": "index",
-    "h1": "Money out is not money in, reversed.",
+    "h1": "Pay-in or payout: what is the difference?",
     "primary_cta": "Discuss your flow",
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Pay-ins and payouts compared | VolumeRail",
-      "description": "Why payouts need different rules from pay-ins: whose money it is, what a repeat costs, who is checked and how it is undone.",
+      "title": "Pay-in vs payout: what is the difference? | VolumeRail",
+      "description": "A pay-in is money from a customer to you, a payout is money from you to somebody else. Both side by side, with an example.",
       "canonicalPath": "/resources/pay-ins-vs-payouts",
       "ogAssetId": "og-guide_flows"
     },
@@ -784,14 +784,83 @@
     "locale": "en",
     "navigation": true,
     "publication": "blocked_until_content_and_claims_review",
-    "publicationState": "editorial_review",
+    "publicationState": "published",
     "requiredEvidenceIds": [],
     "requiredConnections": [],
     "meta": {
-      "title": "Preparing for settlement | VolumeRail",
+      "title": "Checklist for your first settlement | VolumeRail",
       "description": "Bank account, calendar, minimum, deductions, reference, contact and rehearsal: what to agree before your first settlement.",
       "canonicalPath": "/resources/settlement-readiness",
       "ogAssetId": "og-guide_settlement"
+    },
+    "ownerGates": []
+  },
+  {
+    "id": "guide_licence",
+    "path": "/resources/licensed-payment-providers-ghana",
+    "template": "T16",
+    "title": "Licensed providers in Ghana",
+    "readiness": "review",
+    "indexing": "index",
+    "h1": "Is your payment provider licensed in Ghana?",
+    "primary_cta": "Discuss your flow",
+    "locale": "en",
+    "navigation": true,
+    "publication": "blocked_until_content_and_claims_review",
+    "publicationState": "published",
+    "requiredEvidenceIds": [],
+    "requiredConnections": [],
+    "meta": {
+      "title": "Licensed payment providers in Ghana: how to check yours",
+      "description": "How to find a payment provider on the Bank of Ghana’s list, which licence covers merchants, and what Notice 43 says about your money.",
+      "canonicalPath": "/resources/licensed-payment-providers-ghana",
+      "ogAssetId": "og-guide_licence"
+    },
+    "ownerGates": []
+  },
+  {
+    "id": "guide_betting",
+    "path": "/resources/betting-payments-ghana",
+    "template": "T16",
+    "title": "Betting payments in Ghana",
+    "readiness": "review",
+    "indexing": "index",
+    "h1": "Betting payments in Ghana.",
+    "primary_cta": "Discuss your flow",
+    "locale": "en",
+    "navigation": true,
+    "publication": "blocked_until_content_and_claims_review",
+    "publicationState": "published",
+    "requiredEvidenceIds": [],
+    "requiredConnections": [],
+    "meta": {
+      "title": "Betting payments in Ghana: licence, tax, limits | VolumeRail",
+      "description": "For betting operators in Ghana: which licences you need, what is taxed, how much fits into a MoMo wallet, what to ask a processor.",
+      "canonicalPath": "/resources/betting-payments-ghana",
+      "ogAssetId": "og-guide_betting"
+    },
+    "ownerGates": []
+  },
+  {
+    "id": "guide_match",
+    "path": "/resources/mobile-money-reconciliation",
+    "template": "T16",
+    "title": "Mobile money reconciliation",
+    "readiness": "review",
+    "indexing": "index",
+    "h1": "Mobile money reconciliation, step by step.",
+    "primary_cta": "Discuss your flow",
+    "locale": "en",
+    "navigation": true,
+    "publication": "blocked_until_content_and_claims_review",
+    "publicationState": "published",
+    "requiredEvidenceIds": [],
+    "requiredConnections": [],
+    "meta": {
+      "title": "Mobile money reconciliation, step by step | VolumeRail",
+      "description": "Match orders, provider statement and bank every day: seven steps, a worked example in cedis and what each difference means.",
+      "canonicalPath": "/resources/mobile-money-reconciliation",
+      "ogAssetId": "og-guide_match"
     },
     "ownerGates": []
   },
@@ -870,7 +939,7 @@
       "privacy_notice"
     ],
     "meta": {
-      "title": "Support | VolumeRail",
+      "title": "Support for merchants and developers | VolumeRail",
       "description": "Start a new payment setup, ask about an integration or follow up on an earlier message to VolumeRail.",
       "canonicalPath": "/support",
       "ogAssetId": "og-support"

@@ -883,41 +883,136 @@
     "guide_flows": {
       "path": "/resources/pay-ins-vs-payouts",
       "eyebrow": "PAY-INS AND PAYOUTS",
-      "h1": "Money out is not money in, reversed.",
-      "summary": "They share an API and little else. This is what changes when you start paying people.",
+      "h1": "Pay-in or payout: what is the difference?",
+      "summary": "A pay-in is money from a customer to you. A payout is money from you to somebody else. The two share an API and little else.",
       "primaryCta": {
         "label": "Discuss your flow",
         "href": "/contact"
       },
       "sections": [
         {
-          "heading": "Who starts it",
-          "body": "The customer approves a pay-in. You approve a payout. A mistake in the first costs you an order, a mistake in the second costs you the money."
+          "heading": "In one line each",
+          "body": "Three words that are easy to mix up.",
+          "rows": [
+            [
+              "Pay-in",
+              "Money from a customer to your business. The customer approves it: an order, a deposit, a subscription."
+            ],
+            [
+              "Payout",
+              "Money from your business to somebody else. You approve it: a withdrawal, a seller’s share, a salary."
+            ],
+            [
+              "Settlement",
+              "Money that is already yours moves from the processor to your own bank account. It is neither of the two."
+            ]
+          ]
         },
         {
-          "heading": "Whose money it is",
-          "body": "A pay-in belongs to the customer until the processor confirms it. A payout is yours from the start, and it has to be there before anything is sent."
+          "heading": "Side by side",
+          "body": "The same six questions, two different answers.",
+          "table": {
+            "caption": "Pay-in and payout compared",
+            "heads": [
+              "Question",
+              "Pay-in",
+              "Payout"
+            ],
+            "rows": [
+              [
+                "Who approves it?",
+                "Your customer.",
+                "You."
+              ],
+              [
+                "Whose money is it?",
+                "The customer’s, until the processor confirms it.",
+                "Yours, and it has to be there first."
+              ],
+              [
+                "What does a repeat do?",
+                "The customer is asked twice and can say no.",
+                "It is paid twice and nobody is asked."
+              ],
+              [
+                "Who is checked?",
+                "The customer, by their own wallet.",
+                "The recipient, by you: name, number and reason."
+              ],
+              [
+                "How is it undone?",
+                "With a refund to the wallet it came from.",
+                "It can only be asked back."
+              ],
+              [
+                "What do you keep?",
+                "The order and the customer’s approval.",
+                "Who prepared it, who approved it, why, and the proof that it arrived."
+              ]
+            ]
+          }
         },
         {
-          "heading": "What a repeat does",
-          "body": "Repeat a request and the customer is asked twice, but can say no. Repeat a payout and it is paid twice, and nobody is asked."
+          "heading": "The same day in numbers",
+          "body": "A marketplace collects 48,260.00 from 214 customers. Those are 214 pay-ins. It sends 21,450.00 to 37 sellers. Those are 37 payouts. What is left after refunds and charges goes to its own bank as one settlement. The numbers are invented.",
+          "more": {
+            "label": "Read that settlement line by line",
+            "href": "/payments/settlement"
+          }
         },
         {
-          "heading": "Who is checked",
-          "body": "A customer proves who they are to their own wallet. The recipient of a payout is named by you, so the name, the number and the reason are yours to check."
+          "heading": "Why payouts need stricter rules",
+          "body": "A mistake in a pay-in costs you an order. A mistake in a payout costs you the money. So a payout waits for a second person, leaves from money that is already confirmed and is sent once."
         },
         {
-          "heading": "How it is undone",
-          "body": "A pay-in can be refunded to the wallet it came from. A payout can only be asked back."
+          "heading": "When no answer comes",
+          "body": "For a pay-in, ask for the result before you ask the customer to pay again. For a payout, never send a second one. Ask for the result and keep the money set aside until there is one.",
+          "more": {
+            "label": "Seven ways a payment goes wrong",
+            "href": "/payments/when-it-goes-wrong"
+          }
         },
         {
-          "heading": "What to write down",
-          "body": "For a pay-in, the order and the customer’s approval. For a payout, who prepared it, who approved it, why it was sent and the proof that it arrived."
+          "heading": "Other words for the same things",
+          "body": "Every provider has a dictionary of its own.",
+          "rows": [
+            [
+              "Collection",
+              "A pay-in. Many mobile money services call it that."
+            ],
+            [
+              "Deposit",
+              "A pay-in that fills a balance, for example a player’s."
+            ],
+            [
+              "Disbursement",
+              "A payout, often many at once: salaries, loans, aid."
+            ],
+            [
+              "Withdrawal",
+              "A payout that a customer asks for, from a balance they hold with you."
+            ],
+            [
+              "Refund",
+              "Money back for a pay-in. It belongs to that payment and is never larger than it."
+            ]
+          ]
+        },
+        {
+          "heading": "Ask a provider",
+          "body": "Four questions that show whether it can do both.",
+          "list": [
+            "Do you offer both on this wallet, or only pay-ins?",
+            "Where does the money for payouts sit, and how much of it is confirmed?",
+            "What do you tell us when the answer to a payout gets lost?",
+            "Which wallet does a refund go to, and what does it cost?"
+          ]
         }
       ],
       "faq": [],
       "publicationMode": "editorial_review",
-      "ownerGates": []
+      "ownerGates": [],
+      "updatedOn": "2026-12-29"
     },
     "guide_settlement": {
       "path": "/resources/settlement-readiness",
@@ -961,6 +1056,515 @@
       "faq": [],
       "publicationMode": "editorial_review",
       "ownerGates": []
+    },
+    "guide_licence": {
+      "path": "/resources/licensed-payment-providers-ghana",
+      "eyebrow": "LICENSED PROVIDERS IN GHANA",
+      "h1": "Is your payment provider licensed in Ghana?",
+      "summary": "The Bank of Ghana publishes the list. Here is how to read it, which licence covers merchants’ money and what a provider may never do with it.",
+      "primaryCta": {
+        "label": "Discuss your flow",
+        "href": "/contact"
+      },
+      "sections": [
+        {
+          "heading": "The short answer",
+          "body": "Whoever collects money for other businesses in Ghana needs a licence from the Bank of Ghana. The main one is called Payment Service Provider, Enhanced. The bank publishes the names of all the companies it has approved, so you can check yours in five minutes.",
+          "sources": [
+            "gh_licences",
+            "gh_list"
+          ]
+        },
+        {
+          "heading": "How to check",
+          "body": "You need your contract and the bank’s list of approved institutions.",
+          "sources": [
+            "gh_list"
+          ],
+          "steps": [
+            "Take the company’s full name from the contract. The app or the website often has another one.",
+            "Search the list for that name.",
+            "Read the licence next to it and compare it with the table below.",
+            "Compare the phone number and the website on the list with the ones you were given. A stranger can borrow a licensed name.",
+            "If the name is missing, ask which licensed company stands behind the service, and check that one."
+          ]
+        },
+        {
+          "heading": "What each licence covers",
+          "body": "We counted the list on 29 December 2026. It had 72 companies with five kinds of licence. What they cover is in our words.",
+          "sources": [
+            "gh_licences",
+            "gh_list"
+          ],
+          "table": {
+            "caption": "Licences on the Bank of Ghana’s list",
+            "heads": [
+              "Licence",
+              "Companies",
+              "What it covers"
+            ],
+            "rows": [
+              [
+                "Payment Service Provider, Enhanced",
+                "52",
+                "Collecting for merchants, payment processing, payment gateways, money sent from abroad."
+              ],
+              [
+                "Payment Service Provider, Medium",
+                "5",
+                "Collecting for merchants and billers, payment terminals. Has to be connected to an Enhanced provider."
+              ],
+              [
+                "Payment Service Provider, Standard",
+                "2",
+                "Payment apps, connected to an Enhanced provider. Reserved for Ghanaians and companies they own completely."
+              ],
+              [
+                "Dedicated Electronic Money Issuer",
+                "5",
+                "Wallets such as MTN MoMo and Telecel Cash, and accepting mobile money for merchants."
+              ],
+              [
+                "Payment and Financial Technology Service Provider",
+                "8",
+                "Software, identity checks and fraud tools. Collecting for merchants is not named."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "What it may do with your money",
+          "body": "On 6 November 2026 the Bank of Ghana told all payment providers and settlement banks how to treat money collected for merchants. This is its Notice 43 in plain words.",
+          "sources": [
+            "gh_funds"
+          ],
+          "list": [
+            "The money sits in a settlement account at an approved bank, apart from the provider’s own.",
+            "It is your property while it waits there.",
+            "The provider may not use it, pledge it or set it off against something else.",
+            "It may leave in two ways only: to your bank account, or as fees that are agreed and earned.",
+            "You are paid within the period in your agreement. The notice names no number of days.",
+            "Both have to keep records that prove it, and the Bank of Ghana may ask the settlement bank for the statements."
+          ]
+        },
+        {
+          "heading": "Ask before you sign",
+          "body": "The notice leaves the details to your agreement, so the agreement has to answer these.",
+          "list": [
+            "Which company signs, and is its name on the list?",
+            "At which bank is the settlement account?",
+            "Within how many days do you settle, and what happens when you are late?",
+            "Which fees do you keep, and is each one a line of its own on the statement?",
+            "Do you hold a reserve? How much, until when, and how does that fit with Notice 43?",
+            "Do your licence, your bank and the wallets allow our kind of business?"
+          ],
+          "more": {
+            "label": "Seven more things to settle before the first settlement",
+            "href": "/resources/settlement-readiness"
+          }
+        },
+        {
+          "heading": "If the name is not on the list",
+          "body": "There can be an honest reason. A company may sell the software and leave the money to a licensed partner. Then the contract names the partner, and the money goes to the partner’s settlement account, never through the seller’s. If nobody can name a licensed company, do not send money there."
+        },
+        {
+          "heading": "Read the small print of the list",
+          "body": "When we looked, a note on it said that Mobile Money Limited, the company behind MTN MoMo, may keep working while its licence application is completed. The page carries no date, so look again before you sign.",
+          "sources": [
+            "gh_list"
+          ]
+        },
+        {
+          "heading": "Where VolumeRail stands",
+          "body": "We hold no payment licence and collect no money. We are preparing a service that runs on top of a licensed processor in Ghana, and no route is live yet. When the contract is signed, the processor and its licence will be named on our page about Ghana.",
+          "more": {
+            "label": "What is still open in Ghana",
+            "href": "/markets/ghana"
+          }
+        }
+      ],
+      "faq": [
+        {
+          "question": "Is a payment aggregator the same as a payment service provider?",
+          "answer": "In Ghana aggregation is an activity, not a licence of its own. The Bank of Ghana names it under Payment Service Provider, Enhanced, and under Medium for companies that connect to an Enhanced one."
+        },
+        {
+          "question": "How fast does a provider have to pay me?",
+          "answer": "Within the period in your agreement. Notice 43 names no number of days, so write one into the contract."
+        },
+        {
+          "question": "May a provider take its fees from my money?",
+          "answer": "Yes, if they are agreed and earned, and only as part of a settlement. It may not take anything else from it."
+        },
+        {
+          "question": "Does a licence from another country count?",
+          "answer": "It does not put a company on the Bank of Ghana’s list. Ask which company on the list handles the money in Ghana."
+        }
+      ],
+      "publicationMode": "editorial_review",
+      "ownerGates": [],
+      "updatedOn": "2026-12-29"
+    },
+    "guide_betting": {
+      "path": "/resources/betting-payments-ghana",
+      "eyebrow": "BETTING PAYMENTS IN GHANA",
+      "h1": "Betting payments in Ghana.",
+      "summary": "What a licensed operator should know before the first deposit: licences, taxes, wallet limits and the questions for a processor.",
+      "primaryCta": {
+        "label": "Discuss your flow",
+        "href": "/contact",
+        "industryId": "igaming"
+      },
+      "sections": [
+        {
+          "heading": "The short answer",
+          "body": "You need a licence from the Gaming Commission, and a processor with a licence from the Bank of Ghana. You pay 20% of gross gaming revenue. The levy on transfers and the tax on winnings are gone. How much a player can deposit depends on how well the owner of the wallet has been identified.",
+          "sources": [
+            "gh_gaming",
+            "gh_licences",
+            "gh_ggr",
+            "gh_budget",
+            "gh_wallets"
+          ]
+        },
+        {
+          "heading": "Two licences, two offices",
+          "body": "Only a limited liability company licensed by the Gaming Commission may run a game of chance. Collecting the stakes is a separate matter: whoever does it for you needs a licence from the Bank of Ghana. A licence from Malta or Curaçao replaces neither.",
+          "sources": [
+            "gh_gaming",
+            "gh_licences"
+          ],
+          "more": {
+            "label": "How to check a payment provider’s licence",
+            "href": "/resources/licensed-payment-providers-ghana"
+          }
+        },
+        {
+          "heading": "What is taxed",
+          "body": "As we found it on 29 December 2026. Ask a tax adviser in Ghana before you build a price on it.",
+          "rows": [
+            [
+              "The operator",
+              "Pays 20% of gross gaming revenue, which is the stakes minus the prizes.",
+              "gh_ggr"
+            ],
+            [
+              "The winnings",
+              "Nothing is withheld any more. That tax is abolished.",
+              "gh_budget"
+            ],
+            [
+              "The transfer",
+              "The levy on electronic transfers is abolished too.",
+              "gh_budget"
+            ],
+            [
+              "Services from abroad",
+              "Since 15 October 2026 VAT on digital services is collected during the payment, if the seller is outside Ghana and the card or wallet is Ghanaian. Online gaming is one of the tax authority’s examples.",
+              "gh_vat"
+            ]
+          ]
+        },
+        {
+          "heading": "What fits into a wallet",
+          "body": "These are MTN’s limits since 24 November 2026. The review by the central bank covers every wallet issuer. Daily limits exist too, but the central bank lowered them for a time on 29 November without publishing the amounts. A big win may not fit into the wallet the stake came from, so decide beforehand how you pay it.",
+          "sources": [
+            "gh_wallets",
+            "gh_daily"
+          ],
+          "table": {
+            "caption": "MTN MoMo limits in cedis (GHS)",
+            "heads": [
+              "Wallet",
+              "Holds",
+              "Moves in a month"
+            ],
+            "rows": [
+              [
+                "Player, minimum check",
+                "5,000",
+                "10,000"
+              ],
+              [
+                "Player, medium check",
+                "40,000",
+                "150,000"
+              ],
+              [
+                "Player, enhanced check",
+                "75,000",
+                "300,000"
+              ],
+              [
+                "Merchant, tier 1",
+                "80,000",
+                "400,000"
+              ],
+              [
+                "Merchant, tier 2",
+                "1,200,000",
+                "15,000,000"
+              ],
+              [
+                "Merchant, tier 3",
+                "12,000,000",
+                "20,000,000"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "A deposit",
+          "body": "The player decides, the processor confirms, you credit.",
+          "sources": [
+            "mtn_request"
+          ],
+          "steps": [
+            "The player enters an amount on your site.",
+            "A request appears on their phone. They see who is asking and how much.",
+            "They approve or reject it, in the app or through the phone’s menu. Until then it is pending.",
+            "The processor confirms the money under your reference.",
+            "You credit the player’s balance, once. A screenshot of a message is not a confirmation."
+          ]
+        },
+        {
+          "heading": "A withdrawal",
+          "body": "Here a mistake costs you money, because a payout can only be asked back.",
+          "steps": [
+            "Check the player and the number. The wallet should belong to the person who played.",
+            "Pay from money that is already confirmed. Deposits you still expect do not count.",
+            "Send one instruction with a reference of its own.",
+            "If no answer comes, do not send it again. Ask for the result and keep the money set aside.",
+            "Close it when the processor’s record shows that the money arrived."
+          ],
+          "more": {
+            "label": "What to do when a payout has no answer",
+            "href": "/payments/when-it-goes-wrong"
+          }
+        },
+        {
+          "heading": "Ask the processor",
+          "body": "From April to June 2026 betting was 27% of the value that licensed payment companies carried to businesses. So a processor in Ghana knows the subject. Ask anyway.",
+          "sources": [
+            "gh_fintech"
+          ],
+          "list": [
+            "Do your licence, your bank and the wallets allow betting, and is that in writing?",
+            "Do you send withdrawals as well as take deposits, and on which networks?",
+            "Which tier is our merchant wallet, and who can raise it?",
+            "How long does a request wait on the player’s phone?",
+            "What do you tell us when a withdrawal has no answer?",
+            "Where does our money sit, and within how many days do you settle?"
+          ]
+        },
+        {
+          "heading": "What we could not confirm",
+          "body": "We looked and did not find it, so we do not guess.",
+          "list": [
+            "The rules for betting online. The Gaming Commission’s website did not answer on 29 December 2026.",
+            "How VAT treats a stake. We found no official text.",
+            "How long a request waits on a phone in Ghana. We found no published time."
+          ]
+        },
+        {
+          "heading": "Where VolumeRail stands",
+          "body": "We are preparing this service for operators licensed in Ghana. No route is live yet, and we never hold the players’ money or yours.",
+          "more": {
+            "label": "Deposits and withdrawals, the way we plan them",
+            "href": "/industries/igaming"
+          }
+        }
+      ],
+      "faq": [
+        {
+          "question": "Is there an e-levy on deposits?",
+          "answer": "No. Ghana has abolished the levy on electronic transfers."
+        },
+        {
+          "question": "Is tax taken from a player’s winnings?",
+          "answer": "Not any more. The tax that used to be withheld from winnings is abolished. The operator still pays 20% of its gross gaming revenue."
+        },
+        {
+          "question": "Can players deposit from any network?",
+          "answer": "Wallets of different networks reach each other in Ghana. Which of them you can offer depends on your processor, so ask for the list."
+        },
+        {
+          "question": "What if a win is larger than the wallet can hold?",
+          "answer": "Then the wallet cannot take it. Offer a transfer to the player’s own bank account, and say so before anybody asks."
+        }
+      ],
+      "publicationMode": "editorial_review",
+      "ownerGates": [],
+      "updatedOn": "2026-12-29"
+    },
+    "guide_match": {
+      "path": "/resources/mobile-money-reconciliation",
+      "eyebrow": "MOBILE MONEY RECONCILIATION",
+      "h1": "Mobile money reconciliation, step by step.",
+      "summary": "Three lists have to agree: your orders, the provider’s statement and your bank’s. This is how to match them every day, with an example to check.",
+      "primaryCta": {
+        "label": "Discuss your flow",
+        "href": "/contact"
+      },
+      "sections": [
+        {
+          "heading": "The short answer",
+          "body": "Match your orders with the provider’s statement by reference. Then find the provider’s settlements on your bank’s statement. Whatever is left over gets a name and a person, and stays open until it is explained. Do it every day: yesterday is easier to remember than last month."
+        },
+        {
+          "heading": "What you need",
+          "body": "Four things, all for the same day.",
+          "list": [
+            "Your orders, each with its own reference, amount and time",
+            "The provider’s statement with every payment, refund, payout, charge and settlement",
+            "Your bank’s statement, with the reference of each settlement",
+            "The closing balance of the day before"
+          ]
+        },
+        {
+          "heading": "Seven steps a day",
+          "body": "In this order, because each step relies on the one before.",
+          "steps": [
+            "Check the start. The opening balance has to equal the last closing one. If it does not, find out why before you go on.",
+            "Match the pay-ins: same reference, same amount, same currency.",
+            "Match the refunds and the payouts in the same way. Each has to be there once.",
+            "Compare the charges with your contract, one type at a time.",
+            "Add it up: the opening balance, plus what was collected, minus refunds, charges and payouts.",
+            "Find each settlement on your bank’s statement.",
+            "Give every line that is left a name and a person, and take it into tomorrow."
+          ]
+        },
+        {
+          "heading": "An example you can check",
+          "body": "The business is invented, the arithmetic is not. The provider sent 37,667.60 and the bank shows 30,000.00, so the settlement stays open for 7,667.60. The 400.00 is a payout without an answer: held, not lost.",
+          "table": {
+            "caption": "Settlement 0017 in cedis (GHS)",
+            "heads": [
+              "Line",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "Left from the day before",
+                "12,480.00"
+              ],
+              [
+                "Collected, 214 payments",
+                "48,260.00"
+              ],
+              [
+                "Refunds, 3",
+                "−310.00"
+              ],
+              [
+                "Provider’s charges",
+                "−912.40"
+              ],
+              [
+                "Payouts, 37",
+                "−21,450.00"
+              ],
+              [
+                "Held for an open question",
+                "−400.00"
+              ],
+              [
+                "Sent to the bank",
+                "37,667.60"
+              ],
+              [
+                "Received at the bank",
+                "30,000.00"
+              ],
+              [
+                "Still open",
+                "7,667.60"
+              ]
+            ]
+          },
+          "more": {
+            "label": "Read this settlement line by line",
+            "href": "/payments/settlement"
+          }
+        },
+        {
+          "heading": "What is left over, and what it means",
+          "body": "A line without a partner is nearly always one of these six.",
+          "rows": [
+            [
+              "In your orders only",
+              "The customer has not paid, or the answer is late. Ask the provider for the result before you ask the customer again."
+            ],
+            [
+              "On the statement only",
+              "Money without an order: paid too late, or under a wrong reference. Keep it apart until you know whose it is."
+            ],
+            [
+              "Same reference, other amount",
+              "A charge, a partial refund or a mistake. Show the difference, do not round it away."
+            ],
+            [
+              "Twice on the statement",
+              "Two payments for one order, or one line exported twice. The provider’s own number tells you which."
+            ],
+            [
+              "Failed with you, paid with them",
+              "The provider’s record decides. Release the order or send the money back."
+            ],
+            [
+              "Settled, but not at the bank",
+              "On its way, or short. It counts when your bank’s statement shows it."
+            ]
+          ],
+          "more": {
+            "label": "What to do with a payment that has no answer",
+            "href": "/payments/when-it-goes-wrong"
+          }
+        },
+        {
+          "heading": "What breaks in a spreadsheet",
+          "body": "Four traps to know before you start.",
+          "list": [
+            "Matching by amount. Two customers can pay the same amount in the same minute.",
+            "Numbers that change by themselves. 024 loses its zero, and a long reference turns into 1.2E+14. Import these columns as text.",
+            "Days that end at different hours. A payment at 23:58 can stand on tomorrow’s statement.",
+            "Charges in two places. Some are taken from each payment, others once a month."
+          ]
+        },
+        {
+          "heading": "Closing the month",
+          "body": "A month is closed when every line has a partner or a name. Write down what stays open: the reference, the amount, its age and who looks after it. The next month begins with the closing balance of this one, to the last pesewa."
+        },
+        {
+          "heading": "How much a machine can do",
+          "body": "Nearly all of the matching, if every line carries a reference. Two things it must never do: call a payment failed because time has passed, and drop a difference because it is small.",
+          "more": {
+            "label": "How our reconciliation is designed",
+            "href": "/developers/reconciliation"
+          }
+        }
+      ],
+      "faq": [
+        {
+          "question": "How often should we reconcile?",
+          "answer": "Every day on which you take payments. A monthly check finds the same differences when nobody remembers them."
+        },
+        {
+          "question": "Is a text message from the wallet enough?",
+          "answer": "No. A message can be late, missing or forged. Use the provider’s statement, and release goods only after its confirmation."
+        },
+        {
+          "question": "Can we match by phone number?",
+          "answer": "Only as a hint. One customer can have several wallets, and one wallet can pay for several orders."
+        },
+        {
+          "question": "What is a suspense account?",
+          "answer": "The place in your books for money that has arrived and has no owner yet. Every line in it needs an age and a person, or it grows for ever."
+        }
+      ],
+      "publicationMode": "editorial_review",
+      "ownerGates": [],
+      "updatedOn": "2026-12-29"
     },
     "contact": {
       "path": "/contact",

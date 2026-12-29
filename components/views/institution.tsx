@@ -77,6 +77,16 @@ export function TrustPage({ page }: { page: PageCopy }) {
             ))}
           </tbody>
         </table>
+        <ul className="band-links">
+          <li>
+            <Link
+              className="link-line"
+              href="/resources/licensed-payment-providers-ghana"
+            >
+              How to check any provider’s licence in Ghana
+            </Link>
+          </li>
+        </ul>
       </Band>
       <Band surface="dark">
         <div className="band-split">

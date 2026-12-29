@@ -23,14 +23,29 @@ export const guides = [
     text: "Seven troubles, and who does what in each of them.",
   },
   {
+    href: "/resources/licensed-payment-providers-ghana",
+    title: "Is it licensed in Ghana?",
+    text: "How to check a provider, and what it may do with your money.",
+  },
+  {
+    href: "/resources/betting-payments-ghana",
+    title: "Betting payments in Ghana",
+    text: "Licences, taxes, wallet limits and what to ask.",
+  },
+  {
+    href: "/resources/mobile-money-reconciliation",
+    title: "Matching mobile money",
+    text: "Seven steps a day, with an example to check.",
+  },
+  {
     href: "/resources/local-payment-methods",
     title: "Choosing a local method",
     text: "Six questions to ask before a logo goes on your checkout.",
   },
   {
     href: "/resources/pay-ins-vs-payouts",
-    title: "Pay-ins and payouts",
-    text: "Why money out is not money in with a minus sign.",
+    title: "Pay-in or payout?",
+    text: "Both side by side, and the other words for them.",
   },
   {
     href: "/resources/settlement-readiness",

@@ -466,8 +466,8 @@ export function SettlementPage({
         text="Without names and numbers. It is the fastest way to see where your records disagree."
         cta={{ ...discuss, flowIds: [product.id] }}
         more={{
-          label: "How records are matched",
-          href: "/developers/reconciliation",
+          label: "Match your records, step by step",
+          href: "/resources/mobile-money-reconciliation",
         }}
       />
     </>
@@ -484,6 +484,45 @@ export function WrongPage({ page }: { page: PageCopy }) {
         title={page.h1}
         lead={page.summary}
       />
+      <Band surface="paper">
+        <BandHead title="Pending, and no answer?">
+          <p>Five things to do, in this order, whoever your provider is.</p>
+        </BandHead>
+        <Steps
+          steps={[
+            {
+              title: "Do not pay again",
+              text: "A second try can take the money twice. Wait for the answer to the first one.",
+              who: "You and your customer",
+            },
+            {
+              title: "Look in the wallet",
+              text: "The customer opens the history in the wallet itself. A text message or a screenshot proves nothing.",
+              who: "Your customer",
+            },
+            {
+              title: "Ask by reference",
+              text: "Send the reference, the amount, the number and the time. Ask whether the money moved.",
+              who: "You",
+            },
+            {
+              title: "Wait for a final answer",
+              text: "Paid or failed. “Pending” is not an answer, however long it lasts.",
+              who: "The provider",
+            },
+            {
+              title: "Check the statement",
+              text: "If it disagrees with the screen, the statement decides. Release the order or send the money back.",
+              who: "You",
+            },
+          ]}
+        />
+        <p className="band-note">
+          Is it your own payment that is stuck? Write to the shop first, then to
+          your wallet. No payment runs through VolumeRail yet, so it cannot be
+          with us.
+        </p>
+      </Band>
       <Band surface="dark">
         <BandHead title="Choose the trouble.">
           <p>

@@ -11,6 +11,8 @@ export interface FactSource {
   language: string;
   /** The figure comes from a company about itself, not from a regulator. */
   company: boolean;
+  /** When this document was opened last, if later than all the others. */
+  checkedOn?: string;
 }
 export interface MarketFacts {
   figures: { value: string; unit: string; text: string; source: string }[];
@@ -35,6 +37,34 @@ export const comparison = data.compare as ({ question: string } & Record<
   MarketId,
   Answer
 >)[];
+
+/** The day a document was opened last. */
+export const checkedDay = (id: string) =>
+  factSources[id].checkedOn ?? checkedOn;
+
+/** "on 29 December 2026", or "between 25 and 29 December 2026". */
+export function checkedText(ids: string[]) {
+  const days = [...new Set(ids.map(checkedDay))].sort();
+  const first = days[0];
+  const last = days[days.length - 1];
+  if (first === last) return `on ${dateText(last)}`;
+  const sameMonth = first.slice(0, 7) === last.slice(0, 7);
+  return `between ${sameMonth ? Number(first.slice(8)) : dateText(first)} and ${dateText(last)}`;
+}
+
+/** The documents a guide names, in the order of its text. */
+export function sourcesOfSections(
+  sections: { sources?: string[]; rows?: [string, string, string?][] }[],
+) {
+  return [
+    ...new Set(
+      sections.flatMap((section) => [
+        ...(section.rows ?? []).flatMap((row) => row[2] ?? []),
+        ...(section.sources ?? []),
+      ]),
+    ),
+  ];
+}
 
 /** The sources of a page in the order in which its text needs them. */
 export function sourcesOf(id: MarketId) {

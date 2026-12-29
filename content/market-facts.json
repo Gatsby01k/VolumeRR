@@ -53,7 +53,18 @@
       "where": "Table 1",
       "published": "2026-11-25",
       "language": "English",
-      "company": true
+      "company": true,
+      "checkedOn": "2026-12-29"
+    },
+    "gh_wallets": {
+      "publisher": "MTN Ghana",
+      "title": "Revised MoMo wallet and transaction limits",
+      "url": "https://mtn.com.gh/revised-momo-wallet-and-transaction-limits/",
+      "where": "Tables 1 and 2",
+      "published": "2026-11-25",
+      "language": "English",
+      "company": true,
+      "checkedOn": "2026-12-29"
     },
     "gh_daily": {
       "publisher": "Bank of Ghana",
@@ -80,7 +91,18 @@
       "where": "Payment Service Provider, Enhanced",
       "published": null,
       "language": "English",
-      "company": false
+      "company": false,
+      "checkedOn": "2026-12-29"
+    },
+    "gh_list": {
+      "publisher": "Bank of Ghana",
+      "title": "Approved institutions",
+      "url": "https://www.bog.gov.gh/fintech-innovation/approved-institutions/",
+      "where": "Whole table",
+      "published": null,
+      "language": "English",
+      "company": false,
+      "checkedOn": "2026-12-29"
     },
     "gh_funds": {
       "publisher": "Bank of Ghana",
@@ -89,7 +111,8 @@
       "where": "Page 1",
       "published": "2026-11-06",
       "language": "English",
-      "company": false
+      "company": false,
+      "checkedOn": "2026-12-29"
     },
     "gh_gaming": {
       "publisher": "Parliament of Ghana",
@@ -117,6 +140,16 @@
       "published": "2024-04-24",
       "language": "English",
       "company": false
+    },
+    "gh_vat": {
+      "publisher": "KPMG",
+      "title": "Ghana: real-time VAT collection on cross-border digital services",
+      "url": "https://kpmg.com/us/en/taxnewsflash/news/2026/10/tnf-ghana-real-time-vat-collection-on-cross-border-digital-services.html",
+      "where": "Scope",
+      "published": "2026-10-21",
+      "language": "English",
+      "company": false,
+      "checkedOn": "2026-12-29"
     },
     "yape_results": {
       "publisher": "Credicorp, owner of Yape",
@@ -323,7 +356,8 @@
       "where": "Sports betting",
       "published": null,
       "language": "English",
-      "company": false
+      "company": false,
+      "checkedOn": "2026-12-29"
     },
     "tz_player": {
       "publisher": "Tanzania Revenue Authority",
@@ -699,7 +733,7 @@
     {
       "question": "Wallets",
       "ghana": {
-        "text": "Five licensed issuers, among them MTN MoMo and Telecel Cash",
+        "text": "Five issuers on the central bank’s list, among them MTN MoMo and Telecel Cash",
         "source": "gh_issuers"
       },
       "peru": {
