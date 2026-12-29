@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { DesignRouteRecord } from "@/contracts/content-model";
 import { isPublicRelease, pageForPath } from "@/lib/content";
+import { localeOf, words } from "@/lib/language";
 
 /** Search engines get a page only after the owner has published both. */
 export const openToSearch = (route: DesignRouteRecord) =>
@@ -15,6 +16,7 @@ export function metadataFor(path: string): Metadata {
   if (!route)
     return { title: "Page not found", robots: { index: false, follow: true } };
   const { title } = route.meta;
+  const { card, picture } = words[localeOf(path)];
   return {
     title: { absolute: title },
     description: route.meta.description,
@@ -23,7 +25,7 @@ export function metadataFor(path: string): Metadata {
     openGraph: {
       siteName: "VolumeRail",
       type: "website",
-      locale: "en_US",
+      locale: card,
       // On a shared link the name and the promise say more than keywords do.
       title:
         route.id === "home" ? "VolumeRail — Move value. Open markets." : title,
@@ -34,7 +36,7 @@ export function metadataFor(path: string): Metadata {
           url: "/opengraph-image.png",
           width: 1200,
           height: 630,
-          alt: "VolumeRail. Move value. Open markets. Manta flies along a lime rail that carries a payment out of a phone.",
+          alt: picture,
         },
       ],
     },

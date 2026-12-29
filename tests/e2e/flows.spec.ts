@@ -266,6 +266,51 @@ test("Only the listed markets are published", async ({ page }) => {
   expect(study.status()).toBe(/^Disallow: \/$/m.test(robots) ? 200 : 404);
 });
 
+test("The guide for Peru is in Spanish, and the page says so", async ({
+  page,
+  request,
+}) => {
+  const guide = "/resources/medios-de-pago-apuestas-peru";
+  // In the file itself, before any script runs.
+  for (const [path, lang] of [
+    [guide, "es-PE"],
+    ["/resources/betting-payments-ghana", "en"],
+  ])
+    expect(await (await request.get(path)).text()).toMatch(
+      new RegExp(`<html[^>]* lang="${lang}"`),
+    );
+
+  // And after a link, when only the inside of the page is changed.
+  const html = page.locator("html");
+  await page.goto("/markets/peru");
+  await expect(html).toHaveAttribute("lang", "en");
+  await page.getByRole("link", { name: "in Spanish" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Pagos para apuestas en el Perú.",
+  );
+  await expect(html).toHaveAttribute("lang", "es-PE");
+  // The menu and the footer stay in English and have to say that.
+  for (const part of [".skip-link", ".site-header", ".site-footer"])
+    await expect(page.locator(part)).toHaveAttribute("lang", "en");
+  // None of the fixed words around a guide is left in English.
+  const main = page.locator("main");
+  await expect(main).toContainText("Actualizado el 29 de diciembre de 2026");
+  expect(await main.innerText()).not.toMatch(
+    /Updated on|Read next|Check us|Straight answers|no date on|about itself|legal or tax/i,
+  );
+  expect(
+    await main.evaluate((node) =>
+      [...node.querySelectorAll("[aria-label]")]
+        .map((part) => part.getAttribute("aria-label")!)
+        .filter((name) => !/^Fuente \d+$/.test(name)),
+    ),
+  ).toEqual(["Ruta de navegación", "En esta página"]);
+  // The next guide is an English one again, and the page follows.
+  await expect(page.locator(".next-read strong")).toHaveAttribute("lang", "en");
+  await page.locator(".next-read").click();
+  await expect(html).toHaveAttribute("lang", "en");
+});
+
 test("Unaccepted confirmation never reports success", async ({ page }) => {
   await page.goto("/contact/confirmation");
   await expect(

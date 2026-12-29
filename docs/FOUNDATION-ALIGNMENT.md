@@ -20,7 +20,7 @@ This change brings the site's markets, copy and enquiry contract in line with th
 | High-risk eligibility distinctions: local licence for the exact product and geography; an offshore licence alone is not local permission; prohibited or disguised activity is refused. | The eligibility check on the home page and `/industries` (`lib/domain/fit.ts`) says no to an offshore licence alone, to no licence and to countries outside the list; `/industries/igaming` "Have this ready" and "We refuse". |
 | An accepted request is not financial finality; an unknown outcome keeps its reservation; an unresolved payment is never resent through another route. | Home "No answer is not a no": an unanswered payout stays held and is not sent again; `/payments/when-it-goes-wrong`; the unknown outcome in the developer examples and the payment lifecycle. |
 | No global coverage claims. | "No route is live yet" on the market page, in the first home answer and in the footer. |
-| A fact about a market needs a source, a scope and a date. | `content/market-facts.json`: 40 documents, each with publisher, page and date, and the day it was opened. Country pages and the guides about Ghana cite them by number and say what could not be confirmed. |
+| A fact about a market needs a source, a scope and a date. | `content/market-facts.json`: 53 documents, each with publisher, page and date, and the day it was opened. Country pages and the guides about Ghana and Peru cite them by number and say what could not be confirmed. |
 | Private: economics, candidate partners, the state of the kernel. | Not on the site. `/resources/what-a-payment-costs` explains the kinds of charges and calculates with the visitor's figures only. |
 
 ## Guards

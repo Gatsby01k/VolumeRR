@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PageCopy } from "@/lib/content";
+import { foreign } from "@/lib/language";
 import { Checklist } from "../parts/checklist";
 import { Quotes } from "../parts/quotes";
 import { Band, BandHead, Ending, Questions, Scene, Tiles } from "../scene";
@@ -33,6 +34,11 @@ export const guides = [
     text: "Licences, taxes, wallet limits and what to ask.",
   },
   {
+    href: "/resources/medios-de-pago-apuestas-peru",
+    title: "Pagos para apuestas en\u00a0el\u00a0Perú",
+    text: "In Spanish. The law, taxes, Yape, Plin and what to ask.",
+  },
+  {
     href: "/resources/mobile-money-reconciliation",
     title: "Matching mobile money",
     text: "Seven steps a day, with an example to check.",
@@ -64,8 +70,8 @@ function Shelf({
     <ul className="shelf">
       {items.map((item) => (
         <li key={item.href}>
-          <Link href={item.href}>
-            <strong>{item.title}</strong>
+          <Link href={item.href} hrefLang={foreign(item.href)}>
+            <strong lang={foreign(item.href)}>{item.title}</strong>
             <span>{item.text}</span>
           </Link>
         </li>

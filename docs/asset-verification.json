@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-29T11:25:05.235Z",
-  "origin": "http://127.0.0.1:3042",
+  "checkedAt": "2026-12-29T12:44:31.071Z",
+  "origin": "http://127.0.0.1:3018",
   "methodology": "Production HTML script and CSS resources fetched locally and gzip-compressed. Modern JS excludes the nomodule legacy polyfill. This is an asset-weight audit, not a field Core Web Vitals measurement.",
-  "allJsGzipBytes": 211453,
-  "modernJsGzipBytes": 171826,
+  "allJsGzipBytes": 211542,
+  "modernJsGzipBytes": 171915,
   "cssGzipBytes": 31762,
   "heroPosterBytes": 28302,
   "budgets": {
@@ -48,16 +48,16 @@
       "gzip": 3905
     },
     {
-      "path": "/_next/static/chunks/3q1r3roiqt41r.js",
+      "path": "/_next/static/chunks/41vp2v766u5si.js",
       "legacyOnly": false,
-      "bytes": 8624,
-      "gzip": 3043
+      "bytes": 8803,
+      "gzip": 3099
     },
     {
-      "path": "/_next/static/chunks/1qnra6x0_5jli.js",
+      "path": "/_next/static/chunks/1i7q0hbrj6166.js",
       "legacyOnly": false,
-      "bytes": 38595,
-      "gzip": 12804
+      "bytes": 38677,
+      "gzip": 12837
     },
     {
       "path": "/_next/static/chunks/221slgkfiamhq.js",

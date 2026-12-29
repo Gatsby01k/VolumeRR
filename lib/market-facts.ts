@@ -1,4 +1,5 @@
 import data from "@/content/market-facts.json";
+import type { Spoken } from "./language";
 
 /** Researched facts about each market. Every one of them names its source. */
 export interface FactSource {
@@ -13,6 +14,8 @@ export interface FactSource {
   company: boolean;
   /** When this document was opened last, if later than all the others. */
   checkedOn?: string;
+  /** The same for a guide in Spanish, which may point to other parts of it. */
+  es?: { publisher: string; title: string; where?: string };
 }
 export interface MarketFacts {
   figures: { value: string; unit: string; text: string; source: string }[];
@@ -43,13 +46,15 @@ export const checkedDay = (id: string) =>
   factSources[id].checkedOn ?? checkedOn;
 
 /** "on 29 December 2026", or "between 25 and 29 December 2026". */
-export function checkedText(ids: string[]) {
+export function checkedText(ids: string[], locale: Spoken = "en") {
   const days = [...new Set(ids.map(checkedDay))].sort();
   const first = days[0];
   const last = days[days.length - 1];
-  if (first === last) return `on ${dateText(last)}`;
+  const [on, between, and] =
+    locale === "es" ? ["el", "entre el", "y el"] : ["on", "between", "and"];
+  if (first === last) return `${on} ${dateText(last, locale)}`;
   const sameMonth = first.slice(0, 7) === last.slice(0, 7);
-  return `between ${sameMonth ? Number(first.slice(8)) : dateText(first)} and ${dateText(last)}`;
+  return `${between} ${sameMonth ? Number(first.slice(8)) : dateText(first, locale)} ${and} ${dateText(last, locale)}`;
 }
 
 /** The documents a guide names, in the order of its text. */
@@ -90,14 +95,19 @@ export function sourcesOfComparison() {
   ];
 }
 
-const months =
-  "January February March April May June July August September October November December".split(
+const months = {
+  en: "January February March April May June July August September October November December".split(
     " ",
-  );
+  ),
+  // In Peru the ninth month is written without a p.
+  es: "enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre".split(
+    " ",
+  ),
+};
 /** 2026-11-17 → 17 November 2026, 2026-10 → October 2026, 2006 → 2006. */
-export function dateText(date: string) {
+export function dateText(date: string, locale: Spoken = "en") {
   const [year, month, day] = date.split("-");
-  return [day && Number(day), month && months[Number(month) - 1], year]
+  return [day && Number(day), month && months[locale][Number(month) - 1], year]
     .filter(Boolean)
-    .join(" ");
+    .join(locale === "es" ? " de " : " ");
 }

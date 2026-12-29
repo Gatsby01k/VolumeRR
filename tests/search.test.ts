@@ -11,6 +11,7 @@ const load = async () => ({
   ...(await import("../lib/content")),
   ...(await import("../lib/page-metadata")),
   ...(await import("../lib/structured-data")),
+  ...(await import("../lib/language")),
   ...(await import("../lib/site-url")),
   robots: (await import("../app/robots")).default,
   sitemap: (await import("../app/sitemap")).default,
@@ -29,7 +30,7 @@ test("After the opening only the pages meant for search are listed", async () =>
     listed,
     meant.map((route) => (route.path === "/" ? "" : route.path)),
   );
-  assert.equal(listed.length, 28);
+  assert.equal(listed.length, 29);
   for (const route of routes.filter((r) => r.readiness !== "reserved"))
     assert.deepEqual(
       metadataFor(route.path).robots,
@@ -84,6 +85,41 @@ test("Every page describes itself, and claims nothing that it does not say", asy
       route.path,
     );
   }
+});
+
+test("A page says which language it is in, everywhere it is asked", async () => {
+  const { metadataFor, structuredData, languages, routes } = await load();
+  const spanish = "/resources/medios-de-pago-apuestas-peru";
+  assert.deepEqual(languages, { [spanish]: "es-PE" });
+  for (const route of routes.filter((r) => r.readiness !== "reserved")) {
+    const here = route.path === spanish;
+    const { openGraph } = metadataFor(route.path) as {
+      openGraph: { locale: string };
+    };
+    assert.equal(openGraph.locale, here ? "es_PE" : "en_US", route.path);
+    const text = JSON.stringify(structuredData(route.path));
+    for (const [, tag] of text.matchAll(/"inLanguage":"([^"]+)"/g))
+      assert.equal(tag, here ? "es-PE" : "en", route.path);
+  }
+  const text = JSON.stringify(structuredData(spanish));
+  assert.match(text, /"inLanguage"/);
+  assert.match(text, /"Inicio".*"Guías".*"Pagos para apuestas en el Perú"/);
+});
+
+test("Dates are written the way the page speaks", async () => {
+  const { dateText, checkedText } = await import("../lib/market-facts");
+  assert.equal(dateText("2026-12-09"), "9 December 2026");
+  assert.equal(dateText("2026-12-09", "es"), "9 de diciembre de 2026");
+  assert.equal(dateText("2026-09", "es"), "setiembre de 2026");
+  assert.equal(dateText("2024", "es"), "2024");
+  // One document from the first look, one from the second.
+  const both = ["yape_results", "pe_hours"];
+  assert.equal(checkedText(both), "between 25 and 29 December 2026");
+  assert.equal(
+    checkedText(both, "es"),
+    "entre el 25 y el 29 de diciembre de 2026",
+  );
+  assert.equal(checkedText(["pe_hours"], "es"), "el 29 de diciembre de 2026");
 });
 
 test("All seven troubles are in the page, one of them open", async () => {

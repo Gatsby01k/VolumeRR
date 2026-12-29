@@ -1,0 +1,305 @@
+{
+  "version": "1.0.0",
+  "locale": "es",
+  "pages": {
+    "guide_betting_peru": {
+      "path": "/resources/medios-de-pago-apuestas-peru",
+      "eyebrow": "PAGOS PARA APUESTAS EN EL PERÚ",
+      "h1": "Pagos para apuestas en el Perú.",
+      "summary": "Lo que un operador autorizado debe saber antes del primer depósito: qué medios de pago admite la ley, qué límites tienen Yape y Plin, qué impuestos hay y qué preguntar a su pasarela.",
+      "primaryCta": {
+        "label": "Cuéntenos su caso",
+        "href": "/contact",
+        "marketIds": [
+          "peru"
+        ],
+        "industryId": "igaming"
+      },
+      "sections": [
+        {
+          "heading": "La respuesta corta",
+          "body": "La ley admite cualquier medio de pago que usted acepte, menos las criptomonedas. Pero debe estar a nombre del jugador, y cada jugador usa uno solo a la vez. Su pasarela de pagos debe estar inscrita en el Mincetur. Con Yape se paga hasta S/ 2,000 al día en compras por internet. Con una transferencia inmediata, hasta S/ 30,000 por operación. El juego tiene dos impuestos propios: 12 % sobre el ingreso neto, menos una deducción pequeña, y 1 % sobre cada apuesta.",
+          "sources": [
+            "pe_law_change",
+            "pe_law",
+            "pe_answers",
+            "yape_approve",
+            "pe_instant",
+            "pe_games_tax",
+            "pe_bets"
+          ]
+        },
+        {
+          "heading": "Dos autoridades",
+          "body": "El Mincetur, el ministerio de comercio exterior y turismo, autoriza el juego e inscribe a las pasarelas de pagos. El Banco Central de Reserva (BCRP) regula a quien mueve el dinero. Una empresa del extranjero también necesita la autorización del Mincetur: una licencia de Malta o de Curazao no la reemplaza.",
+          "sources": [
+            "pe_law",
+            "pe_answers"
+          ],
+          "rows": [
+            [
+              "Usted ante el Mincetur",
+              "Necesita una autorización de explotación. El 29 de diciembre de 2026 el registro público mostraba 93, de 48 empresas: 85 vigentes y 8 suspendidas por un tiempo.",
+              "pe_register"
+            ],
+            [
+              "Su pasarela ante el Mincetur",
+              "Se inscribe como proveedor de servicios vinculados. Ese día había 387 inscritos, y 79 de ellos ofrecían pasarela de pagos.",
+              "pe_linked"
+            ],
+            [
+              "Si la pasarela no está inscrita",
+              "Contratarla es una infracción muy grave, y la multa es para usted: de 150 a 200 unidades impositivas tributarias (UIT).",
+              "pe_rules"
+            ],
+            [
+              "Si usted cambia de pasarela",
+              "Avise al Mincetur a más tardar tres días hábiles antes, con el código de inscripción y una copia del contrato.",
+              "pe_rules"
+            ],
+            [
+              "Su pasarela ante el BCRP",
+              "Desde el 1 de abril de 2026, cobrar o pagar por cuenta de un comercio es un servicio de pago regulado. Unas empresas necesitan autorización previa. Otras solo se registran, y el propio BCRP aclara que ese registro no es una aprobación.",
+              "pe_licence"
+            ]
+          ]
+        },
+        {
+          "heading": "Qué pide la ley al medio de pago",
+          "body": "Usted responde ante el Mincetur, también por lo que haga su pasarela. No verificar que el medio sea uno solo y del jugador se multa con 50 a 150 UIT. No separar los depósitos se multa igual.",
+          "sources": [
+            "pe_rules"
+          ],
+          "rows": [
+            [
+              "Casi cualquier medio",
+              "Efectivo, tarjetas o cualquier otro que usted acepte. La ley solo excluye las criptomonedas.",
+              "pe_law_change"
+            ],
+            [
+              "A nombre del jugador",
+              "El medio debe permitir identificar al jugador, y nadie más puede usarlo. Usted verifica que el titular sea quien apuesta.",
+              "pe_law"
+            ],
+            [
+              "Uno a la vez",
+              "El jugador puede registrar varios medios, pero solo uno puede estar habilitado.",
+              "pe_answers"
+            ],
+            [
+              "El dinero, aparte",
+              "Los depósitos para apostar van a una cuenta exclusiva, en una entidad que supervisa la superintendencia de banca (SBS), hasta que se conozca el resultado.",
+              "pe_law"
+            ],
+            [
+              "Montos altos",
+              "Usted anota en su registro de operaciones cada depósito, retiro, apuesta o premio de US$ 2,500 o más.",
+              "pe_laundering"
+            ],
+            [
+              "Operaciones sospechosas",
+              "Usted las comunica a la unidad de inteligencia financiera (UIF) a más tardar 24 horas después de calificarlas así, sea cual sea el monto.",
+              "pe_laundering"
+            ]
+          ]
+        },
+        {
+          "heading": "Límites de cada medio de pago",
+          "body": "Yape, Plin y PagoEfectivo publican sus propias reglas. El límite de la transferencia inmediata lo fija el BCRP, y cada entidad puede poner uno menor.",
+          "sources": [
+            "yape_approve",
+            "yape_code",
+            "plin_limits",
+            "pe_instant",
+            "pagoefectivo_terms",
+            "pe_hours",
+            "pe_rules"
+          ],
+          "table": {
+            "caption": "Lo publicado al 29 de diciembre de 2026",
+            "heads": [
+              "Medio de pago",
+              "Límite",
+              "Qué tener en cuenta"
+            ],
+            "rows": [
+              [
+                "Yape, compra por internet",
+                "S/ 2,000 al día",
+                "El jugador aprueba en la app, o con un código que cambia cada 2 minutos. Antes activa las compras por internet en su perfil."
+              ],
+              [
+                "Plin",
+                "Entre personas: S/ 500 por operación y S/ 2,000 al día",
+                "Un negocio con QR Plin recibe hasta S/ 20,000 al día. Su página no dice nada sobre cobros en una web."
+              ],
+              [
+                "Transferencia inmediata",
+                "S/ 30,000 por operación",
+                "Con un alias, como el número de celular, y a cualquier hora. Antes de confirmar, el jugador ve el nombre de quien recibe."
+              ],
+              [
+                "Código de pago, como PagoEfectivo",
+                "No encontramos un monto publicado",
+                "Vale 48 horas. Se paga desde la banca por internet o en efectivo en un agente, sin crear una cuenta en PagoEfectivo."
+              ],
+              [
+                "Tarjeta de crédito o débito",
+                "Lo fija el banco del jugador",
+                "Un contracargo puede llegar después del pago. Desde 2027 el contrato debe decir quién responde y en qué plazos."
+              ],
+              [
+                "Transferencia a una cuenta bancaria",
+                "Lo fija cada banco",
+                "Si un retiro va a una cuenta bancaria, el plazo no puede pasar de tres días hábiles."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Qué impuestos hay",
+          "body": "Así los encontramos el 29 de diciembre de 2026. Los impuestos generales de una empresa no están en esta lista. Consulte a un asesor tributario en el Perú antes de fijar un precio.",
+          "rows": [
+            [
+              "El operador",
+              "Paga 12 % cada mes. La base es lo apostado más los bonos, menos los premios y las devoluciones. De ese resultado se resta 2 % por mantenimiento.",
+              "pe_games_tax"
+            ],
+            [
+              "Cada apuesta",
+              "Paga 1 % de Impuesto Selectivo al Consumo, también si se hizo con un bono. Si la empresa es del extranjero, el impuesto es del jugador, y la empresa lo cobra y lo declara.",
+              "pe_bets"
+            ],
+            [
+              "La cuenta bancaria",
+              "El impuesto a las transacciones financieras (ITF) se cobra cuando el dinero entra y también cuando sale. La ley exceptúa algunas operaciones.",
+              "pe_itf_scope"
+            ],
+            [
+              "Cuánto es el ITF",
+              "0.005 % de cada operación. En S/ 2,000 son S/ 0.10.",
+              "pe_itf_rate"
+            ]
+          ]
+        },
+        {
+          "heading": "Un depósito",
+          "body": "El jugador decide, la pasarela confirma y usted abona. Si Yape descontó el dinero y usted no reconoce la compra, Yape lo devuelve automáticamente en hasta 72 horas hábiles. Por eso, pregunte a la pasarela antes de abonar a mano.",
+          "sources": [
+            "pe_rules",
+            "yape_refund"
+          ],
+          "steps": [
+            "Antes de la primera apuesta, usted verifica la identidad, la edad y la nacionalidad del jugador.",
+            "El jugador escribe un monto y usa el medio de pago que tiene habilitado.",
+            "Aprueba en su app o paga el código. Hasta entonces, el depósito está pendiente.",
+            "La pasarela confirma el pago con la referencia que usted le dio.",
+            "Usted abona el monto en la cuenta de juego, una sola vez. Una captura de pantalla del yapeo no es una confirmación."
+          ]
+        },
+        {
+          "heading": "Un retiro",
+          "body": "Aquí un error le cuesta dinero a usted, porque lo enviado solo se puede pedir de vuelta.",
+          "sources": [
+            "pe_rules"
+          ],
+          "steps": [
+            "El jugador lo pide y usted paga de inmediato el saldo disponible. Con una sospecha justificada de fraude, puede retenerlo hasta 30 días hábiles.",
+            "Compruebe que el medio elegido está a nombre del jugador, y pague allí.",
+            "Use dinero ya confirmado. Los depósitos que todavía espera no cuentan.",
+            "Envíe una sola orden, con una referencia propia.",
+            "Si no llega respuesta, no la repita. Pregunte por el resultado y mantenga ese dinero separado.",
+            "Cierre el retiro cuando el registro de la pasarela muestre que el dinero llegó. A una cuenta bancaria debe llegar en tres días hábiles como máximo."
+          ],
+          "more": {
+            "label": "Qué hacer cuando un pago no tiene respuesta (en inglés)",
+            "href": "/payments/when-it-goes-wrong"
+          }
+        },
+        {
+          "heading": "Desde el 1 de enero de 2027",
+          "body": "Ese día entra en vigor el reglamento del BCRP para las empresas que cobran por un comercio. El BCRP puede dar hasta 90 días más a la empresa que lo pida y lo sustente. El reglamento trata de los cobros, no de los retiros. Con él, usted puede exigir:",
+          "sources": [
+            "pe_hours"
+          ],
+          "list": [
+            "Su dinero en 48 horas hábiles como máximo después de cada pago. Un pago en revisión por fraude o por un contracargo puede tardar más.",
+            "El motivo de una retención, a más tardar el día hábil siguiente.",
+            "Treinta días de aviso antes de una subida de tarifa. Si no la acepta, puede irse sin penalidad.",
+            "Un contrato que no le impida trabajar también con otra pasarela.",
+            "Tarifas publicadas en la web de la pasarela, y cada cargo por separado en su estado de cuenta."
+          ]
+        },
+        {
+          "heading": "Qué preguntar a su pasarela",
+          "body": "Pida las respuestas por escrito. Y desconfíe de quien le ofrezca cobrar en cuentas de personas: desde el 1 de enero de 2027, procesar cobros de un comercio disfrazados de pagos entre personas es una infracción de la pasarela.",
+          "sources": [
+            "pe_hours"
+          ],
+          "list": [
+            "¿Cuál es su código de inscripción en el Mincetur, y está vigente?",
+            "¿El BCRP la autorizó o solo la registró? ¿Eso cubre también los retiros?",
+            "¿Sus contratos con Yape, con Plin y con los bancos permiten apuestas?",
+            "¿Cómo comprueba que el medio de pago es del jugador? ¿Y si paga un código en efectivo?",
+            "¿Qué nos dice cuando un retiro queda sin respuesta?",
+            "¿En qué cuenta está nuestro dinero, y en cuántas horas lo abona?",
+            "¿Quién responde por un contracargo, y hasta cuándo puede llegar?"
+          ]
+        },
+        {
+          "heading": "Lo que no pudimos confirmar",
+          "body": "Buscamos y no lo encontramos. Por eso no adivinamos.",
+          "sources": [
+            "yape_terms",
+            "pagoefectivo_terms",
+            "pe_law_change",
+            "pe_rules",
+            "pe_draft",
+            "pe_directive"
+          ],
+          "list": [
+            "Si Yape y Plin aceptan apuestas. Las condiciones de Yape para empresas no las mencionan, ni para permitirlas ni para prohibirlas.",
+            "Si un código pagado en efectivo cumple con la ley. El medio de pago debe permitir identificar al jugador, y en un agente basta con decir el código y el monto.",
+            "Qué pasa si el jugador pide su premio por otro medio. La ley le deja elegir, pero la tabla de infracciones del reglamento habla del medio con el que apostó o de una cuenta a su nombre.",
+            "Qué cambiará en el reglamento. El Mincetur publicó un proyecto el 21 de octubre de 2026, y no encontramos el decreto final.",
+            "Qué pide la directiva del Mincetur sobre el impuesto de 1 %, vigente desde el 24 de noviembre de 2026. En la página del diario oficial está la resolución que la aprueba, pero no su texto.",
+            "Quién está en las listas del BCRP. Su sitio no se abrió para nosotros el 29 de diciembre de 2026. Pida el enlace a su pasarela."
+          ]
+        },
+        {
+          "heading": "Dónde está VolumeRail",
+          "body": "Preparamos este servicio para operadores con autorización local. Ghana va primero, y el Perú es el siguiente candidato. Todavía no tenemos ninguna ruta de pago activa, ni en el Perú ni en otro país. Si nombramos aquí un medio de pago, no significa que ya lo ofrezcamos. Nunca guardamos el dinero de los jugadores ni el suyo. Nuestro formulario está en inglés.",
+          "more": {
+            "label": "El Perú en nuestro sitio (en inglés)",
+            "href": "/markets/peru"
+          }
+        }
+      ],
+      "faq": [
+        {
+          "question": "¿La pasarela de pagos debe inscribirse en el Mincetur?",
+          "answer": "Sí. El Mincetur la considera un proveedor de servicios vinculados. La inscripción es de aprobación automática, y usted no puede contratar a una pasarela que no la tenga vigente."
+        },
+        {
+          "question": "¿Cuánto puede depositar un jugador con Yape?",
+          "answer": "Hasta S/ 2,000 al día en compras por internet. Ese límite es distinto del que tiene para yapear a otras personas."
+        },
+        {
+          "question": "¿Puede un jugador usar varios medios de pago?",
+          "answer": "Puede registrar varios, pero solo uno puede estar habilitado. Todos deben estar a su nombre."
+        },
+        {
+          "question": "¿En cuánto tiempo se paga un retiro?",
+          "answer": "De inmediato, cuando el jugador lo pide. Si el dinero va a una cuenta bancaria, el plazo no puede pasar de tres días hábiles."
+        },
+        {
+          "question": "¿Quién paga el impuesto de 1 %?",
+          "answer": "La empresa, si está constituida en el Perú. Si es del extranjero, el impuesto es del jugador, y la empresa lo cobra y lo entrega a la Sunat."
+        }
+      ],
+      "publicationMode": "editorial_review",
+      "ownerGates": [],
+      "updatedOn": "2026-12-29"
+    }
+  }
+}

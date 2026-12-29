@@ -11,7 +11,7 @@ export const cityOf = (zone: string) =>
 
 export function Footer() {
   return (
-    <footer className="site-footer dark">
+    <footer className="site-footer dark" lang="en">
       <div className="wrap">
         <ul className="footer-clocks">
           {countries.map((country) => (

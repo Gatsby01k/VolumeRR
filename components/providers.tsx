@@ -309,11 +309,11 @@ export function Providers({ children }: { children: ReactNode }) {
           enabled={mantaVisible && !reducedMotion}
         />
       )}
-      <div className="sr-only" role="status" aria-live="polite">
+      <div className="sr-only" role="status" aria-live="polite" lang="en">
         {notice}
       </div>
       {notice && (
-        <section className="toast" aria-label="Notification">
+        <section className="toast" aria-label="Notification" lang="en">
           {notice}
           <button
             aria-label="Dismiss notification"
@@ -327,6 +327,7 @@ export function Providers({ children }: { children: ReactNode }) {
         ref={dialog}
         aria-labelledby="preferences-title"
         className="preferences-dialog paper"
+        lang="en"
         onCancel={() => setPreferences(null)}
         onClick={(e) => {
           if (e.target === dialog.current) setPreferences(null);
@@ -435,6 +436,7 @@ function BriefRail() {
     <aside
       className={`brief-rail ${collapsed ? "collapsed" : ""}`}
       aria-label="Your payment brief"
+      lang="en"
       data-manta-reaction={companionState}
     >
       <div className="rail-inner">
