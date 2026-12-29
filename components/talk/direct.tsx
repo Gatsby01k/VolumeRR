@@ -53,10 +53,11 @@ export function Direct({
   const [first] = channels;
   const text = useDeferredValue(message.text.trim());
   const { subject } = message;
-  // The line comes along as long as the picture stays easy to read.
+  // The line comes along as long as the picture stays easy to read, and as
+  // long as the app takes it.
   const [grid, whole] = useMemo(() => {
     const full = qr(linkTo(first, { text, subject }));
-    return [full ?? qr(linkTo(first))!, !!full && !!text];
+    return [full ?? qr(linkTo(first))!, !!full && !!text && !first.direct];
   }, [first, text, subject]);
   const size = grid.length;
   return (

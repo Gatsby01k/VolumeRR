@@ -41,6 +41,8 @@ Open http://127.0.0.1:3000. For a production build, run `npm run build` and `npm
 
 One is enough. `npm run validate` refuses what cannot be an address, but it does not notice a wrong digit, so send yourself a message after a change. While the list is empty, the contact page says "Opening soon." and stays out of search.
 
+A name on Telegram belongs to a person or to a channel. Nobody can write _in_ a channel, only _to_ it: add `"direct": true` to its line, and switch on the direct messages in the channel's own settings. Telegram opens them empty, so the page copies the line on the way and says so. For a mailbox, the domain needs a service that receives its mail (`dig MX volumerail.com` has to answer).
+
 **Settings.** Set `NEXT_PUBLIC_SITE_URL` to the real HTTPS origin; without it, link cards, canonical links and the sitemap use the production domain of the Vercel project, or the address in `lib/site-url.ts`. `NEXT_PUBLIC_RELEASE_MODE=published` permits indexing only for route records explicitly marked `published`; what that opens, and what stays closed, is in `docs/DESIGN.md` under "Search". Services that draw link cards may read the pages in every mode (`app/robots.ts`); they do not index them.
 
 **Still missing** is an approved legal entity with its privacy notice and terms, a production API contract and verified availability. The pages say so where it matters, and nothing is invented in their place.

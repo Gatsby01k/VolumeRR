@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { appName, linkTo, type Channel } from "@/lib/channels";
+import { copyNow } from "@/lib/copy-now";
 import { LocalTime } from "../local-time";
 
 /** Long enough for a few sentences, and it still fits into every link. */
@@ -53,6 +54,8 @@ export function TalkPhone({
   onBack: () => void;
 }) {
   const [awake, setAwake] = useState(false);
+  /** Whether an app that drops the words finds them on the clipboard. */
+  const [copied, setCopied] = useState(true);
   const field = useRef<HTMLTextAreaElement>(null),
     title = useRef<HTMLParagraphElement>(null),
     main = useRef<HTMLAnchorElement>(null);
@@ -67,6 +70,13 @@ export function TalkPhone({
 
   const [first, ...others] = channels;
   const message = { text: text.trim(), subject };
+  const take = ({ direct }: Channel) => {
+    if (direct && message.text) void copyNow(message.text).then(setCopied);
+  };
+  const go = (channel: Channel) => {
+    take(channel);
+    onGo(channel);
+  };
   const send = (event: KeyboardEvent) => {
     if (event.key !== "Enter" || event.shiftKey) return;
     if (event.nativeEvent.isComposing) return;
@@ -133,7 +143,7 @@ export function TalkPhone({
               className="phone-go"
               href={linkTo(first, message)}
               {...away(first.kind)}
-              onClick={() => onGo(first)}
+              onClick={() => go(first)}
             >
               {words[first.kind].go}
             </a>
@@ -144,7 +154,7 @@ export function TalkPhone({
                     key={channel.kind}
                     href={linkTo(channel, message)}
                     {...away(channel.kind)}
-                    onClick={() => onGo(channel)}
+                    onClick={() => go(channel)}
                   >
                     {appName[channel.kind]}
                   </a>
@@ -152,7 +162,15 @@ export function TalkPhone({
               </div>
             )}
             <p className="phone-small">
-              It goes out when you press send there.
+              {channels.some(({ direct }) => direct) ? (
+                <>
+                  <span>We copy</span>
+                  {/* It takes a script to copy. */}
+                  <noscript>Copy</noscript> your line. Paste it in Telegram.
+                </>
+              ) : (
+                "It goes out when you press send there."
+              )}
             </p>
           </div>
         </>
@@ -168,9 +186,15 @@ export function TalkPhone({
               {over ? words[over.kind].over : "Opening soon."}
             </p>
             <p className="phone-note">
-              {over
-                ? "Your line is waiting there. Press send, and it is ours to answer."
-                : "Our address will stand right here."}
+              {!over
+                ? "Our address will stand right here."
+                : !message.text
+                  ? "Nothing is written yet. A few words will do."
+                  : !over.direct
+                    ? "Your line is waiting there. Press send, and it is ours to answer."
+                    : copied
+                      ? "Your line is copied. Paste it there, press send, and it is ours to answer."
+                      : "Your line could not be copied. Go back, copy it, and paste it there."}
             </p>
           </div>
           <div className="phone-keys">
@@ -180,6 +204,7 @@ export function TalkPhone({
                   className="phone-go"
                   href={linkTo(over, message)}
                   {...away(over.kind)}
+                  onClick={() => take(over)}
                 >
                   Open it again
                 </a>

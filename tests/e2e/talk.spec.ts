@@ -5,26 +5,34 @@ const drawn = (page: Page) =>
     timeout: 20000,
   });
 const general = "Hello. We would like to talk about payments.";
+const ghana = "Hello. We want to take payments in Ghana.";
+const payouts = "Hello. We want to send payouts in Peru.";
 const line = (page: Page) =>
   page.getByRole("textbox", { name: "Your line", exact: true });
 const main = (page: Page) => page.locator(".phone-keys .phone-go");
-/** The message in the big button. It is whole from the start. */
-const message = async (page: Page) =>
-  inside(await main(page).getAttribute("href"));
-/** The site may have no address of ours yet: content/channels.json. */
-const hasAddress = async (page: Page) =>
-  (await page.locator(".talk-phone").getAttribute("data-view")) === "line";
-/** Goes on when the line has written itself, as it does on wide screens. */
-const needsAddress = async (page: Page) => {
-  await drawn(page);
-  test.skip(!(await hasAddress(page)), "There is no address yet");
-  const whole = await message(page);
-  await expect(line(page)).toHaveValue(whole!, { timeout: 15000 });
-};
 /** The message in a link, whatever app it opens. */
 const inside = (href: string | null) => {
   const query = new URL(href!).searchParams;
   return query.get("text") ?? query.get("body");
+};
+/** The link to a channel of Telegram has no words in it. */
+const drops = (href: string | null) => !!href?.endsWith("?direct");
+/** The links have the words from the start, before they are written out. */
+const carry = async (page: Page, words: string) => {
+  for (const link of await page.locator(".phone-keys a").all()) {
+    const href = await link.getAttribute("href");
+    if (!drops(href)) expect(inside(href)?.replace(/\r/g, "")).toBe(words);
+  }
+};
+/** The site may have no address of ours yet: content/channels.json. */
+const hasAddress = async (page: Page) =>
+  (await page.locator(".talk-phone").getAttribute("data-view")) === "line";
+/** Goes on when the line has written itself, as it does on wide screens. */
+const needsAddress = async (page: Page, words = general) => {
+  await drawn(page);
+  test.skip(!(await hasAddress(page)), "There is no address yet");
+  await carry(page, words);
+  await expect(line(page)).toHaveValue(words, { timeout: 15000 });
 };
 
 // Nothing here ever reaches another service, and no mail program is opened.
@@ -50,15 +58,11 @@ test("The first line is written, and one press takes it to the visitor’s own a
   await page.goto("/markets/ghana");
   await page.getByRole("link", { name: "Talk about Ghana" }).first().click();
   await expect(page).toHaveURL(/\/contact\?in=ghana$/);
-  await needsAddress(page);
-  expect(await message(page)).toBe("Hello. We want to take payments in Ghana.");
+  await needsAddress(page, ghana);
 
   const own = "Good morning! 100 % local?\nWe are two people.";
   await line(page).fill(own);
-  for (const link of await page.locator(".phone-keys a").all())
-    expect(inside(await link.getAttribute("href"))?.replace(/\r/g, "")).toBe(
-      own,
-    );
+  await carry(page, own);
   const href = (await main(page).getAttribute("href"))!;
   const app = href.startsWith("https:")
     ? context.waitForEvent("page")
@@ -88,17 +92,14 @@ test("However early a button is pressed, its own line is there", async ({
     await page.waitForTimeout(wait);
     await button.evaluate((link: HTMLElement) => link.click());
     await expect(page).toHaveURL(/\/contact\?in=ghana$/);
-    await drawn(page);
-    test.skip(!(await hasAddress(page)), "There is no address yet");
-    expect(await message(page), `pressed after ${wait} ms`).toBe(
-      "Hello. We want to take payments in Ghana.",
-    );
+    await test.step(`pressed after ${wait} ms`, () =>
+      needsAddress(page, ghana));
   }
 });
 
 test("The picture for a phone carries the same line", async ({ page }) => {
   await page.goto("/contact?about=payouts&in=peru");
-  await needsAddress(page);
+  await needsAddress(page, payouts);
   const read = () =>
     page.evaluate(async () => {
       type Reader = {
@@ -123,8 +124,17 @@ test("The picture for a phone carries the same line", async ({ page }) => {
       return found[0]?.rawValue ?? "nothing";
     });
   test.skip((await read()) === "no reader", "This browser reads no codes");
-  expect(await read()).toBe(await main(page).getAttribute("href"));
+  const href = await main(page).getAttribute("href");
+  expect(await read()).toBe(href);
+  const hint = page.locator(".talk-hint");
   await line(page).fill("Hi. Payouts on Sundays?");
+  if (drops(href)) {
+    // It opens the conversation, and does not claim to bring the words.
+    await expect(hint).toHaveText(/Point it here\.$/);
+    expect(await read()).toBe(href);
+    return;
+  }
+  await expect(hint).toHaveText(/The line comes along\.$/);
   await expect
     .poll(async () => inside(await read()))
     .toBe("Hi. Payouts on Sundays?");
@@ -170,7 +180,7 @@ test("On a phone the message is there from the first moment, and stays", async (
     look();
   });
   await page.goto("/contact?in=ghana");
-  await needsAddress(page);
+  await needsAddress(page, ghana);
   await page.waitForTimeout(1500);
   expect(
     await page.evaluate(() => (window as { gone?: string[] }).gone),
@@ -193,7 +203,7 @@ test("With movement reduced the line stands there at once", async ({
     note();
   });
   await page.goto("/contact?about=cost");
-  await needsAddress(page);
+  await needsAddress(page, seen);
   await page.waitForTimeout(1500);
   const noted = await page.evaluate(
     () => (window as { noted?: string[] }).noted,
@@ -236,6 +246,36 @@ test("The address can be taken along by itself", async ({ page, context }) => {
   );
 });
 
+test("What Telegram drops on the way to a channel is on the clipboard", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/contact?about=payouts&in=peru");
+  await needsAddress(page, payouts);
+  const channel = page.locator('.phone-keys a[href$="?direct"]');
+  test.skip(!(await channel.count()), "No channel of Telegram in the list");
+  // It is said before the press: the app covers this page at once.
+  const said = page.locator(".phone-small");
+  await expect(said).toHaveText(/^We copy your line\./, { useInnerText: true });
+  const held = () => page.evaluate(() => navigator.clipboard.readText());
+  const [app] = await Promise.all([
+    context.waitForEvent("page"),
+    channel.click(),
+  ]);
+  expect(app.url()).toMatch(/^https:\/\/t\.me\/\w+\?direct$/);
+  await page.bringToFront();
+  await expect(page.locator(".phone-note")).toHaveText(/^Your line is copied/);
+  expect(await held()).toBe(payouts);
+
+  // The same with words of one's own, and again after coming back.
+  await page.getByRole("button", { name: "Back to the line" }).click();
+  await line(page).fill("Two words");
+  await Promise.all([context.waitForEvent("page"), channel.click()]);
+  await page.bringToFront();
+  expect(await held()).toBe("Two words");
+});
+
 test("Until there is an address the page promises none", async ({ page }) => {
   await page.goto("/contact");
   await drawn(page);
@@ -276,8 +316,13 @@ test.describe("Without JavaScript", () => {
     await page.goto("/contact");
     test.skip(!(await hasAddress(page)), "There is no address yet");
     await expect(line(page)).toHaveValue(general);
-    expect(await message(page)).toBe(general);
-    // What only a script could do is not offered.
+    await carry(page, general);
+    // What only a script could do is not offered, and not promised either.
     await expect(page.getByRole("button")).toHaveCount(0);
+    if (await page.locator('.phone-keys a[href$="?direct"]').count())
+      await expect(page.locator(".phone-small")).toHaveText(
+        "Copy your line. Paste it in Telegram.",
+        { useInnerText: true },
+      );
   });
 });

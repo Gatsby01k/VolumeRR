@@ -122,21 +122,25 @@
   font-weight: 750;
 }
 .talk-direct ul {
+  display: grid;
+  /* The names of the apps take what the longest of them needs. */
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 14px;
   margin-top: 10px;
-}
-.talk-direct li {
-  display: flex;
-  align-items: center;
-  gap: 0 12px;
-  min-height: 30px;
   font-size: clamp(14px, 1vw, 18px);
 }
+.talk-direct li {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 30px;
+}
 .talk-direct li > span:first-child {
-  width: 5em;
   color: var(--muted);
 }
 .talk-direct li > a {
-  min-width: 0;
+  justify-self: start;
   /* As high as its row, so that a finger or a mouse finds it. */
   padding-block: 4px;
   overflow-wrap: anywhere;
@@ -148,7 +152,6 @@
 }
 .talk-direct li > button {
   min-height: 30px;
-  margin-left: auto;
   font-size: inherit;
 }
 @media (scripting: none) {
@@ -235,6 +238,11 @@
   display: grid;
   place-items: center;
   text-decoration: none;
+}
+@media (scripting: none) {
+  .talk-phone .phone-small span {
+    display: none;
+  }
 }
 .talk-phone .phone-keys > div {
   grid-template-columns: none;

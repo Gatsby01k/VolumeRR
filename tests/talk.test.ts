@@ -116,6 +116,11 @@ test("An address opens the right app, with the words in it", () => {
     linkTo(own("email", "hello@example.com"), message),
     `mailto:hello@example.com?subject=A%20%26%20B&body=${words.replace("%0A", "%0D%0A")}`,
   );
+  // Visitors cannot write in a channel, only to it, and Telegram drops the
+  // words on the way there: the link does not pretend to carry them.
+  const channel = { ...own("telegram", "@example"), direct: true as const };
+  assert.equal(linkTo(channel), "https://t.me/example?direct");
+  assert.equal(linkTo(channel, message), linkTo(channel));
 });
 
 test("A slip in an address is found before it is published", () => {
@@ -134,6 +139,7 @@ test("A slip in an address is found before it is published", () => {
     own("email", "hello@example"),
     own("email", "hello@example.com?bcc=x@example.com"),
     own("sms" as never, "+233 20 000 0000"),
+    { ...own("email", "hello@example.com"), direct: true as const },
   ])
     assert.ok(fault(bad), bad.address);
 });

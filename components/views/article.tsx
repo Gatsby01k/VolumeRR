@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { appName, channels } from "@/lib/channels";
 import { pages, type PageCopy, type PageSection } from "@/lib/content";
 import { foreign, localeOf, words, type Spoken } from "@/lib/language";
 import { dateText, sourcesOfSections } from "@/lib/market-facts";
@@ -12,6 +13,10 @@ import { Band, BandHead, Questions, Scene } from "../scene";
 import { docs } from "./developers";
 import { guides } from "./directory";
 
+/** Where a message may go, as a sentence says it: "Telegram or your email". */
+const apps = new Intl.ListFormat("en-GB", { type: "disjunction" }).format(
+  channels.map(({ kind }) => (kind === "email" ? "your email" : appName[kind])),
+);
 const stills: Record<string, StillName> = {
   "/developers/integration-guide": "gates",
   "/developers/payment-lifecycle": "loop",
@@ -297,8 +302,8 @@ export function LegalPage({ page, kind }: { page: PageCopy; kind: string }) {
               <p>
                 This site has no form and no account. The line on the contact
                 page stays in your browser until you press the button. Then it
-                opens in the app you choose, WhatsApp, Telegram or your email,
-                and travels under the terms of that app.
+                goes to {apps || "an app of your own"} and travels under the
+                terms of that app.
               </p>
             </section>
           )}
