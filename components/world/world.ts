@@ -8,7 +8,7 @@ import { compiled, openContext, release, type GL } from "../gl/core";
 import { createMood, live } from "./life";
 import { createManta, rotation, type MantaPlace } from "./manta-gl";
 import { createBody, REST, type MantaPose } from "./manta-body";
-import { clamp, ease, follow, mix } from "./motion";
+import { clamp, createSteps, ease, follow, mix } from "./motion";
 import {
   closestTo,
   deepest,
@@ -325,6 +325,7 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
   };
   const mood = createMood();
   const pose: MantaPose = { ...REST };
+  const stepOf = createSteps();
   /** The opening plays for a reader who starts at the top, and only once. */
   const entrance = !still && window.scrollY < window.innerHeight * 0.3;
   let opening = entrance,
@@ -999,11 +1000,11 @@ export async function createWorld(setup: WorldSetup): Promise<World> {
   function tick(now: number) {
     frame = 0;
     if (gone) return;
-    const delta = previous ? Math.min(0.05, (now - previous) / 1000) : 0.016;
+    const delta = stepOf(previous ? (now - previous) / 1000 : 0.016);
     if (previous && !still) {
       seen++;
       if (now - previous > 25) late++;
-      if (seen === 60) {
+      if (seen === 60 || late > 24) {
         if (late > 24 && quality < STEPS.length - 1) quality++;
         seen = late = 0;
       }

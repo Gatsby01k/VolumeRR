@@ -227,6 +227,17 @@ test("Every tool of the inner pages answers a click", async ({ page }) => {
   await expect(trouble).toHaveText("The processor is down");
 });
 
+test("The logo of a light page is there before the page is", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const light = page.locator(".site-header .wordmark .on-light");
+  await expect(light).toBeHidden();
+  await expect
+    .poll(() => light.evaluate((logo: HTMLImageElement) => logo.naturalWidth))
+    .toBeGreaterThan(0);
+});
+
 test("Mobile drawer is modal and returns keyboard focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
