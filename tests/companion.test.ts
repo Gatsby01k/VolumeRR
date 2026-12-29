@@ -7,7 +7,6 @@ import {
   idleManta,
   reactManta,
   reactionDuration,
-  revealTimeline,
   type MantaEvent,
 } from "../lib/domain/companion";
 
@@ -69,21 +68,13 @@ test("Hidden and reduced preferences take priority over every semantic gesture",
     assert.equal(effectiveMantaState(state, true, true), "reduced_static");
   }
 });
-test("Reveal is a bounded 800 ms sequence, with the lifting phase at 300 ms", () => {
-  assert.deepEqual(
-    revealTimeline.map((s) => s.at),
-    [0, 120, 300, 520, 800],
-  );
-  assert.equal(revealTimeline[2].phase, "lift");
-  assert.equal(revealTimeline.at(-1)?.phase, "ready");
-});
-test("The complete Manta rig fits its 180 KiB asset / code budget", () => {
+test("The first Manta rig fits its 180 KiB asset / code budget", () => {
   const assets =
     statSync("public/brand/manta-ready-v3.webp").size +
     statSync("public/brand/manta.webp").size +
     statSync("public/brand/manta-small.webp").size;
   const source = [
-    "components/manta-sprite.tsx",
+    "components/manta-motion-study.tsx",
     "components/providers.tsx",
     "lib/domain/companion.ts",
     "lib/manta/motion.ts",
@@ -91,7 +82,7 @@ test("The complete Manta rig fits its 180 KiB asset / code budget", () => {
     "lib/manta/paper.ts",
     "lib/manta/rig.json",
     "lib/manta/silhouette.json",
-    "styles/manta.css",
+    "styles/manta-study.css",
   ].map((p) => readFileSync(p));
   assert(assets + gzipSync(Buffer.concat(source)).length < 180 * 1024);
 });

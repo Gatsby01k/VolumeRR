@@ -27,7 +27,7 @@ Open http://127.0.0.1:3000. For a production build, run `npm run build` and `npm
 - Server-side JSON Schema and registry validation, same-origin checks, 16 KB body limit, honeypot, persistent rate limits and private receipt cookies.
 - Atomic SQLite enquiry + outbox transactions, stable idempotency keys, duplicate / conflict handling, and a separately retryable signed delivery worker.
 - Reduced motion, Manta visibility and storage preferences; responsive native navigation.
-- Plain WebGL2 without a library, loaded only on the home page, with complete versions for reduced motion, no WebGL, no JavaScript and high contrast. All other pictures are rendered once and served as AVIF or WebP.
+- Plain WebGL2 without a library: the rail on the home page, and Manta alone where an inner page has a place for her. Complete versions for reduced motion, no WebGL, no JavaScript and high contrast. All other pictures are rendered once and served as AVIF or WebP.
 - Content, routes, contracts, design tokens, fonts, asset provenance and the original written specifications are versioned alongside the code.
 
 ## Public enquiries and release configuration
@@ -61,11 +61,11 @@ E2E_CHANNEL=chrome E2E_URL=http://127.0.0.1:3000 npm run test:e2e
 
 It covers the payment down the home page, the lost reply, the eligibility check, the enquiry form, every tool of the inner pages, the page change, reduced motion, and the site without WebGL and without JavaScript. Every page is checked with axe and for sideways scrolling from 320 to 1920 px. `flows` and `world` draw in 3D: run them with one worker on a small computer. The latest results, the JavaScript budget gap and what has not been verified are in `docs/DESIGN.md`. The inputs still required for release are in `docs/IMPLEMENTATION.md`.
 
-After adding or changing a picture in `public/stills`, run `node scripts/light-pictures.mjs`; `npm run validate` fails when a lighter copy is missing.
+After adding or changing a picture in `public/stills`, run `node scripts/light-pictures.mjs`; `npm run validate` fails when a lighter copy is missing. After changing the first screen or Manta, run `node scripts/own-pictures.mjs <address>` on a finished build first: it takes the pictures that stand in for the drawing, and the one that goes with a link.
 
 ## Assets
 
-Both original archives omit a 3D model, rig and animation clips of Manta. On the home page Manta is a surface written for this site after the approved image (`components/world/manta-body.ts`); elsewhere the approved image itself moves on a rig (`lib/manta`). Only one instance is visible at a time. `docs/DESIGN.md` lists the current behaviour; `docs/MANTA-MOTION.md` is the record of the first version.
+Both original archives omit a 3D model, rig and animation clips of Manta. She is a surface written for this site after the approved image (`components/world/manta-body.ts`), drawn live on the home page and on the inner pages. Only one instance is visible at a time. `docs/DESIGN.md` lists the current behaviour; `docs/MANTA-MOTION.md` is the record of the first version.
 
 The rail, the countries and the scenes at the top of the inner pages are rendered with Blender from `design/rail/stills.py`.
 

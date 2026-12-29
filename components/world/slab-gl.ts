@@ -1,4 +1,5 @@
-// Rounded slabs: the phone's body and the parcel that rides the rail.
+// Rounded slabs: the phone's body, the parcel that rides the rail and the bar
+// that comes down in front of it.
 import { createProgram, type GL } from "../gl/core";
 import { rotation } from "./manta-gl";
 import { flatten, type Flat } from "./rail-gl";
@@ -122,7 +123,7 @@ void main(){
 const FRAGMENT = `
 ${CAMERA}
 ${STUDIO}
-uniform int u_kind; // 0 phone, 1 parcel
+uniform int u_kind; // 0 phone, 1 parcel, 2 bar
 uniform vec4 u_size; // width, height, depth, corner
 uniform sampler2D u_label;
 uniform float u_tone;
@@ -146,6 +147,8 @@ void main(){
     // Antenna lines.
     float line=step(abs(abs(v_own.y)-u_size.y*.36),1.1)*(1.-glass);
     c*=1.-line*.35;
+  }else if(u_kind==2){
+    c=satin(RED,n,v,.26,1.,.07);
   }else{
     vec4 label=texture(u_label,v_own.xy/u_size.xy+.5);
     float top=smoothstep(.75,.95,v_flatness.z);

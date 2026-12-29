@@ -3,10 +3,9 @@ export function CustodyMap({ drawn = false }: { drawn?: boolean }) {
   return (
     <figure className="custody-map">
       <div aria-hidden="true">
-        <svg viewBox="0 0 1200 420" preserveAspectRatio="none">
-          <path d="M200 90H600M600 90V330M1000 90H600" />
-          <path className="is-moving" d="M200 90H600M600 90V330M1000 90H600" />
-        </svg>
+        <i className="wire is-order" />
+        <i className="wire is-proof" />
+        <i className="wire is-down" />
         <span className="station">Your system</span>
         <span className="station is-us">VolumeRail</span>
         <span className="station">Your bank’s statement</span>

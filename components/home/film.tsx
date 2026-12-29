@@ -5,10 +5,10 @@ import { FILM_SECONDS } from "@/lib/film";
 import { PlayMark } from "../icons";
 import { useBrief } from "../providers";
 import { Still } from "../still";
-import { FilmLink } from "./cinema";
+import { FilmLink, useCinema } from "./cinema";
 
 /**
- * Manta rises once, without sound, when most of the picture is in view, and
+ * Manta rises once, without sound, when a third of the picture is in view, and
  * goes back to a calm sea when it is out of sight. It lasts under five seconds
  * and ends on the still that is there without it.
  */
@@ -44,12 +44,12 @@ function useBreach() {
       ([entry]) => {
         part = entry.isIntersecting ? entry.intersectionRatio : 0;
         calm();
-        if (part < 0.55 || section.dataset.clip !== "ready") return;
+        if (part < 0.3 || section.dataset.clip !== "ready") return;
         section.dataset.clip = "run";
         // A phone that saves its battery refuses: then the still stays.
         film.play().catch(() => delete section.dataset.clip);
       },
-      { threshold: [0, 0.55, 0.7] },
+      { threshold: [0, 0.3, 0.6] },
     );
     film.addEventListener("loadeddata", calm);
     // Whoever reads only the first screen does not pay for it.
@@ -72,10 +72,24 @@ function useBreach() {
 
 export function Film() {
   const clip = useBreach();
+  const { open } = useCinema();
   return (
     <section className="film dark" data-rail="film">
       <div className="wrap">
-        <div className="film-place" data-rail="film-screen">
+        {/* The picture opens the film as well. The button below is the way in
+            for a keyboard or a screen reader, and gets the focus back. */}
+        <div
+          className="film-place"
+          data-rail="film-screen"
+          onClick={(event) =>
+            open(
+              event.currentTarget.parentElement!.querySelector<HTMLElement>(
+                ".film-words a",
+              )!,
+              { x: event.clientX, y: event.clientY },
+            )
+          }
+        >
           <div className="film-screen">
             <Still
               file="film-risen"

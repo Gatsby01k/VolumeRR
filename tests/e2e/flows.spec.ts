@@ -79,12 +79,12 @@ test("The eligibility check says no, and carries a yes to the form", async ({
     fit.getByRole("button", { name, exact: true }).click();
   await answer("Betting or gaming");
   await answer("Ghana");
-  await answer("Only an offshore one");
+  await answer("Only offshore");
   await expect(fit.getByRole("heading", { level: 3 })).toHaveText(
     "Not on an offshore licence alone.",
   );
   await expect(fit.getByRole("link")).toHaveCount(0);
-  await answer("Yes, from that country");
+  await answer("Yes, a local one");
   await expect(fit.getByRole("heading", { level: 3 })).toHaveText(
     "Yes. Let’s talk.",
   );
@@ -95,10 +95,10 @@ test("The eligibility check says no, and carries a yes to the form", async ({
   );
 });
 
-test("The form keeps private details out of the browser’s memory", async ({
-  page,
-}) => {
-  await page.goto("/contact");
+const closed = (page: Page) =>
+  page.locator(".contact-main header").getByText("Nothing is sent yet");
+/** Leaves out a country first, then goes through the choices. */
+async function choose(page: Page) {
   const next = page.getByRole("button", { name: "Continue", exact: true });
   await next.click();
   await expect(page.locator(".error-summary")).toBeFocused();
@@ -107,11 +107,19 @@ test("The form keeps private details out of the browser’s memory", async ({
   await next.click();
   await page.locator(".pick", { hasText: "Payouts" }).click();
   await next.click();
+}
+
+test("The open form keeps private details out of the browser’s memory", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  test.skip(await closed(page).isVisible(), "The form is closed");
+  await choose(page);
   await page.getByLabel("Company or project", { exact: true }).fill("Test Ltd");
   await page
     .getByLabel("Email for our answer", { exact: true })
     .fill("a@example.com");
-  await next.click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
   const review = page.locator(".review-details");
   for (const text of ["Ghana", "Peru", "Payouts", "Test Ltd", "a@example.com"])
     await expect(review).toContainText(text);
@@ -121,8 +129,44 @@ test("The form keeps private details out of the browser’s memory", async ({
   expect(kept).toContain("ghana");
   expect(kept).not.toContain("a@example.com");
   expect(kept).not.toContain("Test Ltd");
+});
 
-  // The choices, and only they, follow to other pages.
+test("The closed form asks for nothing personal and ends in a brief to keep", async ({
+  page,
+  context,
+}) => {
+  // Nobody can have sent a message while the form was closed.
+  await page.goto("/contact?purpose=support");
+  test.skip(!(await closed(page).isVisible()), "The form is open");
+  await expect(
+    page.getByRole("button", { name: "A message I sent before" }),
+  ).toHaveCount(0);
+  await choose(page);
+  await expect(
+    page.getByRole("heading", { name: "Your brief is ready." }),
+  ).toBeFocused();
+  const review = page.locator(".review-details");
+  for (const text of ["Taking or sending payments", "Ghana, Peru", "Payouts"])
+    await expect(review).toContainText(text);
+  await expect(review).not.toContainText(/company|email/i);
+  await expect(page.locator(".contact-main")).toContainText(
+    "Nothing has been sent.",
+  );
+  await expect(
+    page.getByRole("button", { name: "Send", exact: true }),
+  ).toHaveCount(0);
+  const opened = context.waitForEvent("page");
+  await page.getByRole("link", { name: /^Open the sheet/ }).click();
+  const sheet = (await opened).locator(".scope-sheet");
+  for (const text of ["What we need.", "Ghana", "Peru", "Payouts"])
+    await expect(sheet).toContainText(text);
+});
+
+test("The choices follow to other pages until they are cleared", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  await choose(page);
   await page.goto("/payments/payouts");
   const slip = page.getByRole("complementary", { name: "Your payment brief" });
   await expect(slip).toContainText("2 markets / 1 product");
@@ -205,6 +249,10 @@ test("Only the listed markets are published", async ({ page }) => {
     await page.goto(path);
     await expect(page).toHaveURL(/\/markets$/);
   }
+  // The study of the first Manta is a tool: once the site is open it is gone.
+  const robots = await (await page.request.get("/robots.txt")).text();
+  const study = await page.request.get("/preview/manta");
+  expect(study.status()).toBe(/^Disallow: \/$/m.test(robots) ? 200 : 404);
 });
 
 test("Unaccepted confirmation never reports success", async ({ page }) => {

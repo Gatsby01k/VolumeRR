@@ -26,14 +26,16 @@ export function Stage({ children }: { children: ReactNode }) {
   const front = useRef<HTMLCanvasElement>(null);
   const world = useRef<World | null>(null);
   const { reducedMotion, mantaVisible } = useBrief();
-  const { payment, state } = useVisit();
+  const { payment, state, phone } = useVisit();
   const { watching } = useCinema();
   const label = {
     amount: amountText(payment.amount).replace(/\.00$/, ""),
     currency: payment.currency,
   };
-  const latest = useRef({ label, state, reducedMotion, mantaVisible });
-  latest.current = { label, state, reducedMotion, mantaVisible };
+  const signal: Signal =
+    state === "approving" && phone === "approved" ? "approved" : signals[state];
+  const latest = useRef({ label, signal, reducedMotion, mantaVisible });
+  latest.current = { label, signal, reducedMotion, mantaVisible };
 
   useEffect(() => {
     let gone = false;
@@ -52,7 +54,7 @@ export function Stage({ children }: { children: ReactNode }) {
           still: now.reducedMotion,
           manta: now.mantaVisible,
           label: now.label,
-          signal: signals[now.state],
+          signal: now.signal,
         });
         if (gone) return made.dispose();
         world.current = made;
@@ -60,7 +62,7 @@ export function Stage({ children }: { children: ReactNode }) {
         made.still(then.reducedMotion);
         made.manta(then.mantaVisible);
         made.label(then.label);
-        made.signal(signals[then.state]);
+        made.signal(then.signal);
         element.dataset.world = "live";
       } catch {
         if (!gone) element.dataset.world = "flat";
@@ -94,8 +96,8 @@ export function Stage({ children }: { children: ReactNode }) {
     world.current?.label({ amount, currency });
   }, [amount, currency]);
   useEffect(() => {
-    world.current?.signal(signals[state]);
-  }, [state]);
+    world.current?.signal(signal);
+  }, [signal]);
   useEffect(() => {
     world.current?.still(reducedMotion);
   }, [reducedMotion]);

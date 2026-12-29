@@ -8,6 +8,7 @@ import type {
   WebsiteEnquiryPayload,
   FieldError,
 } from "@/contracts/content-model";
+import { briefSheetHref } from "@/lib/domain/brief-sheet";
 import { countries, products, industries, globalCopy } from "@/lib/registry";
 import { BriefCard } from "./parts/brief-card";
 import { BriefSummary } from "./brief-summary";
@@ -87,7 +88,12 @@ export function EnquiryWizard({
 }) {
   const { initialized, brief, update, clear, announce, signalCompanion } =
     useBrief();
-  const [step, setStep] = useState(initialPurpose === "support" ? 2 : 0);
+  // Until messages can be sent, nothing personal is asked: the steps end with
+  // a brief to keep. Nobody can have sent a message before, either.
+  const closed = !config.enabled;
+  const [step, setStep] = useState(
+    initialPurpose === "support" && !closed ? 2 : 0,
+  );
   const [business, setBusiness] = useState<Business>(blankBusiness);
   const [errors, setErrors] = useState<FieldError[]>([]);
   const [privacy, setPrivacy] = useState(false);
@@ -105,24 +111,27 @@ export function EnquiryWizard({
   const controller = useRef<AbortController | null>(null);
   const router = useRouter();
   const frozen = status === "submitting" || status === "uncertain";
-  const sequence =
+  const offered = purposes.filter((p) => !closed || p.id !== "support");
+  const sequence = (
     brief.purpose === "support"
       ? [2, 3]
       : brief.purpose === "partner" || brief.purpose === "technical"
         ? [0, 2, 3]
-        : [0, 1, 2, 3];
-  const steps =
-    brief.purpose === "partner"
-      ? ["Partnership", ...globalCopy.form.steps.slice(1)]
-      : globalCopy.form.steps;
+        : [0, 1, 2, 3]
+  ).filter((s) => !closed || s !== 2);
+  const steps = [
+    brief.purpose === "partner" ? "Partnership" : globalCopy.form.steps[0],
+    ...globalCopy.form.steps.slice(1, 3),
+    closed ? globalCopy.brief.title : globalCopy.form.steps[3],
+  ];
   useEffect(() => {
-    if (
-      initialized &&
-      initialPurpose &&
-      purposes.some((p) => p.id === initialPurpose)
-    )
+    if (!initialized) return;
+    if (closed && [initialPurpose, brief.purpose].includes("support"))
+      update({ purpose: "merchant" });
+    else if (purposes.some((p) => p.id === initialPurpose))
       update({ purpose: initialPurpose as BriefContext["purpose"] });
-  }, [initialPurpose, initialized, update]);
+    // Later the visitor chooses, not the address.
+  }, [initialPurpose, initialized, update, closed]);
   useEffect(() => {
     key.current = crypto.randomUUID();
     return () => controller.current?.abort();
@@ -157,7 +166,14 @@ export function EnquiryWizard({
         !brief.marketExploring &&
         !business.otherMarkets.trim()
       )
-        found.push(fail("marketIds", globalCopy.form.marketError));
+        found.push(
+          fail(
+            "marketIds",
+            closed
+              ? globalCopy.form.marketErrorClosed
+              : globalCopy.form.marketError,
+          ),
+        );
       if (
         business.otherMarkets.trim() &&
         (business.otherMarkets
@@ -207,7 +223,11 @@ export function EnquiryWizard({
       setErrors(found);
       // The summary takes the focus and says it; a toast would only repeat it.
       signalCompanion({ type: "validation_failed" });
-    } else changeStep(sequence[sequence.indexOf(step) + 1]);
+      return;
+    }
+    const following = sequence[sequence.indexOf(step) + 1];
+    changeStep(following);
+    if (closed && following === 3) signalCompanion({ type: "brief_updated" });
   };
   const errorFor = (name: string) =>
     errors.find((e) => e.field === name)?.message;
@@ -329,7 +349,12 @@ export function EnquiryWizard({
   };
 
   const position = sequence.indexOf(step);
-  const question = questions[step][brief.purpose] ?? questions[step].merchant;
+  const question =
+    closed && step === 3
+      ? globalCopy.form.closedReady
+      : (questions[step][brief.purpose] ?? questions[step].merchant);
+  // The sheet takes up catalogue choices only, never what somebody typed.
+  const onSheet = brief.marketIds.length + brief.flowIds.length > 0;
   const errorStep = (name: string) =>
     ["marketIds", "otherMarkets", "partnerType"].includes(name)
       ? 0
@@ -345,7 +370,7 @@ export function EnquiryWizard({
       <div className="contact-main">
         <header>
           <h1>{title}</h1>
-          <p className="lead">{lead}</p>
+          <p className="lead">{closed ? globalCopy.form.closedLead : lead}</p>
         </header>
         <ol
           className="form-progress"
@@ -407,7 +432,7 @@ export function EnquiryWizard({
               <fieldset className="purpose-select">
                 <legend>{globalCopy.form.purpose}</legend>
                 <div className="purpose-options">
-                  {purposes.map((p) => (
+                  {offered.map((p) => (
                     <button
                       type="button"
                       key={p.id}
@@ -494,18 +519,20 @@ export function EnquiryWizard({
                   />
                   Not sure yet
                 </label>
-                <label className="field-label" htmlFor="otherMarkets">
-                  Another country <span className="muted">(optional)</span>
-                  <input
-                    id="otherMarkets"
-                    value={business.otherMarkets}
-                    maxLength={244}
-                    onChange={(e) => field("otherMarkets", e.target.value)}
-                    placeholder="Up to three, with commas"
-                    {...invalidProps("otherMarkets")}
-                  />
-                  {inlineError("otherMarkets")}
-                </label>
+                {!closed && (
+                  <label className="field-label" htmlFor="otherMarkets">
+                    Another country <span className="muted">(optional)</span>
+                    <input
+                      id="otherMarkets"
+                      value={business.otherMarkets}
+                      maxLength={244}
+                      onChange={(e) => field("otherMarkets", e.target.value)}
+                      placeholder="Up to three, with commas"
+                      {...invalidProps("otherMarkets")}
+                    />
+                    {inlineError("otherMarkets")}
+                  </label>
+                )}
                 {brief.purpose === "technical" && (
                   <fieldset className="form-choice-group">
                     <legend>
@@ -543,7 +570,7 @@ export function EnquiryWizard({
                 >
                   <legend className="sr-only">Payments</legend>
                   {products.map((p) => (
-                    <label className="pick" key={p.id}>
+                    <label className="pick is-flow" key={p.id}>
                       <Still file={`${p.id}-s`} width="480" height="420" />
                       <input
                         type="checkbox"
@@ -753,6 +780,17 @@ export function EnquiryWizard({
                         ?.label,
                       step: brief.purpose === "support" ? 2 : 0,
                     },
+                    ...(closed && brief.purpose === "partner"
+                      ? [
+                          {
+                            label: "What you do",
+                            value: partnerTypes.find(
+                              (p) => p.id === business.partnerType,
+                            )?.label,
+                            step: 0,
+                          },
+                        ]
+                      : []),
                     {
                       label: "Country",
                       value:
@@ -775,13 +813,21 @@ export function EnquiryWizard({
                           .join(", ") || "Not sure yet",
                       step: brief.purpose === "merchant" ? 1 : 0,
                     },
-                    { label: "Company", value: business.company, step: 2 },
-                    { label: "Email", value: business.email, step: 2 },
-                    {
-                      label: "Anything else",
-                      value: business.requirements || "Nothing",
-                      step: 2,
-                    },
+                    ...(closed
+                      ? []
+                      : [
+                          {
+                            label: "Company",
+                            value: business.company,
+                            step: 2,
+                          },
+                          { label: "Email", value: business.email, step: 2 },
+                          {
+                            label: "Anything else",
+                            value: business.requirements || "Nothing",
+                            step: 2,
+                          },
+                        ]),
                   ].map((row) => (
                     <div key={row.label}>
                       <dt>{row.label}</dt>
@@ -799,40 +845,39 @@ export function EnquiryWizard({
                     </div>
                   ))}
                 </dl>
-                <label className="checkline">
-                  <input
-                    id="privacyAcknowledged"
-                    type="checkbox"
-                    checked={privacy}
-                    onChange={(e) => setPrivacy(e.target.checked)}
-                    {...invalidProps("privacyAcknowledged")}
-                  />
-                  <span>
-                    I have read the{" "}
-                    <Link href="/legal/privacy" target="_blank">
-                      Privacy Notice
-                    </Link>
-                    .
-                  </span>
-                </label>
-                {inlineError("privacyAcknowledged")}
-                <label className="checkline">
-                  <input
-                    type="checkbox"
-                    checked={marketing}
-                    onChange={(e) => setMarketing(e.target.checked)}
-                  />
-                  {globalCopy.form.marketing}
-                </label>
-                {!config.enabled && (
+                {closed ? (
                   <div className="inline-notice">
-                    <strong>The form is not open to the public yet.</strong>
-                    <p>
-                      You can fill it in and look at the result, but it cannot
-                      be sent. We open it when the legal texts of this site are
-                      approved and somebody is there to answer.
-                    </p>
+                    <strong>{globalCopy.form.closedTitle}</strong>
+                    <p>{globalCopy.form.closedBody}</p>
                   </div>
+                ) : (
+                  <>
+                    <label className="checkline">
+                      <input
+                        id="privacyAcknowledged"
+                        type="checkbox"
+                        checked={privacy}
+                        onChange={(e) => setPrivacy(e.target.checked)}
+                        {...invalidProps("privacyAcknowledged")}
+                      />
+                      <span>
+                        I have read the{" "}
+                        <Link href="/legal/privacy" target="_blank">
+                          Privacy Notice
+                        </Link>
+                        .
+                      </span>
+                    </label>
+                    {inlineError("privacyAcknowledged")}
+                    <label className="checkline">
+                      <input
+                        type="checkbox"
+                        checked={marketing}
+                        onChange={(e) => setMarketing(e.target.checked)}
+                      />
+                      {globalCopy.form.marketing}
+                    </label>
+                  </>
                 )}
               </>
             )}
@@ -891,28 +936,47 @@ export function EnquiryWizard({
                 {globalCopy.actions.back}
               </button>
             ) : (
-              <Link className="link-line" href="/contact/basic">
-                All questions on one page
-              </Link>
+              !closed && (
+                <Link className="link-line" href="/contact/basic">
+                  All questions on one page
+                </Link>
+              )
             )}
-            {status !== "uncertain" && status !== "conflict" && (
-              <button
-                className="button"
-                type="submit"
-                disabled={
-                  frozen ||
-                  (step === 3 &&
-                    (!config.enabled ||
-                      (status === "limited" && now < retryAt)))
-                }
-              >
-                {status === "submitting"
-                  ? globalCopy.actions.sending
-                  : step === 3
-                    ? globalCopy.actions.send
-                    : globalCopy.actions.next}
-              </button>
-            )}
+            {closed && step === 3 ? (
+              onSheet ? (
+                <Link
+                  className="button"
+                  href={briefSheetHref(brief)}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open the sheet
+                  <span className="sr-only"> to print, in a new tab</span>
+                </Link>
+              ) : (
+                <Link className="button" href="/markets">
+                  Look at the markets
+                </Link>
+              )
+            ) : null}
+            {!(closed && step === 3) &&
+              status !== "uncertain" &&
+              status !== "conflict" && (
+                <button
+                  className="button"
+                  type="submit"
+                  disabled={
+                    frozen ||
+                    (step === 3 && status === "limited" && now < retryAt)
+                  }
+                >
+                  {status === "submitting"
+                    ? globalCopy.actions.sending
+                    : step === 3
+                      ? globalCopy.actions.send
+                      : globalCopy.actions.next}
+                </button>
+              )}
           </div>
           <noscript>
             <p>
@@ -933,8 +997,9 @@ export function EnquiryWizard({
             }}
           />
           <p className="small muted">
-            What you type about yourself stays in this form. It is not saved in
-            your browser.
+            {closed
+              ? globalCopy.form.closedKept
+              : "What you type about yourself stays in this form. It is not saved in your browser."}
           </p>
         </div>
       </aside>

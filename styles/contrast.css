@@ -90,6 +90,20 @@
   ) {
     border: 1px solid;
   }
+  /* These drawings keep their own colours; their words follow the theme. */
+  .gates,
+  .wire,
+  .brief-track,
+  .printer::before,
+  .printer::after {
+    forced-color-adjust: none;
+  }
+  .gates > i > span {
+    forced-color-adjust: auto;
+  }
+  .wire {
+    --line: CanvasText;
+  }
   /* How far the film is, is told by colour alone. */
   .cinema-keys input {
     forced-color-adjust: none;
@@ -102,6 +116,10 @@
   .lane-load,
   .lane-hood {
     border: 1px solid;
+    background: Canvas;
+  }
+  /* Wires end behind the stations. */
+  .station:is(*, .is-us) {
     background: Canvas;
   }
 }

@@ -6,10 +6,13 @@
 html {
   background: var(--graphite);
   color-scheme: dark;
-  scroll-behavior: smooth;
   scroll-padding-top: 96px;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
+}
+/* Set for a moment by a press on a link to a place on the same page. */
+html[data-glide] {
+  scroll-behavior: smooth;
 }
 body {
   margin: 0;
@@ -250,8 +253,11 @@ summary::-webkit-details-marker {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    /* Steps that do not move need not wait for each other either. */
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }
@@ -260,6 +266,8 @@ html[data-motion="reduced"] {
 }
 html[data-motion="reduced"] :is(*, *::before, *::after) {
   animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
 }

@@ -34,6 +34,13 @@ export function Hero() {
             <FilmLink className="hero-film">watch the film</FilmLink>.
           </p>
           <ContextLink cta={{ label: "Discuss your flow", href: "/contact" }} />
+          {/* Where she looks after a payment that has just left. */}
+          <i
+            className="hero-exit"
+            data-perch="0.35"
+            data-when="paid"
+            aria-hidden="true"
+          />
         </div>
         <i className="hero-perch" data-perch="0" aria-hidden="true" />
         <div

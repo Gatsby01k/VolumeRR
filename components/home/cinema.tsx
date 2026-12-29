@@ -26,7 +26,8 @@ type Show = "loading" | "playing" | "paused" | "ended" | "failed";
 type House = {
   /** The film is on and covers the page. */
   watching: boolean;
-  open: (from: HTMLElement) => boolean;
+  /** `from` was pressed, or the picture around it at the point `at`. */
+  open: (from: HTMLElement, at?: { x: number; y: number }) => boolean;
 };
 const HouseContext = createContext<House | null>(null);
 export function useCinema() {
@@ -113,14 +114,14 @@ export function Cinema({ children }: { children: ReactNode }) {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const open = useCallback(
-    (from: HTMLElement) => {
+    (from: HTMLElement, at?: { x: number; y: number }) => {
       const sheet = dialog.current,
         film = video.current;
       if (!sheet?.showModal || !film) return false;
       // It opens out of the thing that was pressed.
-      const { top, left, right, bottom } = (
-        from.closest(".film-screen") ?? from
-      ).getBoundingClientRect();
+      const { top, left, right, bottom } = at
+        ? new DOMRect(at.x, at.y)
+        : from.getBoundingClientRect();
       const { innerWidth: w, innerHeight: h } = window;
       sheet.style.setProperty(
         "--from",
@@ -132,6 +133,9 @@ export function Cinema({ children }: { children: ReactNode }) {
       setShow("loading");
       setSecond(0);
       setWatching(true);
+      // The place to come back to. Safari, or a press on the picture, would
+      // leave the keyboard nowhere.
+      from.focus({ preventScroll: true });
       sheet.showModal();
       first.current?.focus({ preventScroll: true });
       const source = files.current.shift()!;

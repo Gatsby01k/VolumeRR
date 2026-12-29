@@ -36,7 +36,12 @@ export function Inside() {
     ? lines[lines.length - 1].line!.position
     : payment.opening;
   return (
-    <section className="inside dark" id="inside" data-rail="inside">
+    <section
+      className="inside dark"
+      id="inside"
+      data-rail="inside"
+      tabIndex={-1}
+    >
       <div className="wrap inside-grid">
         <div className="inside-lead">
           <h2>
@@ -122,6 +127,13 @@ export function Inside() {
                       ? amountText(step.line!.amount, true)
                       : "0.00"}
                   </dd>
+                </div>
+              ))}
+              {/* The form has room for two entries, so nothing moves later. */}
+              {Array.from({ length: Math.max(0, 2 - lines.length) }, (_, i) => (
+                <div key={`blank-${i}`} className="is-blank" aria-hidden="true">
+                  <dt />
+                  <dd />
                 </div>
               ))}
               <div className="record-total">

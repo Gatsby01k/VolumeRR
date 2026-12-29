@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { moneyText, type PayState } from "@/lib/simulation";
 import { ContextLink } from "../providers";
 import { useVisit } from "./visit";
@@ -18,9 +19,31 @@ const endings: Record<PayState, { title: string; result: string }> = {
   },
 };
 
+/** Prints the slip when it comes into view, and again after a new answer. */
+function usePrinter(state: PayState) {
+  const printer = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  const [printed, setPrinted] = useState<PayState | null>(null);
+  useEffect(() => {
+    setReady(true);
+    const watcher = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setPrinted(state),
+      { threshold: 0.4 },
+    );
+    watcher.observe(printer.current!);
+    return () => watcher.disconnect();
+  }, [state]);
+  return {
+    ref: printer,
+    // Without scripting the slip is simply there.
+    "data-print": ready ? (printed === state ? "run" : "wait") : undefined,
+  };
+}
+
 /** The end of the rail: what became of the payment, and the next step. */
 export function Arrival() {
   const { payment, state, steps } = useVisit();
+  const printer = usePrinter(state);
   const { title, result } = endings[state];
   const waiting = state === "asked" || state === "ready";
   const records = steps.filter((step) => step.event).length;
@@ -46,30 +69,34 @@ export function Arrival() {
           </div>
         </div>
         <i className="arrival-perch" data-perch="0.5" aria-hidden="true" />
-        <dl className="receipt" data-rail="receipt" data-state={state}>
-          <div className="receipt-sum">
-            <dt>Simulation</dt>
-            <dd className="num">
-              {moneyText(payment.currency, payment.amount)}
-            </dd>
+        <div className="printer" data-rail="receipt" {...printer}>
+          <div className="printer-mouth">
+            <dl className="receipt" key={state}>
+              <div className="receipt-sum">
+                <dt>Simulation</dt>
+                <dd className="num">
+                  {moneyText(payment.currency, payment.amount)}
+                </dd>
+              </div>
+              <div>
+                <dt>Reference</dt>
+                <dd>{payment.reference}</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>{result}</dd>
+              </div>
+              <div>
+                <dt>Times sent</dt>
+                <dd className="num">1</dd>
+              </div>
+              <div>
+                <dt>Records kept</dt>
+                <dd className="num">{records}</dd>
+              </div>
+            </dl>
           </div>
-          <div>
-            <dt>Reference</dt>
-            <dd>{payment.reference}</dd>
-          </div>
-          <div>
-            <dt>Result</dt>
-            <dd>{result}</dd>
-          </div>
-          <div>
-            <dt>Times sent</dt>
-            <dd className="num">1</dd>
-          </div>
-          <div>
-            <dt>Records kept</dt>
-            <dd className="num">{records}</dd>
-          </div>
-        </dl>
+        </div>
       </div>
     </section>
   );

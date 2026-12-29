@@ -21,6 +21,8 @@ export type Stop = {
   front?: boolean;
   /** Where the payment waits until the reader scrolls past it. */
   park?: boolean;
+  /** Where it waits in sight while the phone above is being read. */
+  hold?: boolean;
 };
 
 export type Box = {
@@ -57,6 +59,7 @@ export function knotsFrom(
       front: last.front,
       tone: box.tone,
       park: stop.park,
+      hold: stop.hold,
     });
   }
   return knots;

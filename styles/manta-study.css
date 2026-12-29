@@ -1,0 +1,110 @@
+/* The motion study at /preview/manta: the first body, a texture on a weighted
+   mesh, and its controls. Loaded by that page alone. */
+.manta-v3 {
+  --manta-static-bank: 45deg;
+  aspect-ratio: 1;
+  height: auto;
+  isolation: isolate;
+  pointer-events: none;
+}
+.manta-v3 .manta-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 10px #0003);
+}
+.manta-v3 .manta-static-poster,
+.manta-v3 .manta-surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.manta-v3 .manta-static-poster {
+  object-fit: contain;
+  transform: rotate(var(--manta-static-bank));
+}
+.manta-v3 .manta-surface {
+  opacity: 0;
+}
+.manta-v3[data-manta-source="mesh"] .manta-static-poster {
+  visibility: hidden;
+}
+.manta-v3[data-manta-source="mesh"] .manta-surface {
+  opacity: 1;
+}
+
+.motion-study .signature-edge {
+  transform: none;
+}
+.motion-study .signature-lip {
+  opacity: 0;
+}
+.motion-study {
+  padding-block: calc(var(--header) + 32px) 64px;
+}
+.motion-study .eyebrow {
+  display: block;
+}
+.motion-study h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 10px 0 16px;
+}
+.motion-study-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.motion-study-controls label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.motion-study-controls button {
+  background: transparent;
+  color: var(--paper);
+  padding: 12px 18px;
+  border: 1px solid var(--line-dark);
+  border-radius: 4px;
+}
+.motion-study-controls button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--ink);
+}
+.motion-study-stage {
+  position: relative;
+  width: min(100%, 960px);
+  height: clamp(300px, calc(100svh - 320px), 480px);
+  background: #0d1111;
+  border: 1px solid #ffffff21;
+  overflow: hidden;
+}
+.motion-study-stage .signature {
+  position: absolute;
+  left: 48%;
+  top: 0;
+  width: 60%;
+  height: 100%;
+}
+.motion-study-canvas {
+  position: absolute;
+  left: calc(48% - 205px);
+  top: 230px;
+  width: 280px;
+  height: 280px;
+}
+.motion-study-progress {
+  width: min(100%, 960px);
+  accent-color: var(--lime);
+  margin-top: 22px;
+}
+@media (max-width: 599px) {
+  .motion-study-canvas {
+    width: 220px;
+    height: 220px;
+    left: calc(48% - 160px);
+    top: 130px;
+  }
+}

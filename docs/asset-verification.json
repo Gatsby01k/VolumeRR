@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-29T00:23:38.554Z",
-  "origin": "http://127.0.0.1:3019",
+  "checkedAt": "2026-12-29T10:59:14.304Z",
+  "origin": "http://127.0.0.1:3042",
   "methodology": "Production HTML script and CSS resources fetched locally and gzip-compressed. Modern JS excludes the nomodule legacy polyfill. This is an asset-weight audit, not a field Core Web Vitals measurement.",
-  "allJsGzipBytes": 211434,
-  "modernJsGzipBytes": 171807,
-  "cssGzipBytes": 29552,
+  "allJsGzipBytes": 211457,
+  "modernJsGzipBytes": 171830,
+  "cssGzipBytes": 31762,
   "heroPosterBytes": 28302,
   "budgets": {
     "initialJsGzipBytes": 133120,
@@ -12,16 +12,16 @@
   },
   "assets": [
     {
-      "path": "/_next/static/chunks/1on1-qoisy2c2.css",
+      "path": "/_next/static/chunks/3_mbek6wuu8ux.css",
       "legacyOnly": false,
-      "bytes": 123244,
-      "gzip": 28179
+      "bytes": 121150,
+      "gzip": 27843
     },
     {
-      "path": "/_next/static/chunks/1y2k-l3momv93.css",
+      "path": "/_next/static/chunks/2bxj7kvroagag.css",
       "legacyOnly": false,
-      "bytes": 3665,
-      "gzip": 1373
+      "bytes": 12423,
+      "gzip": 3919
     },
     {
       "path": "/_next/static/chunks/3v_59l1qr_8dp.js",
@@ -48,28 +48,28 @@
       "gzip": 3905
     },
     {
-      "path": "/_next/static/chunks/0d3oodk3u0uo-.js",
+      "path": "/_next/static/chunks/1mt32q3jl_ac_.js",
       "legacyOnly": false,
-      "bytes": 9470,
-      "gzip": 3497
+      "bytes": 8639,
+      "gzip": 3045
     },
     {
-      "path": "/_next/static/chunks/2jy8-ls-7i_ci.js",
+      "path": "/_next/static/chunks/1qnra6x0_5jli.js",
       "legacyOnly": false,
-      "bytes": 40058,
-      "gzip": 13266
+      "bytes": 38595,
+      "gzip": 12804
     },
     {
-      "path": "/_next/static/chunks/1spjmf_1rfx2p.js",
+      "path": "/_next/static/chunks/0m5gi20d-hy7i.js",
       "legacyOnly": false,
-      "bytes": 1159,
-      "gzip": 690
+      "bytes": 1138,
+      "gzip": 682
     },
     {
-      "path": "/_next/static/chunks/3w2k8yz6no-ob.js",
+      "path": "/_next/static/chunks/3kn7zhh1n6amd.js",
       "legacyOnly": false,
-      "bytes": 61579,
-      "gzip": 18955
+      "bytes": 64740,
+      "gzip": 19900
     },
     {
       "path": "/_next/static/chunks/3qfy96eoyh-ek.js",

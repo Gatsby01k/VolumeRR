@@ -22,8 +22,8 @@ export function WideWordmark() {
     >
       <img
         src="/brand/wordmark-wide.webp"
-        width="1720"
-        height="275"
+        width="2400"
+        height="384"
         alt=""
         loading="lazy"
         decoding="async"

@@ -4,6 +4,7 @@ import { PrintBrief } from "@/components/print-brief";
 import { ContextLink } from "@/components/providers";
 import { countries, products, industries } from "@/lib/registry";
 import { readSheetScope } from "@/lib/domain/brief-sheet";
+import { enquiryConfig } from "@/lib/server/config";
 
 export const metadata: Metadata = {
   title: { absolute: "Your brief as a sheet | VolumeRail" },
@@ -25,9 +26,9 @@ export default async function BriefSheet({
       <div className="scope-sheet paper">
         <div className="sheet-mast">
           <img
-            src="/brand/wordmark-paper.webp"
+            src="/brand/wordmark-paper.svg"
             width="190"
-            height="31"
+            height="30"
             alt="VolumeRail"
           />
           <span>For discussion</span>
@@ -93,7 +94,7 @@ export default async function BriefSheet({
               cta={{
                 ...scope,
                 href: "/contact",
-                label: "Send it to us",
+                label: enquiryConfig().enabled ? "Send it to us" : "Change it",
                 ...(industry?.id === "igaming" && {
                   purpose: "merchant" as const,
                 }),
