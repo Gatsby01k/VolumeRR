@@ -1,3 +1,4 @@
+import { channels, linkTo } from "@/lib/channels";
 import { pageForPath, pages } from "@/lib/content";
 import { localeOf, words } from "@/lib/language";
 import { siteUrl } from "@/lib/site-url";
@@ -13,7 +14,13 @@ const organisation = {
   name: "VolumeRail",
   url: siteUrl,
   logo: `${siteUrl}/apple-icon.png`,
-  sameAs: ["https://www.youtube.com/@VolumeRail"],
+  sameAs: [
+    "https://www.youtube.com/@VolumeRail",
+    // A channel is the company's own; a person who answers for it is not.
+    ...channels
+      .filter(({ direct }) => direct)
+      .map((channel) => linkTo(channel).replace("?direct", "")),
+  ],
 };
 const maker = { "@id": organisation["@id"] };
 const address = (path: string) => siteUrl + (path === "/" ? "" : path);

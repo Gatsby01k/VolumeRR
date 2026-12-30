@@ -1,7 +1,11 @@
 // "Can we work together?" as three questions. The answers repeat the rules of
 // the service: a local licence where the law asks for one, no offshore licence
 // in its place, and no promise while a route is still being prepared.
-import type { MarketStage } from "@/contracts/content-model";
+import type {
+  CountryId,
+  CtaContext,
+  MarketStage,
+} from "@/contracts/content-model";
 
 export type Trade = "betting" | "digital" | "other";
 export type Licence = "local" | "applied" | "offshore" | "none";
@@ -123,4 +127,20 @@ export function assess(
     title: "Perhaps. Let’s look at it together.",
     text: `${name} is our first corridor, and we are preparing it for licensed betting first. Your business needs its own check with us and with the processor.`,
   };
+}
+
+/** What the first line to us is about once the questions are answered. */
+export function topicOf(
+  trade: Trade,
+  country: CountryId | undefined,
+  licence: Licence,
+): Pick<CtaContext, "about" | "in"> {
+  if (!country) return { about: "elsewhere" };
+  const about =
+    trade === "betting" && licence === "applied"
+      ? "betting-applied"
+      : trade === "other"
+        ? "payments"
+        : trade;
+  return { about, in: country };
 }

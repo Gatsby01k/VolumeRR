@@ -101,17 +101,6 @@
   --gloss: #46565b;
   --rim: #0c1112;
 }
-.paper .button.is-added,
-.dark .button.is-added,
-.button.is-added {
-  --puck: linear-gradient(168deg, #ecff94, var(--lime) 46%, #9fc700);
-}
-.dark .button.is-added {
-  --face: #1a2224;
-  --text: var(--paper);
-  --shade: #000;
-  --gloss: #46565b;
-}
 
 /* Links are rails: a hairline, and value running along it. */
 .link-line {
@@ -174,10 +163,7 @@
 }
 
 /* Choices */
-.chip,
-.filter-toggles button,
-.purpose-options button,
-.journey-choices button {
+.chip {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -195,21 +181,10 @@
     color 0.18s,
     box-shadow 0.18s;
 }
-:is(
-  .chip,
-  .filter-toggles button,
-  .purpose-options button,
-  .journey-choices button
-):hover {
+.chip:hover {
   background: color-mix(in srgb, var(--fg) 17%, transparent);
 }
-:is(
-  .chip.selected,
-  .chip[aria-pressed="true"],
-  .filter-toggles button[aria-pressed="true"],
-  .purpose-options button[aria-pressed="true"],
-  .journey-choices button[aria-pressed="true"]
-) {
+.chip:is(.selected, [aria-pressed="true"]) {
   background: var(--lime);
   color: var(--ink);
   box-shadow:
@@ -220,10 +195,7 @@
 .chip .vr-icon {
   opacity: 0.75;
 }
-.choice-chips,
-.filter-toggles,
-.purpose-options,
-.journey-choices {
+.choice-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -336,30 +308,6 @@ input:is([type="checkbox"], [type="radio"]):checked::before {
 input:is([type="checkbox"], [type="radio"]):disabled {
   opacity: 0.65;
 }
-.field-label,
-.catalogue-filters label {
-  display: block;
-  margin-top: 26px;
-  font-weight: 650;
-}
-:is(.field-label, .catalogue-filters label)
-  > :is(input, select, textarea, .search-field) {
-  margin-top: 10px;
-  font-weight: 450;
-}
-.field-label .muted {
-  font-weight: 450;
-}
-.field-label > .small {
-  display: block;
-  margin-top: 8px;
-}
-.field-error {
-  display: block;
-  margin-top: 8px;
-  font-weight: 650;
-  font-size: var(--text-small);
-}
 .checkline {
   display: flex;
   align-items: flex-start;
@@ -367,63 +315,6 @@ input:is([type="checkbox"], [type="radio"]):disabled {
   min-height: 44px;
   padding-block: 10px;
   cursor: pointer;
-}
-.form-choice-group {
-  margin-top: 26px;
-}
-.form-choice-group legend {
-  font-weight: 650;
-  margin-bottom: 6px;
-}
-.search-field {
-  position: relative;
-}
-.search-field > .vr-icon {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  translate: 0 -50%;
-  pointer-events: none;
-}
-.search-field input {
-  padding-left: 52px;
-  padding-right: 52px;
-}
-.search-field button {
-  position: absolute;
-  right: 4px;
-  top: 50%;
-  translate: 0 -50%;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-}
-.inline-notice,
-.article-notice {
-  margin-block: 22px;
-  padding: 16px 20px;
-  border-radius: var(--round-s);
-  background: color-mix(in srgb, var(--fg) 8%, transparent);
-}
-.error-summary {
-  margin-block: 26px;
-  padding: 20px 24px;
-  border-radius: var(--round-s);
-  background: var(--field);
-  box-shadow: 0 0 0 2px var(--red);
-}
-.error-summary :is(h2, h3) {
-  font-size: 1.15em;
-}
-.error-summary ul {
-  margin-top: 10px;
-}
-.error-summary li {
-  padding-block: 4px;
-}
-.error-summary .button {
-  margin-top: 18px;
 }
 
 /* Disclosure rows, link rows, definition rows share one rhythm. */

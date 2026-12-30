@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 process.env.NEXT_PUBLIC_RELEASE_MODE = "published";
 const load = async () => ({
   ...(await import("../lib/content")),
+  ...(await import("../lib/channels")),
   ...(await import("../lib/page-metadata")),
   ...(await import("../lib/structured-data")),
   ...(await import("../lib/language")),
@@ -18,19 +19,23 @@ const load = async () => ({
 });
 
 test("After the opening only the pages meant for search are listed", async () => {
-  const { sitemap, siteUrl, routes, pages, metadataFor } = await load();
+  const { sitemap, siteUrl, routes, pages, channels, metadataFor } =
+    await load();
   const listed = sitemap().map((entry) => entry.url.slice(siteUrl.length));
   const meant = routes.filter(
     (route) =>
       route.readiness !== "reserved" &&
       route.indexing === "index" &&
-      !route.ownerGates.length,
+      !route.ownerGates.length &&
+      // The contact page, once it has an address of ours on it.
+      (channels.length || !route.requiredConnections.length),
   );
   assert.deepEqual(
     listed,
     meant.map((route) => (route.path === "/" ? "" : route.path)),
   );
-  assert.equal(listed.length, 29);
+  assert.equal(listed.length, channels.length ? 30 : 29);
+  assert.equal(listed.includes("/contact"), channels.length > 0);
   for (const route of routes.filter((r) => r.readiness !== "reserved"))
     assert.deepEqual(
       metadataFor(route.path).robots,
@@ -50,7 +55,7 @@ test("A page that asks to stay out of search may be opened to read that", async 
   const { rules, sitemap } = robots();
   const all = [rules].flat().find((rule) => rule.userAgent === "*")!;
   assert.equal(all.allow, "/");
-  assert.equal(all.disallow, "/api/");
+  assert.equal(all.disallow, undefined);
   assert.equal(sitemap, `${siteUrl}/sitemap.xml`);
 });
 

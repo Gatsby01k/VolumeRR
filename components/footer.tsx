@@ -2,7 +2,7 @@ import Link from "next/link";
 import { countries, routes } from "@/lib/content";
 import navigation from "@/content/navigation.json";
 import { LocalTime } from "./local-time";
-import { PreferencesButtons } from "./providers";
+import { PreferencesButtons } from "./preferences";
 import { WideWordmark } from "./wide-wordmark";
 
 /** Accra, Lima, Dar es Salaam: the last part of the time zone's name. */

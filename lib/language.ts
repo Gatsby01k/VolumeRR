@@ -3,8 +3,8 @@ import { pageForPath, routes } from "./content";
 /**
  * The site is in English. A guide for one market may be in the language people
  * there read: its record in content/route-manifest.json then has another
- * `locale`, and these are the few fixed words around its text. The menu, the
- * footer and the form stay in English, and say so with `lang="en"`.
+ * `locale`, and these are the few fixed words around its text. The menu and the
+ * footer stay in English, and say so with `lang="en"`.
  */
 export const words = {
   en: {

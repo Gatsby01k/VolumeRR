@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { ProductRecord } from "@/contracts/content-model";
 import { countries, type PageCopy } from "@/lib/content";
 import { LanesDemo } from "../home/silence";
 import { FlowCards } from "../home/flows";
@@ -20,8 +19,6 @@ import {
   type Step,
 } from "../scene";
 
-const discuss = { label: "Discuss your flow", href: "/contact" };
-
 export function PaymentsPage({ page }: { page: PageCopy }) {
   return (
     <>
@@ -30,7 +27,7 @@ export function PaymentsPage({ page }: { page: PageCopy }) {
         still="payins"
         title={page.h1}
         lead={page.summary}
-        cta={discuss}
+        cta={page.primaryCta}
       />
       <Band surface="paper" className="flows is-inner">
         <FlowCards code={false} />
@@ -190,13 +187,7 @@ const payInOutcomes: Outcome[] = [
   },
 ];
 
-export function PayInsPage({
-  page,
-  product,
-}: {
-  page: PageCopy;
-  product: ProductRecord;
-}) {
+export function PayInsPage({ page }: { page: PageCopy }) {
   return (
     <>
       <Scene
@@ -205,7 +196,7 @@ export function PayInsPage({
         crumbs={[{ label: "Payments", href: "/payments" }]}
         title={page.h1}
         lead={page.summary}
-        cta={{ ...discuss, flowIds: [product.id] }}
+        cta={page.primaryCta}
       />
       <Band surface="paper">
         <BandHead title="From your request to a paid order.">
@@ -258,7 +249,7 @@ export function PayInsPage({
       <Ending
         title="Where are your customers?"
         text="Tell us the country and what they pay for."
-        cta={{ ...discuss, flowIds: [product.id] }}
+        cta={page.primaryCta}
         more={{ label: "See payouts", href: "/payments/payouts" }}
       />
     </>
@@ -323,13 +314,7 @@ const payoutOutcomes: Outcome[] = [
   },
 ];
 
-export function PayoutsPage({
-  page,
-  product,
-}: {
-  page: PageCopy;
-  product: ProductRecord;
-}) {
+export function PayoutsPage({ page }: { page: PageCopy }) {
   return (
     <>
       <Scene
@@ -338,7 +323,7 @@ export function PayoutsPage({
         crumbs={[{ label: "Payments", href: "/payments" }]}
         title={page.h1}
         lead={page.summary}
-        cta={{ ...discuss, flowIds: [product.id] }}
+        cta={page.primaryCta}
       />
       <Band surface="paper">
         <BandHead title="Five stations before it counts as paid.">
@@ -383,20 +368,14 @@ export function PayoutsPage({
       <Ending
         title="Who do you pay, and how often?"
         text="Winnings, refunds, sellers, staff: each has its own rules."
-        cta={{ ...discuss, flowIds: [product.id] }}
+        cta={page.primaryCta}
         more={{ label: "See settlement", href: "/payments/settlement" }}
       />
     </>
   );
 }
 
-export function SettlementPage({
-  page,
-  product,
-}: {
-  page: PageCopy;
-  product: ProductRecord;
-}) {
+export function SettlementPage({ page }: { page: PageCopy }) {
   return (
     <>
       <Scene
@@ -405,7 +384,7 @@ export function SettlementPage({
         crumbs={[{ label: "Payments", href: "/payments" }]}
         title={page.h1}
         lead={page.summary}
-        cta={{ ...discuss, flowIds: [product.id] }}
+        cta={page.primaryCta}
       />
       <Band surface="paper">
         <BandHead title="Read one line by line.">
@@ -464,7 +443,7 @@ export function SettlementPage({
       <Ending
         title="Bring last month’s statement."
         text="Without names and numbers. It is the fastest way to see where your records disagree."
-        cta={{ ...discuss, flowIds: [product.id] }}
+        cta={page.primaryCta}
         more={{
           label: "Match your records, step by step",
           href: "/resources/mobile-money-reconciliation",

@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import navigation from "@/content/navigation.json";
 import { Chevron, Close, MenuMark } from "./icons";
 
+const { href: talk, label: hello } = navigation.primaryCta;
+
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState<string | null>(null);
@@ -138,9 +140,12 @@ export function Header() {
             </div>
           ))}
         </nav>
-        <Link className="header-cta button" href="/contact">
-          Discuss your flow
-        </Link>
+        {/* On the page it leads to, it would lead nowhere. */}
+        {path !== talk && (
+          <Link className="header-cta button" href={talk}>
+            {hello}
+          </Link>
+        )}
         <button
           className="mobile-menu icon-button"
           ref={menuButton}
@@ -196,9 +201,11 @@ export function Header() {
               </div>
             ))}
           </nav>
-          <Link className="button" href="/contact" onClick={closeDrawer}>
-            Discuss your flow
-          </Link>
+          {path !== talk && (
+            <Link className="button" href={talk} onClick={closeDrawer}>
+              {hello}
+            </Link>
+          )}
         </dialog>
       </div>
       <noscript>
@@ -206,7 +213,7 @@ export function Header() {
           <a href="/payments">Payments</a>
           <a href="/markets">Markets</a>
           <a href="/developers">Developers</a>
-          <a href="/contact/basic">Contact</a>
+          <a href={talk}>Contact</a>
         </nav>
       </noscript>
     </header>

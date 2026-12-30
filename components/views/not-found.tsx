@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { pages } from "@/lib/content";
-import { Manta } from "../providers";
+import { Manta } from "../live-manta";
 import { WideStill } from "../scene";
 
 const ways = [
@@ -25,7 +25,7 @@ export function NotFoundPage() {
           ))}
         </nav>
       </div>
-      <Manta className="lost-manta" slot="lost" showcase />
+      <Manta className="lost-manta" slot="lost" />
       <WideStill name="end" />
     </section>
   );

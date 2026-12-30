@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { countries, pages, products, type PageCopy } from "@/lib/content";
+import { countries, pages, type PageCopy } from "@/lib/content";
 import { HomePage } from "./home";
 import { ArticlePage, LegalPage } from "./views/article";
 import { CountryPage } from "./views/country";
@@ -26,18 +26,13 @@ import {
 export { NotFoundPage };
 
 type View = (props: { page: PageCopy }) => ReactNode;
-const product = (id: string) => products.find((item) => item.id === id)!;
 
 const views: Record<string, View> = {
   home: HomePage,
   payments: PaymentsPage,
-  pay_ins: ({ page }) => <PayInsPage page={page} product={product("pay_in")} />,
-  payouts: ({ page }) => (
-    <PayoutsPage page={page} product={product("payout")} />
-  ),
-  settlement: ({ page }) => (
-    <SettlementPage page={page} product={product("settlement")} />
-  ),
+  pay_ins: PayInsPage,
+  payouts: PayoutsPage,
+  settlement: SettlementPage,
   when_wrong: WrongPage,
   methods: MethodsPage,
   markets: MarketsPage,

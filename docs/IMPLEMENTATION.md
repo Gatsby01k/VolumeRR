@@ -1,6 +1,6 @@
 # VolumeRail implementation record
 
-> Record of the version of 6 November 2026. The composition, the motion and the measurements have changed since; see `DESIGN.md`. The list of inputs required for release still applies.
+> Record of the version of 6 November 2026. The composition, the motion and the measurements have changed since; see `DESIGN.md`. The enquiry form, its database and its delivery, which this record describes, were taken out on 29 December 2026: the contact page now opens the visitor's own app with a ready message. They are in the git history at `01cc8dc`. The list of inputs required for release still applies and was brought up to date for that.
 
 Implemented from the Website Blueprint v1 and Brand Assets v1 on 6 November 2026. The subsequent Manta choreography correction is documented in `MANTA-MOTION.md`.
 
@@ -31,11 +31,11 @@ The final local production asset audit measured approximately 171.4 KiB gzip of 
 ## External inputs still required for public release
 
 1. The actual responsible legal entity, address, operating role, approved legal copy and privacy / retention terms.
-2. An enquiry owner, real HTTPS receiving destination and delivery secret, persistent database disk, backups and supervised outbox execution.
+2. At least one address where visitors may write to us, in `content/channels.json`, and a person who answers there.
 3. Verified availability and evidence records before publishing any availability or financial claims.
 4. Approved production API / sandbox / support destinations for any corresponding public links.
 5. A production Manta GLB / rig if true real-time 3D is required. Neither supplied archive contains one. The follow-up implementation adds a generated 2D pose atlas with a complete finite scene controller; the original poster remains its reduced-motion / asset-failure fallback.
 
-Public enquiry acceptance is disabled by default and all preview routes are unindexed. The legal and service claims are not invented to fill those slots. Public hosting was not configured; the delivered preview is local.
+All preview routes are unindexed. The legal and service claims are not invented to fill those slots. Public hosting was not configured; the delivered preview is local.
 
 The implementation is ready for review and local use. It is not represented as a 100% production release or a pixel-level regression certification.

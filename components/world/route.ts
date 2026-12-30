@@ -23,6 +23,8 @@ export type Stop = {
   park?: boolean;
   /** Where it waits in sight while the phone above is being read. */
   hold?: boolean;
+  /** Where Manta lets go of the end of the rail, if not just past the mark. */
+  part?: boolean;
 };
 
 export type Box = {
@@ -60,6 +62,7 @@ export function knotsFrom(
       tone: box.tone,
       park: stop.park,
       hold: stop.hold,
+      part: stop.part,
     });
   }
   return knots;

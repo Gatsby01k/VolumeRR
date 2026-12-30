@@ -17,6 +17,8 @@ export type Knot = {
   park?: boolean;
   /** Its distance is added to `holds`. */
   hold?: boolean;
+  /** Its distance is returned as `part`. */
+  part?: boolean;
 };
 
 export type RailPath = {
@@ -27,6 +29,8 @@ export type RailPath = {
   park: number;
   /** Distances at which a payment waits in sight below the phone. */
   holds: number[];
+  /** Distance at which Manta lets go of the end of the rail, or 0. */
+  part: number;
   /** Per sample: x, y, z (page space), brightness of the page below. */
   point: Float32Array;
   /** Per sample: normal of the bed, width. */
@@ -106,9 +110,11 @@ export function layRail(knots: Knot[], step = 9): RailPath {
   ];
   const dense: number[][] = [];
   const held: number[] = [];
-  let marked = 0;
+  let marked = 0,
+    parted = 0;
   for (let i = 0; i < knots.length - 1; i++) {
     if (knots[i].park) marked = dense.length;
+    if (knots[i].part) parted = dense.length;
     if (knots[i].hold) held.push(dense.length);
     const a = knots[i],
       b = knots[i + 1];
@@ -192,6 +198,7 @@ export function layRail(knots: Knot[], step = 9): RailPath {
     length,
     park: along[marked],
     holds: held.map((i) => along[i]),
+    part: along[parted],
     point,
     normal,
     tangent,

@@ -28,7 +28,7 @@ test("Link card services may open the pages while search engines stay out", () =
     rules.find((rule) => [rule.userAgent].flat().includes(name));
   for (const reader of ["Twitterbot", "LinkedInBot", "facebookexternalhit"]) {
     assert.equal(ruleFor(reader)?.allow, "/", reader);
-    assert.equal(ruleFor(reader)?.disallow, "/api/", reader);
+    assert.equal(ruleFor(reader)?.disallow, undefined, reader);
   }
   assert.equal(ruleFor("Googlebot"), undefined);
   assert.equal(ruleFor("*")?.disallow, "/");

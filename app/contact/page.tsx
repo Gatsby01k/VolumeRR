@@ -1,20 +1,19 @@
-import { EnquiryWizard } from "@/components/enquiry";
+import { Talk } from "@/components/talk";
+import { channels } from "@/lib/channels";
 import { pages } from "@/lib/content";
 import { metadataFor } from "@/lib/page-metadata";
-import { enquiryConfig } from "@/lib/server/config";
 
-type Props = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
 export const metadata = metadataFor("/contact");
-export default async function ContactPage({ searchParams }: Props) {
-  const { purpose } = await searchParams;
+export default function ContactPage() {
   return (
-    <EnquiryWizard
-      config={enquiryConfig()}
+    <Talk
       title={pages.contact.h1}
-      lead={pages.contact.summary}
-      initialPurpose={typeof purpose === "string" ? purpose : undefined}
+      lead={
+        channels.length
+          ? pages.contact.summary
+          : "Soon you can send it from right here."
+      }
+      channels={channels}
     />
   );
 }

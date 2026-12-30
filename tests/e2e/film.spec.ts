@@ -116,7 +116,7 @@ test("the end offers a way on, and the film starts again from there", async ({
   const again = player(page).getByRole("button", { name: "Watch again" });
   await expect(again).toBeVisible({ timeout: 15000 });
   await expect(
-    player(page).getByRole("link", { name: /Discuss your flow/ }),
+    player(page).getByRole("link", { name: /Say hello/ }),
   ).toBeVisible();
   await again.click();
   await expect(again).toBeHidden();

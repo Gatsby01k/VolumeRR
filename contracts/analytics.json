@@ -1,21 +1,16 @@
 {
   "version": "1.0",
   "prohibitedProperties": [
+    "message",
     "name",
     "email",
+    "phone",
     "company",
     "website",
-    "requirements",
     "amount",
-    "supportReference",
-    "receiptId",
-    "idempotencyKey",
     "bankAccount",
     "walletAddress",
-    "q",
-    "otherMarkets",
-    "settlementAsset",
-    "settlementNetwork"
+    "q"
   ],
   "commonAllowed": [
     "routeId",
@@ -48,69 +43,25 @@
       ]
     },
     {
-      "name": "market_added_to_brief",
-      "allowedProperties": [
-        "marketId",
-        "count"
-      ]
-    },
-    {
-      "name": "market_removed_from_brief",
-      "allowedProperties": [
-        "marketId",
-        "count"
-      ]
-    },
-    {
       "name": "comparison_opened",
       "allowedProperties": [
         "marketCount"
       ]
     },
     {
-      "name": "product_added_to_brief",
+      "name": "talk_opened",
       "allowedProperties": [
-        "flowId"
+        "topicId",
+        "marketId",
+        "originRouteId"
       ]
     },
     {
-      "name": "brief_opened",
+      "name": "talk_continued",
       "allowedProperties": [
-        "marketCount",
-        "flowCount",
-        "purpose"
-      ]
-    },
-    {
-      "name": "brief_step_completed",
-      "allowedProperties": [
-        "stepId",
-        "purpose"
-      ]
-    },
-    {
-      "name": "brief_validation_failed",
-      "allowedProperties": [
-        "stepId",
-        "errorCode"
-      ]
-    },
-    {
-      "name": "enquiry_submission_started",
-      "allowedProperties": [
-        "purpose"
-      ]
-    },
-    {
-      "name": "enquiry_accepted",
-      "allowedProperties": [
-        "purpose"
-      ]
-    },
-    {
-      "name": "enquiry_uncertain",
-      "allowedProperties": [
-        "errorCode"
+        "topicId",
+        "marketId",
+        "channelKind"
       ]
     },
     {
@@ -142,6 +93,6 @@
     }
   ],
   "transport": "Optional analytics only after the selected consent policy permits it; no events before that decision.",
-  "storage": "No session replay, keystroke capture or form-field recording.",
-  "successDefinition": "enquiry_accepted fires once only after a durable accepted receipt."
+  "storage": "No session replay, no keystroke capture and nothing of what a visitor writes to us.",
+  "successDefinition": "talk_continued counts a press that opens the visitor's own app. Whether a message was sent there, this site does not know."
 }

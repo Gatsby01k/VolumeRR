@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import type { DesignRouteRecord } from "@/contracts/content-model";
+import { channels } from "@/lib/channels";
 import { isPublicRelease, pageForPath } from "@/lib/content";
 import { localeOf, words } from "@/lib/language";
+
+/** Nobody is sent to a contact page that has no address on it yet. */
+const connected = ({ requiredConnections }: DesignRouteRecord) =>
+  channels.length > 0 || !requiredConnections.includes("public_address");
 
 /** Search engines get a page only after the owner has published both. */
 export const openToSearch = (route: DesignRouteRecord) =>
   isPublicRelease &&
   route.readiness !== "reserved" &&
   route.indexing === "index" &&
-  route.publicationState === "published";
+  route.publicationState === "published" &&
+  connected(route);
 
 /** Search and sharing metadata of one route from the manifest. */
 export function metadataFor(path: string): Metadata {

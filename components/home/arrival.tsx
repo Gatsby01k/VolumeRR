@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { moneyText, type PayState } from "@/lib/simulation";
-import { ContextLink } from "../providers";
+import { TalkLink } from "../talk/link";
 import { useVisit } from "./visit";
 
 const endings: Record<PayState, { title: string; result: string }> = {
@@ -58,9 +58,7 @@ export function Arrival() {
               : "That was a simulation. Tell us where the real ones should go, and we will say what is possible."}
           </p>
           <div className="arrival-actions" data-rail="arrival-actions">
-            <ContextLink
-              cta={{ label: "Discuss your flow", href: "/contact" }}
-            />
+            <TalkLink cta={{ label: "Say hello", href: "/contact" }} />
             {waiting && (
               <a className="link-line" href="#inside">
                 Answer the payment

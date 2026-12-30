@@ -20,7 +20,7 @@ import {
   PlayMark,
   SoundMark,
 } from "../icons";
-import { ContextLink } from "../providers";
+import { TalkLink } from "../talk/link";
 
 type Show = "loading" | "playing" | "paused" | "ended" | "failed";
 type House = {
@@ -338,8 +338,8 @@ export function Cinema({ children }: { children: ReactNode }) {
           {show === "ended" && (
             <div className="cinema-end">
               <p>Tell us where your payments go quiet.</p>
-              <ContextLink
-                cta={{ label: "Discuss your flow", href: "/contact" }}
+              <TalkLink
+                cta={{ label: "Say hello", href: "/contact", about: "trouble" }}
               />
               <button className="text-button" onClick={toggle}>
                 Watch again

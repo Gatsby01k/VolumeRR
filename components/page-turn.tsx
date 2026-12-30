@@ -2,7 +2,7 @@
 
 import { useEffect, ViewTransition, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { useBrief } from "./providers";
+import { usePreferences } from "./preferences";
 
 // Following a link sends one stretch of the rail up the screen. Above it is the
 // old page, below it the new one. The edge is --turn-at, drawn in
@@ -30,7 +30,7 @@ function turn() {
 
 export function PageTurn({ children }: { children: ReactNode }) {
   const path = usePathname();
-  const { reducedMotion } = useBrief();
+  const { reducedMotion } = usePreferences();
   useEffect(() => {
     // Named by hand, the picture of the whole screen is one React leaves alone.
     document.documentElement.style.viewTransitionName = "root";

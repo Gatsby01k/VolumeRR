@@ -68,7 +68,7 @@ test("Manta can be sent away and stays away", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-manta", "off");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-manta", "off");
-  await page.goto("/contact");
+  await page.goto("/trust");
   await expect(page.locator(".manta")).toHaveCount(0);
 });
 
@@ -81,28 +81,21 @@ test("Manta lives on the other pages too, one at a time", async ({ page }) => {
       "live",
       { timeout: 20000 },
     );
-  await page.goto("/contact");
-  await alive("form");
-  await expect
-    .poll(() => colours(page, ".brief-manta canvas"))
-    .toBeGreaterThan(20);
-  await page.locator("#marketIds .pick", { hasText: "Ghana" }).click();
-  await expect(page.locator(".brief-manta")).toHaveAttribute(
-    "data-manta-sequence",
-    /[1-9]/,
-  );
-  // She sits on the brief's bar, until the page ends with her.
+  // An inner page ends with her.
   await page.goto("/payments/payouts");
-  await alive("rail");
   await page.locator(".ending h2").scrollIntoViewIfNeeded();
   await alive("ending");
+  await expect
+    .poll(() => colours(page, ".ending-manta canvas"))
+    .toBeGreaterThan(20);
   await expect(page.locator('.manta[data-manta-active="true"]')).toHaveCount(1);
-  await expect(page.locator(".brief-rail")).toHaveCount(0);
-  // On the home page the world has her, and the bar goes without.
-  await page.goto("/");
-  await drawn(page);
-  await expect(page.locator(".brief-rail")).toBeVisible();
-  await expect(page.locator(".manta")).toHaveCount(0);
+  // Where the rail is drawn, she rides it and stands nowhere else.
+  for (const path of ["/", "/contact"]) {
+    await page.goto(path);
+    await drawn(page);
+    await expect.poll(() => colours(page, ".world-back")).toBeGreaterThan(60);
+    await expect(page.locator(".manta")).toHaveCount(0);
+  }
   // She looks for a page that is not there.
   await page.goto("/this-page-does-not-exist");
   await alive("lost");
@@ -157,13 +150,16 @@ test("Without WebGL the page still tells its story and leads on", async ({
   await expect(page.locator(".inside .lamp")).toHaveText("Declined");
   await page.locator(".place-list a").first().click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Ghana/);
-  // Manta stays where she would be, as a picture.
   await page.goto("/contact");
-  await expect(page.locator(".brief-manta")).toHaveAttribute(
-    "data-manta-source",
-    "lost",
-  );
-  await expect(page.locator(".brief-manta img")).toBeVisible();
+  await expect(page.locator(".world")).toHaveAttribute("data-world", "flat");
+  await expect(page.locator(".talk-flat")).toBeVisible();
+  await expect(page.locator(".talk-phone")).toBeVisible();
+  // Manta stays where she would be, as a picture.
+  await page.goto("/trust");
+  const manta = page.locator(".ending-manta");
+  await manta.scrollIntoViewIfNeeded();
+  await expect(manta).toHaveAttribute("data-manta-source", "lost");
+  await expect(manta.locator("img")).toBeVisible();
 });
 
 test.describe("Without JavaScript", () => {
@@ -171,21 +167,24 @@ test.describe("Without JavaScript", () => {
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },
   });
-  test("Every page opens, reads and leads to a working form", async ({
+  test("Every page opens, reads and leads to the first line", async ({
     page,
   }) => {
+    const plain = page.locator(".noscript-nav");
     for (const path of ["/", "/markets", "/markets/ghana", "/developers"]) {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       // The menu button cannot work, so the sections are listed instead.
       await expect(page.locator(".mobile-menu")).toBeHidden();
       for (const name of ["Payments", "Markets", "Developers", "Contact"])
-        await expect(
-          page.locator(".noscript-nav").getByText(name, { exact: true }),
-        ).toBeVisible();
+        await plain
+          .getByText(name, { exact: true })
+          .click({ trial: true, timeout: 5000 });
     }
-    await page.goto("/contact/basic");
-    await expect(page.locator("form")).toBeVisible();
+    await plain.getByText("Contact").click({ timeout: 5000 });
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.locator(".talk-flat")).toBeVisible();
+    await expect(page.locator(".phone-go")).toBeVisible();
   });
   test("All seven troubles stand open where nothing can be chosen", async ({
     page,
